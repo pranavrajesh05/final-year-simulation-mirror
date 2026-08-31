@@ -1,0 +1,6 @@
+step,event,restored_asset,out_of_service_lines,converged,vmin_pu,vmax_pu,max_line_loading_pct,voltage_violations,thermal_violations,load_served_pct,total_load_mw
+0,baseline,None,0,True,0.7199136793703026,1.04,1.7838280504322537,40,0,100.0,1250.8
+1,disaster,None,3,True,0.6475811330644943,1.04,2.7150024942492643,39,0,20.05916213623281,1250.8
+2,restore,"line 0, load 21, load 11, load 14, load 32, load 2, load 13, load 12, load 0, load 4",2,True,0.6767036119704168,1.04,2.6390204188528292,40,0,48.193156379916864,1250.8
+3,restore,"line 14, load 6, load 5, load 8",1,True,0.7011525410070507,1.04,1.8518142856760047,40,0,100.0,1250.8
+4,restore,line 7,0,True,0.7199136793703026,1.04,1.7838280504322537,40,0,100.0,1250.8

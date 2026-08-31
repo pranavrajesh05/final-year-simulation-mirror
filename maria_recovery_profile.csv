@@ -1,0 +1,4 @@
+stage,day_after_maria,relative_electricity_availability,source_status
+baseline,-1,1.00,IEEE-57 benchmark baseline; not a Maria measurement
+immediate_post_maria,0,0.20,Scenario anchor from the approximately 80 percent light decrease reported by Roman et al.
+later_recovery,,,Extract exact time-series values from the cited NASA Black Marble source before using them numerically
