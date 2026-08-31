@@ -31,3 +31,30 @@ Generated artifacts:
 ## Citation
 
 Román, M. O., et al. (2019). *Satellite-based assessment of electricity restoration efforts in Puerto Rico after Hurricane Maria.* PLOS ONE, 14(6), e0218883. https://doi.org/10.1371/journal.pone.0218883
+
+
+## Quick note - existing download datascript won;t work ;
+
+use this script : (get the token from sai)
+
+```bash
+export NASA_EARTHDATA_TOKEN='YOUR_LAADS_TOKEN'
+```
+
+
+```bash
+wget -S \
+  --header="Authorization: Bearer $NASA_EARTHDATA_TOKEN" \
+  "https://ladsweb.modaps.eosdis.nasa.gov/archive/allData/5200/VNP46A2/2017/260/VNP46A2.A2017260.h11v07.002.2024325190637.h5" \
+  -O test.h5
+```
+
+
+## for the simulationn - used couple of libraries from react libary (very basic tho, have to be updated with the dataset)
+
+goto frontend/ directory
+
+```bash
+npm i
+npm run dev
+```

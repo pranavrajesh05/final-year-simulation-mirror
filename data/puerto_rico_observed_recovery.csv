@@ -1,0 +1,7 @@
+date,days_after_maria,customers_restored_pct,restored_customers,source,source_url,notes
+2017-09-20,0,0.0,0,PREPA reported island-wide customer outage via EIA,https://www.eia.gov/todayinenergy/detail.php?id=33452,Initial Hurricane Maria blackout baseline
+2017-10-02,12,5.4,,U.S. DOE Situation Report October 3 2017,https://www.energy.gov/sites/prod/files/2017/10/f37/Hurricanes%20Maria%2C%20Irma%20and%20Harvey%20Event%20Summary%20October%203%2C%202017.pdf,Government of Puerto Rico report cited by DOE
+2017-10-23,33,18.0,,U.S. EIA reporting PREPA status,https://www.eia.gov/todayinenergy/detail.php?id=33452,Monday morning status cited in EIA article published October 24
+2018-02-15,148,80.0,1100000,U.S. Army Corps of Engineers,https://www.army.mil/article/200737/usace_announces_power_grid_restoration_status_update,Nearly 80 percent of customers or more than 1.1 million
+2018-03-21,182,93.4,1375767,U.S. DOE Situation Report March 21 2018,https://www.energy.gov/sites/default/files/2018/03/f49/Hurricanes%20Maria%20%20Irma%20Event%20Summary%20March%2021%2C%202018.pdf,PREPA reported 93.4 percent customers restored
+2018-04-03,195,95.8,1411086,U.S. DOE Situation Report April 4 2018,https://www.energy.gov/sites/default/files/2018/04/f50/Hurricanes%20Maria%20%20Irma%20Event%20Summary%20April%204%2C%202018.pdf,PREPA reported 95.8 percent customers restored
