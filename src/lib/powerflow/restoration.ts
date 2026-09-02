@@ -211,7 +211,6 @@ export async function planRestoration(
   // 2. Grow the energized network
   while (guard++ < maxSteps) {
     const energized = current.energized;
-    const deadBuses = pc.bus.map((_, i) => i).filter((i) => !energized[i]);
     const pendingLoad = pc.bus
       .map((_, i) => i)
       .filter((i) => energized[i] && pc.bus[i].Pd > 0 && state.loadScale[i] < target[i] - 1e-6);
