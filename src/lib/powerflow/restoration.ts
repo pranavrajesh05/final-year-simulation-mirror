@@ -239,12 +239,35 @@ export async function planRestoration(
       next.branchClosed[c.br] = true;
       next.loadScale[c.to] = 0;
       redispatch(pc, next, solvePowerFlow(pc, next, {}).energized);
-      const r = solve(next);
-      const ok = stepIsHealthy(r);
+      let r = solve(next);
+      let ok = stepIsHealthy(r);
+      let withLoad = 0;
+      if (!ok && pc.bus[c.to].Pd > 0) {
+        // Energising an unloaded section can push it above Vmax (Ferranti /
+        // off-nominal tap). Operators counter this by picking up load with the
+        // energisation, so retry the action with a load block attached.
+        for (const frac of [0.35, 0.6, 1]) {
+          const alt = cloneState(next);
+          alt.loadScale[c.to] = frac;
+          redispatch(pc, alt, solvePowerFlow(pc, alt, {}).energized);
+          const ar = solve(alt);
+          if (stepIsHealthy(ar)) {
+            next.branchClosed = alt.branchClosed;
+            next.loadScale = alt.loadScale;
+            next.genP = alt.genP;
+            next.genOnline = alt.genOnline;
+            r = ar;
+            ok = true;
+            withLoad = pc.bus[c.to].Pd * frac;
+            break;
+          }
+        }
+      }
       if (!ok) {
         blocked.add(`b${c.br}`);
         continue;
       }
+
       state = next;
       current = r;
       push(
