@@ -129,7 +129,15 @@ export async function planRestoration(
   let t = 0;
   let guard = 0;
   const maxSteps = pc.branch.length * 3 + pc.bus.length * 3 + 60;
-  const blocked = new Set<string>();
+  const fails = new Map<string, number>();
+  const MAX_FAILS = 3;
+  const blocked = {
+    has: (k: string) => (fails.get(k) ?? 0) >= MAX_FAILS,
+    add: (k: string) => fails.set(k, (fails.get(k) ?? 0) + 1),
+    clear: () => {
+      for (const [k, v] of [...fails]) if (v < MAX_FAILS) fails.delete(k);
+    },
+  };
 
   const solve = (s: GridState) => solvePowerFlow(pc, s, { enforceQLimits: opts.enforceQLimits });
 
@@ -142,6 +150,7 @@ export async function planRestoration(
     t += action.durationMin;
     const servedPct = r.totalLoad > 0 ? (r.servedLoad / r.totalLoad) * 100 : 100;
     const energizedPct = (r.energized.filter(Boolean).length / pc.bus.length) * 100;
+    if (accepted) blocked.clear();
     steps.push({
       index: steps.length,
       timeMin: t,
