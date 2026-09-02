@@ -275,7 +275,11 @@ export async function planRestoration(
           kind: "close_branch",
           target: c.br,
           label: `Energise ${pc.branch[c.br].f + 1}–${pc.branch[c.br].t + 1}`,
-          detail: `Close breakers and back-feed bus ${c.to + 1} (${Math.round(pc.bus[c.to].baseKV)} kV).`,
+          detail:
+            `Close breakers and back-feed bus ${c.to + 1} (${Math.round(pc.bus[c.to].baseKV)} kV).` +
+            (withLoad > 0
+              ? ` ${withLoad.toFixed(1)} MW picked up with the energisation to hold voltage down.`
+              : ""),
           durationMin: DUR.branch,
         },
         state,
