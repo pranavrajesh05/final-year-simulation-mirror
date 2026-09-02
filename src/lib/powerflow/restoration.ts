@@ -347,12 +347,7 @@ export async function planRestoration(
       }
     }
 
-    if (!acted) {
-      if (deadBuses.length === 0 && pendingLoad.length === 0) break;
-      if (candidates.every((c) => blocked.has(`b${c.br}`)) && pendingLoad.every((b) => blocked.has(`l${b}`)))
-        break;
-      if (!candidates.length && !pendingLoad.length) break;
-    }
+    if (!acted) break;
   }
 
   // 3. Re-close remaining open ties to restore the meshed topology
@@ -379,6 +374,61 @@ export async function planRestoration(
     );
     await yieldTick();
   }
+
+  // 4. Final load pickup on the now-meshed network (blocks are re-tried here)
+  fails.clear();
+  let stall = 0;
+  while (stall < 4 && guard++ < maxSteps * 2) {
+    const cap = onlineCapacity(pc, state, current.energized);
+    const headroom = cap * (1 - opts.reservePct / 100) - current.servedLoad;
+    const maxBlock = (cap * opts.maxPickupPct) / 100;
+    if (headroom <= 0.05) break;
+    const pending = pc.bus
+      .map((_, i) => i)
+      .filter(
+        (i) =>
+          current.energized[i] &&
+          pc.bus[i].Pd > 0 &&
+          state.loadScale[i] < target[i] - 1e-6 &&
+          !blocked.has(`f${i}`),
+      )
+      .sort((a, b) => pc.bus[b].Pd - pc.bus[a].Pd);
+    if (!pending.length) break;
+    let did = false;
+    for (const bus of pending) {
+      const full = pc.bus[bus].Pd * (target[bus] - state.loadScale[bus]);
+      const allow = Math.min(full, Math.max(0, Math.min(headroom, maxBlock)));
+      if (allow <= 0.05) continue;
+      const next = cloneState(state);
+      next.loadScale[bus] = Math.min(target[bus], state.loadScale[bus] + allow / pc.bus[bus].Pd);
+      redispatch(pc, next, current.energized);
+      const r = solve(next);
+      if (!stepIsHealthy(r)) {
+        blocked.add(`f${bus}`);
+        continue;
+      }
+      state = next;
+      current = r;
+      push(
+        {
+          kind: "pickup_load",
+          target: bus,
+          amount: allow,
+          label: `Pick up ${allow.toFixed(1)} MW at bus ${bus + 1}`,
+          detail: `Cold-load pickup block — ${(next.loadScale[bus] * 100).toFixed(0)}% of nominal demand restored.`,
+          durationMin: DUR.pickup,
+        },
+        state,
+        r,
+        true,
+      );
+      did = true;
+      await yieldTick();
+      break;
+    }
+    stall = did ? 0 : stall + 1;
+  }
+
 
   onProgress?.(100, "Plan ready");
   const last = steps[steps.length - 1];
