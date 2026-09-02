@@ -437,6 +437,9 @@ function solveIsland(
   const Vm = new Float64Array(n);
   const Va = new Float64Array(n);
   for (let k = 0; k < n; k++) Vm[k] = type[k] === 1 ? 1 : vmSet[k];
+  // keep the original case's reference angle so results line up with pandapower
+  const refAngle = (pc.bus[slack].Va * Math.PI) / 180;
+  for (let k = 0; k < n; k++) Va[k] = refAngle;
 
   const qLimEnforced = new Array<boolean>(n).fill(false);
   let converged = false;
