@@ -48,7 +48,7 @@ to `powerSystem_sim/backend/reports/`.
 ## Run the API
 
 ```bash
-.venv/bin/python -m uvicorn backend.api.routes:app --reload --app-dir powerSystem_sim
+.venv/bin/python -m uvicorn backend.api.routes:app --reload --host 0.0.0.0 --port 8000 --app-dir powerSystem_sim
 ```
 
 Endpoints (all values from real power-flow/OPF solves):
