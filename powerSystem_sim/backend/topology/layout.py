@@ -7,6 +7,8 @@ status of every element for each simulated state. The UI only renders.
 
 from __future__ import annotations
 
+import math
+
 import networkx as nx
 import pandas as pd
 
@@ -62,7 +64,7 @@ def status_snapshot(net) -> dict:
     buses = []
     for b in net.bus.index:
         v = None
-        if b in vm.index and pd.notna(vm.at[b]):
+        if b in vm.index and pd.notna(vm.at[b]) and math.isfinite(vm.at[b]):
             v = round(float(vm.at[b]), 4)
         buses.append({"id": int(b), "in_service": bool(net.bus.at[b, "in_service"]), "vm_pu": v})
 
@@ -70,7 +72,7 @@ def status_snapshot(net) -> dict:
     loading = net.res_line.loading_percent if "res_line" in net and len(net.res_line) else pd.Series(dtype=float)
     for row in net.line.itertuples():
         val = None
-        if row.Index in loading.index and pd.notna(loading.at[row.Index]):
+        if row.Index in loading.index and pd.notna(loading.at[row.Index]) and math.isfinite(loading.at[row.Index]):
             val = round(float(loading.at[row.Index]), 1)
         lines.append({
             "id": int(row.Index),
@@ -89,7 +91,7 @@ def status_snapshot(net) -> dict:
         )
         for row in net.trafo.itertuples():
             val = None
-            if row.Index in trafo_loading.index and pd.notna(trafo_loading.at[row.Index]):
+            if row.Index in trafo_loading.index and pd.notna(trafo_loading.at[row.Index]) and math.isfinite(trafo_loading.at[row.Index]):
                 val = round(float(trafo_loading.at[row.Index]), 1)
             trafos.append({
                 "id": int(row.Index),

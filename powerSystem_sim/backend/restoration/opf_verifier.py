@@ -8,10 +8,21 @@ decision still stands and the stage is marked unverified.
 from __future__ import annotations
 
 import copy
+import math
 
 import pandapower as pp
 
 from backend import config
+
+
+def _fin(v):
+    if v is None:
+        return None
+    try:
+        f = float(v)
+    except (TypeError, ValueError):
+        return None
+    return f if math.isfinite(f) else None
 
 
 def verify_stage(net: pp.pandapowerNet) -> dict:
@@ -47,8 +58,8 @@ def _try_ac_opf(net: pp.pandapowerNet):
         return {
             "verified": True,
             "method": "AC-OPF",
-            "cost": float(probe.res_cost),
-            "curtailed_mw": _curtailed_mw(probe),
+            "cost": _fin(probe.res_cost),
+            "curtailed_mw": _fin(_curtailed_mw(probe)),
             "reason": None,
         }
     except Exception:
@@ -62,8 +73,8 @@ def _try_dc_opf(net: pp.pandapowerNet):
         return {
             "verified": True,
             "method": "DC-OPF",
-            "cost": float(probe.res_cost),
-            "curtailed_mw": _curtailed_mw(probe),
+            "cost": _fin(probe.res_cost),
+            "curtailed_mw": _fin(_curtailed_mw(probe)),
             "reason": None,
         }
     except Exception:

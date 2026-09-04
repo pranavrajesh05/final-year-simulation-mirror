@@ -2,9 +2,22 @@
 
 from __future__ import annotations
 
+import math
+
 import pandas as pd
 
 from backend import config
+
+
+def _finite_or_none(value) -> float | None:
+    """Coerce non-finite floats to None so payloads stay JSON-compliant."""
+    if value is None:
+        return None
+    try:
+        f = float(value)
+    except (TypeError, ValueError):
+        return None
+    return f if math.isfinite(f) else None
 
 
 def extract_state(net, converged: bool) -> dict:
@@ -19,10 +32,10 @@ def extract_state(net, converged: bool) -> dict:
             "unsupplied_load_mw": total_load_mw,
             "energized_buses": -1,
             "energized_bus_pct": 0.0,
-            "vmin_pu": float("nan"),
-            "vmax_pu": float("nan"),
-            "max_line_loading_pct": float("nan"),
-            "max_trafo_loading_pct": float("nan"),
+            "vmin_pu": None,
+            "vmax_pu": None,
+            "max_line_loading_pct": None,
+            "max_trafo_loading_pct": None,
             "voltage_violations": -1,
             "thermal_violations": -1,
             "total_load_mw": total_load_mw,
@@ -52,10 +65,10 @@ def extract_state(net, converged: bool) -> dict:
         "unsupplied_load_mw": total_load_mw - served_mw,
         "energized_buses": energized,
         "energized_bus_pct": 100.0 * energized / n_buses if n_buses else 100.0,
-        "vmin_pu": float(vm.min()),
-        "vmax_pu": float(vm.max()),
-        "max_line_loading_pct": float(line_loading.max()) if len(line_loading) else float("nan"),
-        "max_trafo_loading_pct": float(trafo_loading.max()) if len(trafo_loading) else float("nan"),
+        "vmin_pu": _finite_or_none(vm.min()) if len(vm) else None,
+        "vmax_pu": _finite_or_none(vm.max()) if len(vm) else None,
+        "max_line_loading_pct": _finite_or_none(line_loading.max()) if len(line_loading) else None,
+        "max_trafo_loading_pct": _finite_or_none(trafo_loading.max()) if len(trafo_loading) else None,
         "voltage_violations": int(((vm < config.VMIN_PU) | (vm > config.VMAX_PU)).sum()),
         "thermal_violations": thermal_violations,
         "total_load_mw": total_load_mw,
