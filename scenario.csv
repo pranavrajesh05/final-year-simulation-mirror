@@ -1,0 +1,32 @@
+step,event,element_type,element_id,status,notes
+0,baseline,,,,Intact IEEE-57 network
+1,disaster,line,7,out,Representative outage selected by base-case loading
+1,disaster,line,14,out,Representative outage selected by base-case loading
+1,disaster,line,0,out,Representative outage selected by base-case loading
+1,disaster,load,8,out,Representative demand curtailment; 20% severe-stage availability target
+1,disaster,load,5,out,Representative demand curtailment; 20% severe-stage availability target
+1,disaster,load,6,out,Representative demand curtailment; 20% severe-stage availability target
+1,disaster,load,4,out,Representative demand curtailment; 20% severe-stage availability target
+1,disaster,load,0,out,Representative demand curtailment; 20% severe-stage availability target
+1,disaster,load,12,out,Representative demand curtailment; 20% severe-stage availability target
+1,disaster,load,13,out,Representative demand curtailment; 20% severe-stage availability target
+1,disaster,load,2,out,Representative demand curtailment; 20% severe-stage availability target
+1,disaster,load,32,out,Representative demand curtailment; 20% severe-stage availability target
+1,disaster,load,14,out,Representative demand curtailment; 20% severe-stage availability target
+1,disaster,load,11,out,Representative demand curtailment; 20% severe-stage availability target
+1,disaster,load,21,out,Representative demand curtailment; 20% severe-stage availability target
+2,restore,line,0,in,Network restoration action 1
+2,restore,load,21,in,Demand pickup action 1
+2,restore,load,11,in,Demand pickup action 1
+2,restore,load,14,in,Demand pickup action 1
+2,restore,load,32,in,Demand pickup action 1
+2,restore,load,2,in,Demand pickup action 1
+2,restore,load,13,in,Demand pickup action 1
+2,restore,load,12,in,Demand pickup action 1
+2,restore,load,0,in,Demand pickup action 1
+2,restore,load,4,in,Demand pickup action 1
+3,restore,line,14,in,Network restoration action 2
+3,restore,load,6,in,Demand pickup action 2
+3,restore,load,5,in,Demand pickup action 2
+3,restore,load,8,in,Demand pickup action 2
+4,restore,line,7,in,Network restoration action 3

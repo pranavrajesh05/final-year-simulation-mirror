@@ -1,0 +1,24 @@
+date,days_after_maria,customers_restored_pct,source,source_url
+2017-09-20,0,95.0,U.S. DOE Hurricane Maria situation report,https://www.energy.gov/sites/default/files/2017/10/f37/Hurricanes%20Maria%20Irma%20and%20Harvey%20Event%20Summary%20September%2020%2C%202017.pdf
+2017-09-21,1,95.0,U.S. DOE Hurricane Maria situation report,https://www.energy.gov/sites/default/files/2017/09/f36/Hurricanes%20Maria%2C%20Irma%20and%20Harvey%20Event%20Summary%20afternoon%20September%2021%2C%202017.pdf
+2017-09-22,2,95.0,U.S. DOE Hurricane Maria situation report,https://www.energy.gov/sites/default/files/2017/09/f36/Hurricanes%20Maria%2C%20Irma%20and%20Harvey%20Event%20Summary%20morning%20September%2022%2C%202017_0.pdf
+2017-10-02,12,15.0,U.S. DOE Hurricane Maria situation report,https://www.energy.gov/sites/default/files/2017/10/f37/Hurricanes%20Maria%2C%20Irma%20and%20Harvey%20Event%20Summary%20October%202%2C%202017.pdf
+2017-10-03,13,15.0,U.S. DOE Hurricane Maria situation report,https://www.energy.gov/sites/default/files/2017/10/f37/Hurricanes%20Maria%2C%20Irma%20and%20Harvey%20Event%20Summary%20October%203%2C%202017.pdf
+2017-10-04,14,15.0,U.S. DOE Hurricane Maria situation report,https://www.energy.gov/sites/default/files/2017/10/f37/Hurricanes%20Maria%2C%20Irma%20and%20Harvey%20Event%20Summary%20October%204%2C%202017.pdf
+2017-10-05,15,10.0,U.S. DOE Hurricane Maria situation report,https://www.energy.gov/sites/default/files/2017/10/f37/Hurricanes%20Maria%2C%20Irma%20and%20Harvey%20Event%20Summary%20October%205%2C%202017.pdf
+2017-10-06,16,10.7,U.S. DOE Hurricane Maria situation report,https://www.energy.gov/sites/default/files/2017/10/f37/Hurricanes%20Maria%2C%20Irma%20and%20Harvey%20Event%20Summary%20October%206%2C%202017.pdf
+2017-10-11,21,10.6,U.S. DOE Hurricane Maria situation report,https://www.energy.gov/sites/default/files/2017/10/f37/Hurricanes%20Nate%2C%20Maria%2C%20Irma%2C%20and%20Harvey%20Event%20Summary%20October%2011%2C%202017.pdf
+2018-01-03,105,57.0,U.S. DOE Hurricane Maria situation report,https://www.energy.gov/sites/default/files/2018/01/f46/Hurricanes%20Maria%20and%20Irma%20Event%20Summary%20January%203%2C%202018.pdf
+2018-01-10,112,60.4,U.S. DOE Hurricane Maria situation report,https://www.energy.gov/sites/default/files/2018/01/f46/Hurricanes%20Maria%20and%20Irma%20Event%20Summary%20January%2010%2C%202018.pdf
+2018-01-17,119,63.5,U.S. DOE Hurricane Maria situation report,https://www.energy.gov/sites/default/files/2018/01/f46/Hurricanes%20Maria%20%20Irma%20Event%20Summary%20January%2017%2C%202018.pdf
+2018-01-24,126,68.25,U.S. DOE Hurricane Maria situation report,https://www.energy.gov/sites/default/files/2018/01/f47/Hurricanes%20Maria%20and%20Irma%20Event%20Summary%20January%2024%2C%202018.pdf
+2018-01-31,133,70.18,U.S. DOE Hurricane Maria situation report,https://www.energy.gov/sites/default/files/2018/01/f47/Hurricanes%20Maria%20and%20Irma%20Event%20Summary%20January%2031%2C%202018.pdf
+2018-02-07,140,71.55,U.S. DOE Hurricane Maria situation report,https://www.energy.gov/sites/default/files/2018/02/f48/Hurricanes%20Maria%20and%20Irma%20Event%20Summary%20February%207%2C%202018.pdf
+2018-02-14,147,76.77,U.S. DOE Hurricane Maria situation report,https://www.energy.gov/sites/default/files/2018/02/f48/Hurricanes%20Maria%20and%20Irma%20Event%20Summary%20February%2014%2C%202018_0.pdf
+2018-02-21,154,85.64,U.S. DOE Hurricane Maria situation report,https://www.energy.gov/sites/default/files/2018/02/f49/Hurricanes%20Maria%20and%20Irma%20Event%20Summary%20February%2021%2C%202018.pdf
+2018-02-28,161,87.43,U.S. DOE Hurricane Maria situation report,https://www.energy.gov/sites/default/files/2018/02/f49/Hurricanes%20Maria%20and%20Irma%20Event%20Summary%20February%2028%2C%202018.pdf
+2018-03-07,168,89.43,U.S. DOE Hurricane Maria situation report,https://www.energy.gov/sites/default/files/2018/03/f49/Hurricanes%20Maria%20%20Irma%20Event%20Summary%20March%207%2C%202018.pdf
+2018-03-14,175,91.79,U.S. DOE Hurricane Maria situation report,https://www.energy.gov/sites/default/files/2018/03/f49/Hurricanes%20Maria%20%20Irma%20Event%20Summary%20March%2014%2C%202018.pdf
+2018-03-21,182,93.4,U.S. DOE Hurricane Maria situation report,https://www.energy.gov/sites/default/files/2018/03/f49/Hurricanes%20Maria%20%20Irma%20Event%20Summary%20March%2021%2C%202018.pdf
+2018-03-28,189,94.56,U.S. DOE Hurricane Maria situation report,https://www.energy.gov/sites/default/files/2018/03/f49/Hurricanes%20Maria%20Irma%20Event%20Summary%20March%2028%2C%202018.pdf
+2018-04-04,196,95.8,U.S. DOE Hurricane Maria situation report,https://www.energy.gov/sites/default/files/2018/04/f50/Hurricanes%20Maria%20%20Irma%20Event%20Summary%20April%204%2C%202018.pdf
