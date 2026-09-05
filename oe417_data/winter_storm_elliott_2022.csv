@@ -1,0 +1,2 @@
+event_name,event_date_start,event_date_end,duration_hours,demand_loss_mw,cause,nerc_region,utility,source
+Winter Storm Elliott,2022-12-24 05:00,2022-12-24 15:00,10.0,1000,Severe Weather / Winter Storm,SERC,Duke Energy Carolinas/Progress,DOE OE-417 2022 Annual Summary
