@@ -1,12 +1,24 @@
-## Project Context — Kerala 2026 Flood Satellite Data Pipeline
+# Project Context — Kerala 2026 Flood Satellite Data Pipeline
 
-The goal is to obtain **satellite imagery before and during the 2026 Kerala flood**, together with an **official NRSC flood extent**, for the exact same geographical area. This can later be used for flood detection/change detection or ML training.
+The goal is to obtain **satellite imagery before and during the 2026 Kerala flood**, together with an **official NRSC flood extent**, for the exact same geographical area.
 
-### 1. NRSC/NDEM Flood Data
+The data is intended for a downstream flood detection/change detection/ML pipeline.
 
-We discovered the Kerala flood layers from the NRSC/NDEM GeoServer.
+The project currently uses:
 
-GeoServer services being used:
+- **NRSC/NDEM** → official flood extent / label
+- **Sentinel-1 SAR** → reliable pre-flood and flood-event observations
+- **Sentinel-2 L2A** → natural-color optical imagery for visual/contextual information
+
+The same approximately **10 km × 10 km AOI** is used across the satellite datasets.
+
+---
+
+# 1. NRSC/NDEM Flood Data
+
+The Kerala flood layers were discovered from the NRSC/NDEM GeoServer.
+
+GeoServer services:
 
 ```text
 WMS:
@@ -20,9 +32,11 @@ The flood event currently being used is:
 
 ```text
 NRSC Layer:
+
 ndem50d:klflood50dsc09082026_1800hrs
 
 Flood product timestamp:
+
 09 August 2026 - 18 Hr
 ```
 
@@ -30,27 +44,60 @@ This is the **official flood/inundation extent**, not the original satellite ima
 
 ---
 
-## Current Files
-
-Your directory currently contains/uses these main files:
+# 2. Current Project Structure
 
 ```text
 ~/flood/
-│
+
 ├── inspect_flood_layer.py
 ├── get_flood_coordinate.py
+│
 ├── find_sentinel.py
 ├── download.py
 ├── view.py
 │
+├── find_sentinel2.py
+├── download_sentinel2.py
+├── view_senti2.py
+│
 ├── kerala_flood_09082026.geojson
 │
-└── imagery/
-    ├── pre_flood_20260729.tif
-    └── post_flood_20260810.tif
+├── imagery/
+│   ├── pre_flood_20260729.tif
+│   ├── post_flood_20260810.tif
+│   │
+│   └── processed/
+│       ├── pre_flood_VV.png
+│       ├── flood_VV.png
+│       ├── pre_flood_VH.png
+│       └── flood_VH.png
+│
+└── optical/
+    ├── pre_flood_s2_20260728.tif
+    ├── flood_s2_20260810.tif
+    │
+    └── processed/
+        ├── pre_flood.png
+        └── flood.png
 ```
 
-### `inspect_flood_layer.py`
+The `.tif` files contain the geospatial/radiometric data.
+
+The processed `.png` files contain only rendered image pixels without:
+
+- titles
+- labels
+- colorbars
+- axes
+- borders
+- annotations
+- comparison layouts
+
+This makes the PNGs suitable for passing into another image-processing pipeline.
+
+---
+
+# 3. `inspect_flood_layer.py`
 
 Downloads and inspects the NRSC Kerala flood layer:
 
@@ -79,9 +126,11 @@ kerala_flood_09082026.geojson
 
 ---
 
-### `kerala_flood_09082026.geojson`
+# 4. NRSC Ground Truth
 
-This is the **NRSC flood ground-truth/label data**.
+## `kerala_flood_09082026.geojson`
+
+This is the **NRSC flood ground-truth / label data**.
 
 It contains:
 
@@ -104,7 +153,7 @@ Conceptually:
 ```text
 GeoJSON polygon
        ↓
-"This geographical area was flooded"
+"This geographical area was mapped as flooded"
 ```
 
 Later this can be rasterized into a binary ML mask:
@@ -116,7 +165,9 @@ Later this can be rasterized into a binary ML mask:
 
 ---
 
-### `get_flood_coordinate.py`
+# 5. Selected Flood Coordinate
+
+## `get_flood_coordinate.py`
 
 Reads:
 
@@ -124,9 +175,9 @@ Reads:
 kerala_flood_09082026.geojson
 ```
 
-and selects a coordinate that is guaranteed to lie inside one of the flood polygons.
+and selects a coordinate guaranteed to lie inside one of the NRSC flood polygons.
 
-The selected coordinate is:
+Selected coordinate:
 
 ```text
 LAT = 9.764188285
@@ -140,15 +191,52 @@ id       = 373
 gridcode = 1
 ```
 
-This coordinate became the center point of our satellite imagery AOI.
+This coordinate became the center point of the satellite imagery AOI.
 
 ---
 
-## Sentinel-1 Satellite Data
+# 6. Common AOI
 
-We chose **Sentinel-1 SAR** because radar imagery is suitable for flood monitoring and isn't blocked by cloud cover in the same way optical imagery is.
+Both Sentinel-1 and Sentinel-2 data use approximately the same:
 
-### `find_sentinel.py`
+```text
+10 km × 10 km
+```
+
+AOI.
+
+Bounding box:
+
+```text
+West  : 76.40222266993045
+South : 9.719272726250448
+East  : 76.49337420006954
+North : 9.80910384374955
+```
+
+Center:
+
+```text
+9.764188285, 76.447798435
+```
+
+Using the same AOI is important because the pre-flood and flood-event observations need to correspond spatially.
+
+---
+
+# 7. Sentinel-1 SAR Data
+
+Sentinel-1 is the primary satellite source for the actual flood analysis.
+
+It uses **Synthetic Aperture Radar (SAR)** rather than visible light.
+
+A major advantage is that radar observations are not blocked by cloud cover in the same way as optical Sentinel-2 imagery.
+
+This is particularly important for the Kerala monsoon/flood period.
+
+---
+
+# 8. `find_sentinel.py`
 
 Searches the Copernicus Data Space catalogue for Sentinel-1 GRD acquisitions covering:
 
@@ -157,29 +245,27 @@ LAT = 9.764188285
 LON = 76.447798435
 ```
 
-It identified this useful pair:
+It identified the following useful pair.
+
+## Pre-flood
 
 ```text
-PRE-FLOOD
-
 29 July 2026
 00:40 UTC
 
 S1D_IW_GRDH_1SDV_20260729...
 ```
 
-and:
+## Flood / event observation
 
 ```text
-DURING/POST-FLOOD
-
 10 August 2026
 00:40 UTC
 
 S1D_IW_GRDH_1SDV_20260810...
 ```
 
-The NRSC flood product sits between them:
+Timeline:
 
 ```text
 29 Jul 2026
@@ -193,70 +279,43 @@ NRSC Flood Product
       │ ~6h 40m
       ▼
 10 Aug 2026 00:40
-Sentinel-1 POST
+Sentinel-1 FLOOD/EVENT
 ```
+
+The 10 August Sentinel-1 acquisition therefore occurred approximately **6 hours 40 minutes after the NRSC flood-product timestamp**.
 
 ---
 
-## `download.py`
+# 9. `download.py`
 
-This is the script that actually downloads the **satellite imagery** using the Copernicus Sentinel Hub Process API.
+Downloads Sentinel-1 data through the Copernicus Sentinel Hub Process API.
 
-AOI:
-
-```text
-Center:
-
-LAT = 9.764188285
-LON = 76.447798435
-```
-
-Approximately a:
-
-```text
-10 km × 10 km
-```
-
-area.
-
-Actual bounding box:
-
-```text
-West  : 76.40222266993045
-South : 9.719272726250448
-East  : 76.49337420006954
-North : 9.80910384374955
-```
-
-It downloads:
+It produces:
 
 ```text
 imagery/pre_flood_20260729.tif
-```
 
-and:
-
-```text
 imagery/post_flood_20260810.tif
 ```
 
 Both are georeferenced Sentinel-1 SAR GeoTIFFs.
 
----
-
-## `imagery/pre_flood_20260729.tif`
-
-This is the **satellite image before the flood**.
+Processing configuration includes:
 
 ```text
-Satellite : Sentinel-1
-Date      : 29 July 2026
-Type      : SAR
-Product   : GRD
-Mode      : IW
+Satellite       : Sentinel-1
+Product         : GRD
+Acquisition mode: IW
+Polarization    : DV
+Orthorectified  : Yes
+Backscatter     : GAMMA0_TERRAIN
 ```
 
-Contains:
+---
+
+# 10. Sentinel-1 TIFF Bands
+
+Both Sentinel-1 GeoTIFFs contain:
 
 ```text
 Band 1 → VV
@@ -264,126 +323,672 @@ Band 2 → VH
 Band 3 → dataMask
 ```
 
-This represents the condition of the area **before the NRSC flood event**.
+VV and VH are two different radar polarizations.
+
+They are NOT RGB color channels.
 
 ---
 
-## `imagery/post_flood_20260810.tif`
+# 11. What VV and VH Mean
 
-This is the **satellite image during/immediately after the mapped flood event**.
-
-```text
-Satellite : Sentinel-1
-Date      : 10 August 2026
-Type      : SAR
-Product   : GRD
-Mode      : IW
-```
-
-Contains:
+## VV
 
 ```text
-Band 1 → VV
-Band 2 → VH
-Band 3 → dataMask
+Transmit: Vertical
+       ↓
+     Ground
+       ↓
+Receive: Vertical
+
+V → V = VV
 ```
 
-The acquisition occurred roughly **6 hours 40 minutes after the timestamp of the NRSC 09-Aug flood product**.
+VV is a **co-polarized radar measurement**.
+
+Smooth open water frequently produces low radar backscatter because much of the radar energy is reflected away from the sensor.
+
+Therefore flooded/open-water regions can appear darker than surrounding terrain.
 
 ---
 
-## `view.py`
+## VH
 
-Used only for **visualizing the SAR GeoTIFFs**.
+```text
+Transmit: Vertical
+       ↓
+     Ground
+       ↓
+Receive: Horizontal
 
-It reads the VV/VH radar values, converts the backscatter to dB for visualization, and creates PNG images such as:
+V → H = VH
+```
+
+VH is a **cross-polarized radar measurement**.
+
+It responds differently to complex scattering, including vegetation and structured surfaces.
+
+---
+
+# 12. Why There Are Four Sentinel-1 Images
+
+There are only **two dates**.
+
+Each date contains two radar polarization measurements:
+
+```text
+                 Sentinel-1
+
+                  ┌── VV
+29 July PRE ──────┤
+                  └── VH
+
+
+                  ┌── VV
+10 August FLOOD ──┤
+                  └── VH
+```
+
+Therefore the rendered images are:
 
 ```text
 pre_flood_VV.png
-post_flood_VV.png
-
 pre_flood_VH.png
-post_flood_VH.png
+
+flood_VV.png
+flood_VH.png
 ```
-
-These PNGs are for human viewing.
-
-The `.tif` files should remain the actual data used for processing/ML.
 
 ---
 
-# Overall Data Relationship
+# 13. Sentinel-1 Polarization Choice
 
-The complete sample we have created is therefore:
+Ideally both VV and VH should be preserved because they contain complementary radar information.
+
+For example, a multi-channel pipeline could use:
+
+```text
+PRE:
+[VV_pre, VH_pre]
+
+FLOOD:
+[VV_flood, VH_flood]
+```
+
+or:
+
+```text
+[VV_pre,
+ VH_pre,
+ VV_flood,
+ VH_flood]
+```
+
+Change features could also be calculated:
+
+```text
+ΔVV = VV_flood - VV_pre
+
+ΔVH = VH_flood - VH_pre
+```
+
+However, if the downstream pipeline accepts **only one Sentinel-1 polarization**, the current default choice is:
+
+```text
+VV
+```
+
+Therefore the simplified SAR pipeline becomes:
+
+```text
+PRE:
+pre_flood_VV
+
+        ↓
+     compare
+        ↓
+
+FLOOD:
+flood_VV
+```
+
+This is a practical default for open-water/flood change detection, although VV is not universally superior to VH for every terrain or flood condition.
+
+---
+
+# 14. Sentinel-1 Visualization / Processing
+
+## `view.py`
+
+The original visualization script used Matplotlib and generated images containing:
+
+- title
+- white border
+- colorbar
+- backscatter scale
+- labels
+
+Those images were useful for human inspection but were not desirable as input to another image-processing pipeline.
+
+`view.py` was therefore changed to produce **image pixels only**.
+
+Output:
+
+```text
+imagery/processed/
+
+├── pre_flood_VV.png
+├── flood_VV.png
+├── pre_flood_VH.png
+└── flood_VH.png
+```
+
+No title, colorbar, border, axes, or annotation is included.
+
+The PNG dimensions correspond directly to the raster dimensions.
+
+SAR linear backscatter is converted to dB:
+
+```text
+dB = 10 × log10(backscatter)
+```
+
+Fixed display ranges are used:
+
+```text
+VV:
+-25 dB → 0 dB
+
+VH:
+-30 dB → -5 dB
+```
+
+Importantly, the **same normalization range is used for pre-flood and flood images**.
+
+The pre/post images should NOT be independently percentile-stretched because doing so could distort the apparent radiometric change between acquisitions.
+
+---
+
+# 15. Sentinel-2 Optical Data
+
+Sentinel-2 was additionally investigated because we wanted conventional **natural-color satellite imagery**.
+
+Unlike Sentinel-1 radar imagery, Sentinel-2 is an optical multispectral satellite.
+
+Natural-color imagery is constructed using:
+
+```text
+B04 → Red
+B03 → Green
+B02 → Blue
+```
+
+These are combined into:
+
+```text
+B04 + B03 + B02
+        ↓
+       RGB
+        ↓
+Natural-color satellite image
+```
+
+Therefore Sentinel-2 has only one final RGB visualization per date even though the original satellite product contains multiple spectral bands.
+
+---
+
+# 16. `find_sentinel2.py`
+
+Sentinel-2 L2A imagery was searched between:
+
+```text
+15 July 2026
+        ↓
+20 August 2026
+```
+
+for the selected flood coordinate.
+
+The following products were found:
+
+```text
+16 Jul 2026 → 100.00% cloud
+21 Jul 2026 → 92.98% cloud
+26 Jul 2026 → 64.69% cloud
+28 Jul 2026 → 56.79% cloud
+31 Jul 2026 → 76.77% cloud
+
+05 Aug 2026 → 97.15% cloud
+10 Aug 2026 → 83.62% cloud
+15 Aug 2026 → 99.44% cloud
+17 Aug 2026 → 38.71% cloud
+20 Aug 2026 → 62.46% cloud
+```
+
+The selected acquisitions were:
+
+## Pre-flood optical
+
+```text
+Date:
+28 July 2026
+
+Cloud metadata:
+56.79%
+
+Product:
+S2A_MSIL2A_20260728T051241_N0512_R019_T43PFL_20260728T101710
+```
+
+## Flood-period optical
+
+```text
+Date:
+10 August 2026
+
+Cloud metadata:
+83.62%
+
+Product:
+S2B_MSIL2A_20260810T050649_N0512_R019_T43PFL_20260810T085431
+```
+
+---
+
+# 17. `download_sentinel2.py`
+
+Downloads Sentinel-2 L2A imagery using the same Copernicus authentication and Sentinel Hub Process API.
+
+Files:
+
+```text
+optical/pre_flood_s2_20260728.tif
+
+optical/flood_s2_20260810.tif
+```
+
+The TIFF contains:
+
+```text
+Band 1 → B04 / Red
+Band 2 → B03 / Green
+Band 3 → B02 / Blue
+Band 4 → SCL
+Band 5 → dataMask
+```
+
+RGB bands are requested as reflectance.
+
+SCL and dataMask use DN values.
+
+---
+
+# 18. Sentinel-2 Cloud Limitation
+
+The Sentinel-2 flood-period image was successfully downloaded.
+
+However, visual inspection showed that the flood-period image is **heavily covered by clouds**.
+
+This is consistent with the catalogue cloud metadata:
+
+```text
+10 August 2026
+83.62% cloud
+```
+
+Therefore:
+
+```text
+Sentinel-2 flood image
+        ↓
+Clouds obscure ground
+        ↓
+Flood surface cannot be reliably observed
+```
+
+Image processing or RGB stretching cannot recover ground information that is physically hidden by clouds.
+
+For this reason, Sentinel-2 is NOT currently considered the primary source for flood-event detection.
+
+Instead:
+
+```text
+Sentinel-1 SAR
+      ↓
+Primary flood observation
+
+Sentinel-2 RGB
+      ↓
+Optical/contextual imagery
+```
+
+A clearer Sentinel-2 acquisition exists on:
+
+```text
+17 August 2026
+Cloud metadata: 38.71%
+```
+
+but this occurs approximately one week after the NRSC flood product.
+
+Therefore it should not be presented as equivalent to the 09/10 August flood-event observation.
+
+---
+
+# 19. `view_senti2.py`
+
+The Sentinel-2 viewing script was changed to generate only the natural-color image pixels.
+
+It creates:
+
+```text
+optical/processed/
+
+├── pre_flood.png
+└── flood.png
+```
+
+No:
+
+```text
+title
+cloud label
+white border
+axis
+annotation
+comparison layout
+```
+
+is included.
+
+RGB is generated from:
+
+```text
+B04 → Red
+B03 → Green
+B02 → Blue
+```
+
+and converted to an 8-bit RGB PNG for downstream image processing.
+
+The original GeoTIFF should still be preserved because it contains the original reflectance/geospatial information.
+
+---
+
+# 20. PNG vs GeoTIFF
+
+There are now two representations of the satellite data.
+
+## GeoTIFF
+
+Example:
+
+```text
+imagery/pre_flood_20260729.tif
+```
+
+Contains:
+
+```text
+actual raster values
+georeferencing
+CRS
+multiple bands
+higher radiometric information
+```
+
+This is preferable for geospatial analysis and ML when the downstream pipeline supports GeoTIFF/numerical raster input.
+
+---
+
+## PNG
+
+Example:
+
+```text
+imagery/processed/pre_flood_VV.png
+```
+
+Contains:
+
+```text
+8-bit rendered image pixels
+```
+
+These are useful when another pipeline specifically expects ordinary image files.
+
+The PNGs intentionally contain no visualization decorations.
+
+---
+
+# 21. Current Dataset Relationship
 
 ```text
                     Kerala 2026 Flood
-
-                NRSC/NDEM Flood Mapping
-                09 Aug 2026 - 18 Hr
-                         │
-                         ▼
-          kerala_flood_09082026.geojson
-                         │
-                    544 polygons
-                         │
-                         ▼
-                flooded coordinate
-                         
-             9.764188285, 76.447798435
-                         │
-          ┌──────────────┴──────────────┐
-          │                             │
-          ▼                             ▼
-
-   BEFORE FLOOD                   FLOOD/EVENT
-   Sentinel-1                     Sentinel-1
-
-   29 Jul 2026                    10 Aug 2026
-
-   pre_flood_                     post_flood_
-   20260729.tif                   20260810.tif
-
-   VV + VH                        VV + VH
-          │                             │
-          └──────────────┬──────────────┘
-                         │
-                         ▼
-                  Change Detection
-                         +
-                         │
-                         ▼
-                  NRSC Flood Label
+                           │
+                           │
+                           ▼
+                  NRSC/NDEM Flood Map
+                  09 Aug 2026 18:00
+                           │
+                           ▼
+             kerala_flood_09082026.geojson
+                           │
+                     544 polygons
+                           │
+                           ▼
+                  Selected flood point
+            9.764188285, 76.447798435
+                           │
+                           ▼
+                  ~10 km × 10 km AOI
+                           │
+            ┌──────────────┴──────────────┐
+            │                             │
+            ▼                             ▼
+       SENTINEL-1                    SENTINEL-2
+           SAR                          OPTICAL
+            │                             │
+        VV + VH                     B04+B03+B02
+            │                             │
+       ┌────┴────┐                  ┌─────┴─────┐
+       │         │                  │           │
+      PRE      FLOOD               PRE        FLOOD
+    29 Jul     10 Aug             28 Jul      10 Aug
+       │         │                  │           │
+       │         │                  │        CLOUDY
+       │         │                  │           │
+       └────┬────┘                  └─────┬─────┘
+            │                             │
+            ▼                             ▼
+       PRIMARY DATA                  CONTEXTUAL
+      FOR FLOOD CHANGE                 DATA
+            │
+            │
+            ▼
+       NRSC flood label
 ```
 
-## In short
+---
 
-The three most important data files are:
+# 22. Recommended Primary Flood Inputs
+
+For actual flood/change detection, the primary data should currently be:
+
+```text
+Sentinel-1 PRE
+29 July 2026
+
++
+
+Sentinel-1 FLOOD
+10 August 2026
+
++
+
+NRSC Flood Label
+09 August 2026 18:00
+```
+
+If both SAR polarizations are supported:
+
+```text
+INPUT PRE:
+VV_pre + VH_pre
+
+INPUT FLOOD:
+VV_flood + VH_flood
+
+LABEL:
+NRSC flood extent
+```
+
+If only **one SAR image/channel per timestamp** is supported:
+
+```text
+INPUT 1:
+imagery/processed/pre_flood_VV.png
+
+INPUT 2:
+imagery/processed/flood_VV.png
+
+LABEL:
+kerala_flood_09082026.geojson
+```
+
+with:
+
+```text
+VV = selected single Sentinel-1 polarization
+```
+
+---
+
+# 23. Most Important Raw Data Files
 
 ```text
 kerala_flood_09082026.geojson
-    ↓
+        ↓
 NRSC official flood extent / label
 
 
 imagery/pre_flood_20260729.tif
-    ↓
-Sentinel-1 image BEFORE flood
+        ↓
+Sentinel-1 SAR BEFORE flood
 
 
 imagery/post_flood_20260810.tif
-    ↓
-Sentinel-1 image DURING/immediately after flood
+        ↓
+Sentinel-1 SAR FLOOD / immediately after mapped event
+
+
+optical/pre_flood_s2_20260728.tif
+        ↓
+Sentinel-2 optical PRE-flood
+
+
+optical/flood_s2_20260810.tif
+        ↓
+Sentinel-2 optical flood-period image
+BUT heavily cloud-obscured
 ```
 
-So for the ML/data pipeline, think of it simply as:
+---
+
+# 24. Simplified Current ML Pipeline
+
+For a single-polarization SAR pipeline:
 
 ```text
-INPUT 1 = pre_flood_20260729.tif
+           PRE-FLOOD VV
+           29 Jul 2026
+                │
+                │
+                ▼
+        pre_flood_VV.png
+                │
+                │
+                ├──────────────┐
+                │              │
+                │              ▼
+                │       CHANGE DETECTION
+                │              ▲
+                │              │
+                ├──────────────┘
+                │
+                ▼
+          FLOOD VV
+          10 Aug 2026
+                │
+                ▼
+          flood_VV.png
 
-INPUT 2 = post_flood_20260810.tif
 
-LABEL   = kerala_flood_09082026.geojson
+                 +
+                 │
+                 ▼
+
+      NRSC Flood Ground Truth
+       09 Aug 2026 18:00
+                 │
+                 ▼
+kerala_flood_09082026.geojson
 ```
 
-The next logical stage is to **clip/rasterize the NRSC GeoJSON to exactly the same 10 × 10 km TIFF extent**, giving us something like `flood_mask.tif`. Then all three datasets will be spatially aligned and ready for pixel-level comparison or model training.
+---
+
+# 25. Important Current Limitation
+
+The NRSC label is still vector GeoJSON covering a much larger Kerala flood extent.
+
+The satellite sample is a smaller approximately:
+
+```text
+10 km × 10 km
+```
+
+raster AOI.
+
+Therefore the label still needs to be:
+
+1. clipped to the exact satellite AOI,
+2. rasterized,
+3. aligned to the satellite raster dimensions/geotransform.
+
+The desired result is something such as:
+
+```text
+flood_mask.tif
+```
+
+where:
+
+```text
+0 = non-flood
+1 = flood
+```
+
+with exactly the same:
+
+```text
+width
+height
+bounds
+CRS
+pixel grid
+```
+
+as the Sentinel-1 raster.
+
+This will give the final aligned dataset:
+
+```text
+PRE SAR
+   +
+FLOOD SAR
+   +
+NRSC binary flood mask
+   ↓
+pixel-aligned ML sample
+```
+
+That is the next major preprocessing stage.
