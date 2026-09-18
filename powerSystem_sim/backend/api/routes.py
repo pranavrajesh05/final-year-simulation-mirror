@@ -1,148 +1,214 @@
-"""FastAPI application: simulation & restoration endpoints."""
+"""FastAPI service for the restoration decision-support dashboard.
+
+Run: .venv/bin/python -m uvicorn backend.api.routes:app --app-dir powerSystem_sim --port 8000
+"""
 
 from __future__ import annotations
 
-import copy
-import uuid
+import json
+import threading
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Query
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
-from backend.metrics.performance_metrics import extract_state
-from backend.networks import network_loader, network_registry
-from backend.reporting import restoration_report
-from backend.restoration import baseline_strategies, restoration_engine
-from backend.simulation import power_flow, results, simulate
-from backend.simulation.contingency import apply_contingency
-from backend.topology.layout import compute_positions, layout_payload, status_snapshot
+from backend import config
+from backend.metrics.state import extract_state, public
+from backend.ml.surrogate import load_surrogate
+from backend.networks import reliability
+from backend.networks.pglib import element_catalog, load_network
+from backend.provenance import read_manifest
+from backend.reporting.pipeline import (available_policies, jsonable, load_saved, run_scenario, save_scenario)
+from backend.restoration.actions import repair_candidates, switching_candidates
+from backend.restoration.verification import Evaluator
+from backend.simulation.contingency import list_scenarios, load_scenario, validate_scenario
+from backend.simulation.damage import simulate_damage, summary
+from backend.simulation.powerflow import run_ac
+from backend.topology.layout import compute_positions, status_snapshot
 
-app = FastAPI(title="Power-System Simulation & Restoration Platform")
+app = FastAPI(title="Post-disaster Grid Restoration - Decision Support API")
+app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
 
-SESSIONS: dict[str, dict] = {}
-
-
-class Outage(BaseModel):
-    element_type: str
-    element_id: int
-
-
-class ContingencyRequest(BaseModel):
-    outages: list[Outage]
-    name: str = "scenario"
+_lock = threading.Lock()
+_custom: dict[str, dict] = {}
 
 
-class PlanRequest(BaseModel):
-    outages: list[Outage] = Field(default_factory=list)
-    name: str = "scenario"
+class Contingency(BaseModel):
+    component_type: str
+    id: int
+    status: str = "out"
+    derate_pct: float | None = None
+    repair_h: float | None = None
+    risk: str | None = None
+    flood_depth_m: float | None = None
+    note: str | None = None
 
 
-class ReportRequest(BaseModel):
-    plan_id: str
+class ScenarioIn(BaseModel):
+    id: str = Field(default="CUSTOM", pattern=r"^[A-Za-z0-9_-]{1,40}$")
+    name: str = "Custom scenario"
+    description: str = ""
+    source: str = "flood_pipeline"
+    contingencies: list[Contingency]
 
 
-def _net(network_id: str):
+def _scenario(sid: str) -> dict:
+    if sid in _custom:
+        return _custom[sid]
     try:
-        factory = network_registry.get_factory(network_id)
+        return load_scenario(sid)
     except KeyError as e:
-        raise HTTPException(status_code=404, detail=str(e))
-    net = factory()
-    if not network_loader.validate_base_case(net):
-        raise HTTPException(status_code=400, detail="Base case did not converge")
-    return net
+        raise HTTPException(404, str(e))
 
 
-@app.get("/networks")
-def list_networks():
-    return network_registry.list_networks()
+@app.get("/health")
+def health():
+    return {"ok": True}
 
 
-@app.post("/networks/{network_id}/load")
-def load_network(network_id: str):
-    net = _net(network_id)
-    converged = power_flow.run_power_flow(net)
-    state = results.simulation_state(net, converged)
-    session_id = str(uuid.uuid4())
-    SESSIONS[session_id] = {"network_id": network_id, "healthy_net": copy.deepcopy(net)}
-    return {
-        "session_id": session_id,
-        "network_id": network_id,
-        "healthy_state": state,
-        "layout": layout_payload(net),
-        "elements": network_loader.element_catalog(net),
-    }
-
-
-@app.post("/networks/{network_id}/contingency")
-def apply_and_simulate(network_id: str, body: ContingencyRequest):
-    net = _net(network_id)
-    positions = compute_positions(net)
-    healthy_converged = power_flow.run_power_flow(net)
-    healthy = results.simulation_state(net, healthy_converged)
-
-    applied = apply_contingency(net, [o.model_dump() for o in body.outages])
-    state = simulate.simulate_state(net)
-
-    session_id = str(uuid.uuid4())
-    SESSIONS[session_id] = {
-        "network_id": network_id,
-        "contingency": applied,
-        "post_net": copy.deepcopy(net),
-    }
-    return {
-        "session_id": session_id,
+@app.get("/overview")
+def overview():
+    net = load_network()
+    healthy = public(extract_state(net, run_ac(net)))
+    val_file = config.VALIDATION_DIR / "validation_report.json"
+    ml_file = config.MODEL_DIR / "metrics.json"
+    validation = json.loads(val_file.read_text()) if val_file.exists() else None
+    ml = json.loads(ml_file.read_text()) if ml_file.exists() else None
+    return jsonable({
+        "network": {"name": "IEEE 57-bus (PGLib-OPF v23.07)", "buses": len(net.bus), "lines": len(net.line),
+                    "transformers": len(net.trafo), "generators": len(net.gen), "loads": len(net.load),
+                    "total_load_mw": float(net.load.p_nominal.sum()), "reference_opf_cost": net.reference_opf_cost},
         "healthy_state": healthy,
-        "contingency": applied,
-        "post_contingency_state": state,
-        "layout": layout_payload(net, positions),
-    }
+        "policies": available_policies(),
+        "scenarios": list_scenarios() + [{"id": k, "name": v["name"], "description": v.get("description"),
+                                          "source": v.get("source"), "n_contingencies": len(v["contingencies"])}
+                                         for k, v in _custom.items()],
+        "validation": {k: {"name": c["name"], "passed": c.get("passed")} for k, c in validation["checks"].items()}
+        if validation else None,
+        "ml": {"dataset": ml["dataset"], "ranking": ml["ranking"],
+               "feasibility": ml["classification"]["y_feasible"]} if ml else None,
+        "reliability": reliability.summary(),
+        "config": {"crews": config.REPAIR_CREWS, "top_k": config.TOP_K, "score_weights": config.SCORE_WEIGHTS,
+                   "voltage_gate": "PGLib bus limits (0.94-1.06 pu)",
+                   "load_priority_weight": config.LOAD_PRIORITY_WEIGHT,
+                   "cold_load_multiplier": config.COLD_LOAD_MULTIPLIER,
+                   "kpi_time_points_h": config.KPI_TIME_POINTS_H,
+                   "voltage_report_band": [config.REPORT_VMIN_PU, config.REPORT_VMAX_PU],
+                   "thermal_limit_pct": config.THERMAL_LIMIT_PCT},
+    })
 
 
-@app.post("/networks/{network_id}/restoration/plan")
-def generate_plan(network_id: str, body: PlanRequest):
-    net = _net(network_id)
-    positions = compute_positions(net)
-    healthy_conv = power_flow.run_power_flow(net)
-    healthy = results.simulation_state(net, healthy_conv)
-
-    apply_contingency(net, [o.model_dump() for o in body.outages])
-    post = simulate.simulate_state(net)
-    post_layout = status_snapshot(net)
-
-    plan = restoration_engine.run_restoration(net, opf_verify=True)
-
-    comparison = {
-        "proposed": _summary(plan),
-        "random": _summary(baseline_strategies.run_baseline(net, "random")),
-        "fixed": _summary(baseline_strategies.run_baseline(net, "fixed")),
-    }
-
-    report = restoration_report.write_report(
-        network_id, body.name, [o.model_dump() for o in body.outages],
-        healthy, post, plan, comparison,
-    )
-
-    return {
-        "plan": plan,
-        "positions": positions,
-        "post_layout": post_layout,
-        "comparison": comparison,
-        "report": report,
-    }
+@app.get("/network")
+def network():
+    net = load_network()
+    run_ac(net)
+    return jsonable({"positions": compute_positions(net), "snapshot": status_snapshot(net),
+                     "elements": element_catalog(net)})
 
 
-@app.post("/networks/{network_id}/restoration/report")
-def generate_report(network_id: str, body: ReportRequest):
-    net = _net(network_id)
-    plan = restoration_engine.run_restoration(net, opf_verify=True)
-    report = restoration_report.write_report(
-        network_id, body.plan_id, [], {}, {}, plan, None
-    )
-    return report
+@app.get("/scenarios")
+def scenarios():
+    return list_scenarios()
 
 
-def _summary(result: dict) -> dict:
-    return {
-        "steps": result["steps"],
-        "final_state": result["final_state"],
-        "n_steps": len(result["steps"]),
-    }
+@app.get("/scenarios/{sid}")
+def scenario(sid: str):
+    return _scenario(sid)
+
+
+@app.post("/scenarios/{sid}/simulate")
+def simulate(sid: str):
+    damage = simulate_damage(_scenario(sid))
+    return jsonable({**summary(damage), "snapshot": status_snapshot(damage["net"]),
+                     "positions": compute_positions(damage["net"])})
+
+
+@app.get("/scenarios/{sid}/candidates")
+def candidates(sid: str):
+    """Blocks 6-9 at the damaged state: action space, filters, ML prediction vs AC truth."""
+    damage = simulate_damage(_scenario(sid))
+    net, book = damage["net"], damage["book"]
+    pre = extract_state(net, run_ac(net))
+    cands, filtered = switching_candidates(net, book)
+    surrogate = load_surrogate()
+    preds = surrogate.predict(net, book, pre, cands) if surrogate else [None] * len(cands)
+    ev = Evaluator()
+    rows = []
+    for c, p in zip(cands, preds):
+        r = ev.evaluate(net, book, c, pre)
+        rows.append({"action": c, "ac": {"score": r["score"], "feasible": not r["reasons"], "reasons": r["reasons"][:3],
+                                         "served_mw": r["post"]["served_mw"], "vmin_pu": r["post"]["vmin_pu"],
+                                         "max_line_loading_pct": r["post"]["max_line_loading_pct"]},
+                     "ml": p})
+    ac_rank = sorted(range(len(rows)), key=lambda i: -rows[i]["ac"]["score"]["S"])
+    for pos, i in enumerate(ac_rank):
+        rows[i]["ac_rank"] = pos + 1
+    if surrogate:
+        ml_rank = sorted(range(len(rows)), key=lambda i: -(rows[i]["ml"]["S"] if rows[i]["ml"]["p_feasible"] >= 0.5
+                                                          else rows[i]["ml"]["S"] - 1))
+        for pos, i in enumerate(ml_rank):
+            rows[i]["ml_rank"] = pos + 1
+    return jsonable({"state": public(pre), "candidates": rows, "filtered": filtered,
+                     "repairs": repair_candidates(net, book), "top_k": config.TOP_K,
+                     "ac_solves": ev.ac_solves})
+
+
+@app.get("/scenarios/{sid}/results")
+def results(sid: str, refresh: bool = Query(False)):
+    cached = None if refresh else load_saved(sid)
+    if cached:
+        return cached
+    with _lock:
+        result = run_scenario(_scenario(sid))
+        save_scenario(result)
+    return result
+
+
+@app.post("/scenarios/custom")
+def custom(body: ScenarioIn):
+    scenario = body.model_dump(exclude_none=True)
+    errors = validate_scenario(load_network(), scenario)
+    if errors:
+        raise HTTPException(422, "; ".join(errors))
+    _custom[scenario["id"]] = scenario
+    with _lock:
+        result = run_scenario(scenario)
+        save_scenario(result)
+    return result
+
+
+@app.get("/validation")
+def validation():
+    f = config.VALIDATION_DIR / "validation_report.json"
+    if not f.exists():
+        from backend.validation.crosscheck import run_all
+        return jsonable(run_all())
+    return json.loads(f.read_text())
+
+
+@app.get("/ml/metrics")
+def ml_metrics():
+    f = config.MODEL_DIR / "metrics.json"
+    if not f.exists():
+        raise HTTPException(404, "Surrogate not trained yet (scripts/train_surrogate.py)")
+    return json.loads(f.read_text())
+
+
+@app.get("/sources")
+def sources():
+    return read_manifest()
+
+
+EXPORTABLE = {"comparison.csv", "recovery_curves.png", "policy_comparison.png", "results.json"}
+
+
+@app.get("/export/{sid}/{filename}")
+def export(sid: str, filename: str):
+    allowed = EXPORTABLE | {f"plan_{p}.csv" for p in config.POLICIES} | {f"crews_{p}.csv" for p in config.POLICIES}
+    if filename not in allowed or not sid.replace("_", "").replace("-", "").isalnum():
+        raise HTTPException(404, "not exportable")
+    path = config.OUTPUT_DIR / sid / filename
+    if not path.exists():
+        raise HTTPException(404, "not generated yet")
+    return FileResponse(path, filename=filename)

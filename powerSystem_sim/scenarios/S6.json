@@ -1,0 +1,49 @@
+{
+  "id": "S6",
+  "name": "Severe mixed flood damage",
+  "description": "Substation B8 inundated (dewatering 72 h), line L10 and transformer T0 damaged, unit G12 derated 50% by flooded auxiliaries.",
+  "contingencies": [
+    {
+      "component_type": "bus",
+      "id": 8,
+      "status": "out",
+      "risk": "high",
+      "flood_depth_m": 1.5,
+      "note": "control room and yard flooded"
+    },
+    {
+      "component_type": "line",
+      "id": 10,
+      "status": "out",
+      "risk": "high",
+      "flood_depth_m": 1.6,
+      "note": "tower collapse"
+    },
+    {
+      "component_type": "trafo",
+      "id": 0,
+      "status": "out",
+      "risk": "medium",
+      "flood_depth_m": 0.9,
+      "note": "bushing flashover"
+    },
+    {
+      "component_type": "gen",
+      "id": 6,
+      "status": "derated",
+      "derate_pct": 50,
+      "risk": "medium",
+      "flood_depth_m": 0.7,
+      "note": "auxiliary systems flooded"
+    }
+  ],
+  "source": "manual (illustrative)",
+  "notes": "Illustrative Kerala (Aug 2018) flood use case mapped onto the IEEE-57 benchmark. IEEE-57 components are a benchmark abstraction, not KSEB assets. Repair times default to RTS-GMLC class medians unless stated. load_priority is illustrative: 3 = critical feeders (district hospital B9, water works B31, telecom hub B25), 2 = important (industrial B8, B12), 1 = normal.",
+  "load_priority": {
+    "9": 3,
+    "31": 3,
+    "25": 3,
+    "8": 2,
+    "12": 2
+  }
+}

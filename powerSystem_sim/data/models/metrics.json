@@ -1,0 +1,211 @@
+{
+  "dataset": {
+    "samples": 26203,
+    "scenarios": 233,
+    "train_samples": 21305,
+    "test_samples": 4898,
+    "train_scenarios": 186,
+    "test_scenarios": 47,
+    "feasible_rate": 0.6400412166545816,
+    "features": 47,
+    "split": "GroupShuffleSplit by scenario, 80/20"
+  },
+  "regression": {
+    "y_S": {
+      "label": "score S(a)",
+      "xgboost": {
+        "MAE": 0.020587921785890532,
+        "RMSE": 0.09901305901368437,
+        "R2": 0.21356201015098042
+      },
+      "mlp": {
+        "MAE": 0.02989959987226107,
+        "RMSE": 0.10130438864612831,
+        "R2": 0.17674183267099208
+      }
+    },
+    "y_dL_mw": {
+      "label": "delta served load (MW)",
+      "xgboost": {
+        "MAE": 1.3950734500998438,
+        "RMSE": 28.624399027683122,
+        "R2": 0.7823148603438534
+      },
+      "mlp": {
+        "MAE": 3.3221559118978257,
+        "RMSE": 32.25168202731162,
+        "R2": 0.7236491741161218
+      }
+    },
+    "y_vmin_pu": {
+      "label": "post-action Vmin (pu)",
+      "xgboost": {
+        "MAE": 0.004659572661820672,
+        "RMSE": 0.01728606777325391,
+        "R2": 0.9113090982781927
+      },
+      "mlp": {
+        "MAE": 0.014462989521935168,
+        "RMSE": 0.027858468972913934,
+        "R2": 0.7696431465047743
+      }
+    },
+    "y_max_loading_pct": {
+      "label": "post-action max line loading (%)",
+      "xgboost": {
+        "MAE": 0.6757676012193722,
+        "RMSE": 2.2638066203431744,
+        "R2": 0.9810575936604289
+      },
+      "mlp": {
+        "MAE": 0.8851606407039837,
+        "RMSE": 2.9961652299888186,
+        "R2": 0.9668191110643546
+      }
+    }
+  },
+  "classification": {
+    "y_feasible": {
+      "label": "physics-gate feasibility",
+      "xgboost": {
+        "accuracy": 0.8685177623519804,
+        "precision": 0.8794080604534005,
+        "recall": 0.9145383104125737,
+        "f1": 0.8966292134831461,
+        "roc_auc": 0.9133025107003795,
+        "unsafe_predictions": 383,
+        "unsafe_rate_of_predicted_feasible": 0.1205919395465995
+      },
+      "mlp": {
+        "accuracy": 0.8342180481829318,
+        "precision": 0.8453481207640172,
+        "recall": 0.8984937786509496,
+        "f1": 0.8711111111111111,
+        "roc_auc": 0.868847370611708,
+        "unsafe_predictions": 502,
+        "unsafe_rate_of_predicted_feasible": 0.15465187923598275
+      }
+    }
+  },
+  "ranking": {
+    "xgboost": {
+      "decisions": 373,
+      "top1_agreement": 0.6300268096514745,
+      "best_in_top5": 0.8927613941018767
+    },
+    "mlp": {
+      "decisions": 373,
+      "top1_agreement": 0.3806970509383378,
+      "best_in_top5": 0.774798927613941
+    }
+  },
+  "latency": {
+    "xgboost": {
+      "ms_per_50_candidates": 0.4675533395493403
+    },
+    "mlp": {
+      "ms_per_50_candidates": 0.24606916005723178
+    },
+    "reference_ac_power_flow_ms_per_candidate": 18.020297232821274
+  },
+  "feature_importance_S": [
+    {
+      "feature": "added_load_mw",
+      "importance": 0.2672516107559204
+    },
+    {
+      "feature": "cold_load_mw",
+      "importance": 0.15870141983032227
+    },
+    {
+      "feature": "headroom_mw",
+      "importance": 0.14737947285175323
+    },
+    {
+      "feature": "headroom_margin_mw",
+      "importance": 0.09871380031108856
+    },
+    {
+      "feature": "island_headroom_mw",
+      "importance": 0.08872503787279129
+    },
+    {
+      "feature": "hop_a",
+      "importance": 0.04966677725315094
+    },
+    {
+      "feature": "load_priority",
+      "importance": 0.04802604019641876
+    },
+    {
+      "feature": "max_line_loading_pct",
+      "importance": 0.04642242565751076
+    },
+    {
+      "feature": "hop_b",
+      "importance": 0.02479570358991623
+    },
+    {
+      "feature": "online_capacity_mw",
+      "importance": 0.014236326329410076
+    },
+    {
+      "feature": "energized_bus_pct",
+      "importance": 0.011948377825319767
+    },
+    {
+      "feature": "served_pct",
+      "importance": 0.009505582973361015
+    }
+  ],
+  "feature_names": [
+    "served_pct",
+    "energized_bus_pct",
+    "vmin_pu",
+    "vmax_pu",
+    "max_line_loading_pct",
+    "islands",
+    "band_voltage_violations",
+    "overloaded_branches",
+    "online_capacity_mw",
+    "headroom_mw",
+    "out_components",
+    "shed_load_mw",
+    "kind_close_line",
+    "kind_restore_trafo",
+    "kind_sync_islands",
+    "kind_reenergize_substation",
+    "kind_restart_gen",
+    "kind_reconnect_load",
+    "etype_line",
+    "etype_trafo",
+    "etype_gen",
+    "etype_load",
+    "etype_bus",
+    "term_a_energized",
+    "term_b_energized",
+    "vm_a",
+    "vm_b",
+    "hop_a",
+    "hop_b",
+    "deg_a",
+    "deg_b",
+    "rating_mw",
+    "healthy_flow_mw",
+    "added_load_mw",
+    "dark_load_behind_mw",
+    "sync_flag",
+    "local_max_loading_pct",
+    "gen_max_p_mw",
+    "black_start",
+    "duration_h",
+    "flood_risk",
+    "flood_depth_m",
+    "load_priority",
+    "critical_flag",
+    "island_headroom_mw",
+    "cold_load_mw",
+    "headroom_margin_mw"
+  ],
+  "train_time_s": 21.9
+}

@@ -1,0 +1,33 @@
+{
+  "id": "S2",
+  "name": "Flooded transformer bay",
+  "description": "Water ingress damages transformer T10 (B13-B49) and derates parallel corridor L10.",
+  "contingencies": [
+    {
+      "component_type": "trafo",
+      "id": 10,
+      "status": "out",
+      "risk": "high",
+      "flood_depth_m": 1.4,
+      "note": "transformer tank flooded"
+    },
+    {
+      "component_type": "line",
+      "id": 10,
+      "status": "derated",
+      "derate_pct": 30,
+      "risk": "medium",
+      "flood_depth_m": 0.6,
+      "note": "sagging conductor clearance"
+    }
+  ],
+  "source": "manual (illustrative)",
+  "notes": "Illustrative Kerala (Aug 2018) flood use case mapped onto the IEEE-57 benchmark. IEEE-57 components are a benchmark abstraction, not KSEB assets. Repair times default to RTS-GMLC class medians unless stated. load_priority is illustrative: 3 = critical feeders (district hospital B9, water works B31, telecom hub B25), 2 = important (industrial B8, B12), 1 = normal.",
+  "load_priority": {
+    "9": 3,
+    "31": 3,
+    "25": 3,
+    "8": 2,
+    "12": 2
+  }
+}

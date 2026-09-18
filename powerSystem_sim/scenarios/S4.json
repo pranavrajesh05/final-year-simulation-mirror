@@ -1,0 +1,40 @@
+{
+  "id": "S4",
+  "name": "Corridor N-3 along the river",
+  "description": "Three transmission lines sharing a riverside right-of-way fail together (L6, L7, L10).",
+  "contingencies": [
+    {
+      "component_type": "line",
+      "id": 7,
+      "status": "out",
+      "risk": "high",
+      "flood_depth_m": 2.1,
+      "note": "common-corridor failure"
+    },
+    {
+      "component_type": "line",
+      "id": 10,
+      "status": "out",
+      "risk": "high",
+      "flood_depth_m": 1.6,
+      "note": "common-corridor failure"
+    },
+    {
+      "component_type": "line",
+      "id": 6,
+      "status": "out",
+      "risk": "medium",
+      "flood_depth_m": 0.9,
+      "note": "common-corridor failure"
+    }
+  ],
+  "source": "manual (illustrative)",
+  "notes": "Illustrative Kerala (Aug 2018) flood use case mapped onto the IEEE-57 benchmark. IEEE-57 components are a benchmark abstraction, not KSEB assets. Repair times default to RTS-GMLC class medians unless stated. load_priority is illustrative: 3 = critical feeders (district hospital B9, water works B31, telecom hub B25), 2 = important (industrial B8, B12), 1 = normal.",
+  "load_priority": {
+    "9": 3,
+    "31": 3,
+    "25": 3,
+    "8": 2,
+    "12": 2
+  }
+}

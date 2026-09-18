@@ -1,0 +1,51 @@
+{
+  "id": "S7",
+  "name": "Transformer destroyed, replacement pending",
+  "description": "Substation B18 transformers are destroyed by the flood; replacements are weeks away, so part of the demand stays unserved and the plan must restore everything else around it.",
+  "source": "manual (illustrative)",
+  "contingencies": [
+    {
+      "component_type": "trafo",
+      "id": 0,
+      "status": "out",
+      "repairable": false,
+      "risk": "high",
+      "flood_depth_m": 2.4,
+      "note": "transformer destroyed; spare unit not available within the horizon"
+    },
+    {
+      "component_type": "trafo",
+      "id": 1,
+      "status": "out",
+      "repairable": false,
+      "risk": "high",
+      "flood_depth_m": 2.4,
+      "note": "parallel transformer destroyed"
+    },
+    {
+      "component_type": "line",
+      "id": 7,
+      "status": "out",
+      "risk": "high",
+      "flood_depth_m": 1.9,
+      "note": "tower collapse"
+    },
+    {
+      "component_type": "gen",
+      "id": 6,
+      "status": "derated",
+      "derate_pct": 40,
+      "risk": "medium",
+      "flood_depth_m": 0.8,
+      "note": "auxiliary systems flooded"
+    }
+  ],
+  "load_priority": {
+    "9": 3,
+    "31": 3,
+    "25": 3,
+    "8": 2,
+    "12": 2
+  },
+  "notes": "Illustrative Kerala (Aug 2018) flood use case mapped onto the IEEE-57 benchmark. IEEE-57 components are a benchmark abstraction, not KSEB assets. load_priority is illustrative: 3 = critical feeders (district hospital B9, water works B31, telecom hub B25), 2 = important (industrial B8, B12), 1 = normal."
+}

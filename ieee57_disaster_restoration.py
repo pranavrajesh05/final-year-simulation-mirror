@@ -186,7 +186,6 @@ def main() -> None:
     results = execute_scenario(net, scenario)
     results.to_csv(args.outdir / "restoration_results.csv", index=False)
     make_plots(results, args.outdir / "restoration_summary.png")
-
     print("IEEE-57 disaster/restoration simulation complete")
     print(f"Selected representative outage lines: {outages}")
     print(results.to_string(index=False, float_format=lambda x: f"{x:.3f}"))

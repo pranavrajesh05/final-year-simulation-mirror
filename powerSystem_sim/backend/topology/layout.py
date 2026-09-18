@@ -8,6 +8,7 @@ status of every element for each simulated state. The UI only renders.
 from __future__ import annotations
 
 import math
+from functools import lru_cache
 
 import networkx as nx
 import pandas as pd
@@ -28,9 +29,17 @@ def _graph(net) -> nx.Graph:
     return g
 
 
-def compute_positions(net) -> dict[int, list[float]]:
-    """Deterministic layout (Kamada-Kawai, spring fallback), scaled to view."""
-    g = _graph(net)
+def compute_positions(net=None) -> dict[int, list[float]]:
+    """Deterministic layout of the intact network (Kamada-Kawai), scaled to view.
+    Always computed on the healthy topology so nodes never move between scenarios."""
+    return _intact_positions()
+
+
+@lru_cache(maxsize=1)
+def _intact_positions() -> dict[int, list[float]]:
+    from backend.networks.pglib import load_network
+
+    g = _graph(load_network())
     try:
         raw = nx.kamada_kawai_layout(g)
     except Exception:
@@ -66,7 +75,7 @@ def status_snapshot(net) -> dict:
         v = None
         if b in vm.index and pd.notna(vm.at[b]) and math.isfinite(vm.at[b]):
             v = round(float(vm.at[b]), 4)
-        buses.append({"id": int(b), "in_service": bool(net.bus.at[b, "in_service"]), "vm_pu": v})
+        buses.append({"id": int(b), "name": f"B{int(b)}", "in_service": bool(net.bus.at[b, "in_service"]), "vm_pu": v})
 
     lines = []
     loading = net.res_line.loading_percent if "res_line" in net and len(net.res_line) else pd.Series(dtype=float)
@@ -101,8 +110,13 @@ def status_snapshot(net) -> dict:
                 "loading_pct": val,
             })
 
+    res_gen = net.res_gen if "res_gen" in net and len(net.res_gen) else None
     gens = [
-        {"id": int(i), "bus": int(r.bus), "in_service": bool(r.in_service)}
+        {"id": int(i), "name": str(r["name"]), "bus": int(r.bus), "in_service": bool(r.in_service),
+         "fuel": str(r.get("fuel", "")), "black_start": bool(r.get("black_start", False)),
+         "p_mw": (round(float(res_gen.at[i, "p_mw"]), 1)
+                  if res_gen is not None and i in res_gen.index and pd.notna(res_gen.at[i, "p_mw"]) else None),
+         "max_p_mw": round(float(r.max_p_mw), 1)}
         for i, r in net.gen.iterrows()
     ]
     loads = [
@@ -111,6 +125,9 @@ def status_snapshot(net) -> dict:
             "bus": int(r.bus),
             "in_service": bool(r.in_service),
             "p_mw": round(float(r.p_mw), 2),
+            "p_nominal": round(float(r.get("p_nominal", r.p_mw)), 2),
+            "served_frac": round(float(r.get("served_frac", 1.0)), 3),
+            "name": str(r["name"]),
         }
         for i, r in net.load.iterrows()
     ]

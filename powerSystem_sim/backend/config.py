@@ -1,55 +1,100 @@
-"""Central configuration for the simulation platform.
+"""Central configuration.
 
-All thresholds and weights are documented here so the research choices are
-transparent and tunable.
+Every parameter carries its provenance: SOURCE (a dataset/standard in
+data/SOURCES.json) or ASSUMPTION (a documented modelling choice that is
+reported alongside results).
 """
 
 from pathlib import Path
 
-BACKEND_ROOT = Path(__file__).resolve().parent
-REPORTS_DIR = BACKEND_ROOT / "reports"
-OUTPUTS_DIR = BACKEND_ROOT / "outputs"
+ROOT = Path(__file__).resolve().parents[1]
+DATA_DIR = ROOT / "data"
+SCENARIO_DIR = ROOT / "scenarios"
+OUTPUT_DIR = ROOT / "outputs"
+MODEL_DIR = DATA_DIR / "models"
+VALIDATION_DIR = DATA_DIR / "validation"
 
-# Voltage operating band (per unit).
-# Note: pandapower's IEEE-57 case has a natively low-voltage region
-# (~0.72 p.u. at buses 30-35). Voltage is therefore treated as a *soft*
-# scoring penalty and a reported metric, NOT a hard feasibility gate.
-VMIN_PU = 0.95
-VMAX_PU = 1.05
+# SOURCE: PGLib-OPF v23.07, IEEE 57-bus (CC-BY 4.0).
+PGLIB_CASE = DATA_DIR / "grid" / "pglib_opf_case57_ieee.m"
+PGLIB_BASELINE = DATA_DIR / "grid" / "PGLIB_BASELINE.md"
+PGLIB_CASE_NAME = "pglib_opf_case57_ieee"
 
-# Thermal limit for lines/transformers (percent of rated loading).
-MAX_LOADING_PCT = 100.0
+# SOURCE: RTS-GMLC (IEEE RTS-96 based) reliability tables.
+RTS_BRANCH_CSV = DATA_DIR / "reliability" / "rts_gmlc_branch.csv"
+RTS_GEN_CSV = DATA_DIR / "reliability" / "rts_gmlc_gen.csv"
 
-# Thermal-rating normalization. The shipped IEEE-57 branch kA ratings are
-# unrealistically high (~11-50 kA), making loading_percent ~1%. We rescale
-# the branch ratings so the worst-loaded branch in the healthy base case
-# sits at this percentage, using a single global rating per element type.
-# This preserves the real, computed relative flow distribution while giving
-# thermal overloads a meaningful margin for contingency study.
-BASE_PEAK_LOADING_PCT = 80.0
-NORMALIZE_THERMAL_RATINGS = True
+F_HZ = 50.0  # ASSUMPTION: Indian grid frequency; per-unit results are frequency independent.
 
-# State classification thresholds (documented in simulation_plan.md section 20).
-# Order matters: evaluated top to bottom.
+# --- Verification gate (architecture block 9) ---------------------------------
+# SOURCE: per-bus equipment limits from the PGLib case (0.94-1.06 p.u.).
+USE_CASE_VOLTAGE_LIMITS = True
+# Architecture block 9 / dashboard KPI band. Reported as "voltage violations".
+REPORT_VMIN_PU = 0.95
+REPORT_VMAX_PU = 1.05
+THERMAL_LIMIT_PCT = 100.0          # SOURCE: PGLib rate_a
+GEN_P_TOL_MW = 1.0                 # numerical tolerance on generator limits
+GEN_Q_TOL_MVAR = 1.0
+VOLTAGE_TOL_PU = 1e-3
+SERVED_TOL_MW = 0.5
+
+# --- Damage simulation (architecture block 5) ----------------------------------
+# ASSUMPTION: branch protection trips sustained overloads above this loading
+# before operators can intervene (quasi-steady-state cascade model).
+CASCADE_TRIP_PCT = 120.0
+CASCADE_MAX_ROUNDS = 20
+# ASSUMPTION: value of lost load used only to make shedding the last resort in
+# the emergency OPF (gen marginal costs in PGLib are 17-37 $/MWh).
+VOLL_PER_MWH = 5000.0
+
+# --- Restoration model (architecture blocks 6-10) ------------------------------
+REPAIR_CREWS = 3                   # ASSUMPTION
+SWITCHING_TIME_H = 0.25            # ASSUMPTION: time per switching operation
+SUBSTATION_RESTORE_H = 72.0        # ASSUMPTION: dewatering + inspection of a flooded substation
+# ASSUMPTION: generator fuel -> RTS-GMLC unit type used for MTTR/start times,
+# and black-start capability (gas turbines are the usual black-start units).
+FUEL_TO_RTS_UNIT = {"COW": "STEAM", "NG": "CT", "SYNC": "SYNC_COND"}
+BLACK_START_FUELS = {"NG"}
+MAX_RESTORATION_STEPS = 120
+RADIALITY_REQUIRED = False         # transmission networks are meshed
+
+# --- Practical restoration model ----------------------------------------------
+# ASSUMPTION: load priority classes supplied by the damage assessment
+# (3 = critical feeders: hospitals, water, telecom; 2 = important; 1 = normal).
+# The score's load term and the reported KPIs are weighted by these.
+LOAD_PRIORITY_WEIGHT = {3: 3.0, 2: 1.5, 1: 1.0}
+CRITICAL_PRIORITY = 3
+# ASSUMPTION: cold-load pickup. A feeder that has been de-energized draws more
+# than its nominal demand when restored (loss of diversity, motor and thermostat
+# restart). Pickup steps are sized so the *cold* demand fits the island's
+# headroom, and the physics gate is evaluated at the cold demand level.
+COLD_LOAD_MULTIPLIER = 1.5
+MIN_PICKUP_FRACTION = 0.1          # ignore pickup steps smaller than this share of a load
+ISLAND_RESERVE_FRACTION = 0.05     # ASSUMPTION: keep 5% of online capacity as operating reserve
+# Load-served checkpoints reported alongside the final figure.
+KPI_TIME_POINTS_H = [6, 24, 72]
+
+# Score S(a) = w1*L + w2*B + w3*T + w4*V - w5*O   (architecture block 8)
+#   L: priority-weighted served-load recovery / total priority-weighted load
+#   B: newly energized buses / total buses
+#   T: overloaded branches relieved / max(1, overloaded before)
+#   V: voltage-band violations removed / total buses
+#   O: new overloaded branches (count)
+# ASSUMPTION: hand-set baseline weights (sensitivity: +/-50% changes ENS by <0.1%).
+SCORE_WEIGHTS = {"w1": 1.0, "w2": 0.3, "w3": 0.2, "w4": 0.1, "w5": 0.5}
+
+TOP_K = 5
+REDISPATCH_ON_GATE_FAIL = True     # corrective OPF redispatch before rejecting
+# ASSUMPTION: to energize a cranking path (substation, unit, branch) when all units are at
+# their limits, operators may briefly curtail up to this much load (AC-verified, reported).
+CRANKING_CURTAIL_MAX_MW = 20.0
+RANDOM_SEED = 7
+
+POLICIES = ["hybrid_ml", "ac_only", "priority_pjm"]
+
+# State classification (served %, violations)
 CLASSIFICATION_RULES = [
-    {"state": "NORMAL", "min_served_pct": 98.0, "require_converged": True,
-     "max_violations": 0, "min_energized_bus_pct": 95.0},
-    {"state": "DEGRADED", "min_served_pct": 75.0, "require_converged": True},
-    {"state": "PARTIAL BLACKOUT", "min_served_pct": 25.0},
-    {"state": "SEVERE FAILURE", "min_served_pct": -1.0},
+    ("NORMAL", 99.9, True),
+    ("DEGRADED", 90.0, False),
+    ("PARTIAL BLACKOUT", 25.0, False),
+    ("SEVERE BLACKOUT", -1.0, False),
 ]
-
-# Restoration scoring weights (simulation_plan.md section 25), extended with
-# relief terms so that reducing overloads/voltage stress is also rewarded.
-W_LOAD = 1.0
-W_BUS = 0.5
-W_THERMAL = 2.0   # reward per overloaded element relieved
-W_VOLTAGE = 0.5   # reward per voltage-violating bus relieved
-W_OVERLOAD = 2.0  # penalty per new overloaded element introduced
-
-# Restoration stopping conditions (section 29).
-RESTORATION_TARGET_SERVED_PCT = 95.0
-MAX_RESTORATION_STEPS = 100
-
-# OPF verification: try AC OPF first, then DC OPF, otherwise mark unverified.
-OPF_AC_FIRST = True

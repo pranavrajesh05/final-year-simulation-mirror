@@ -1,0 +1,24 @@
+{
+  "id": "S3",
+  "name": "Generating station flooded",
+  "description": "Flooding forces the 1159 MW coal unit G8 offline (cooling-water intake inundated): system-wide capacity shortfall.",
+  "contingencies": [
+    {
+      "component_type": "gen",
+      "id": 4,
+      "status": "out",
+      "risk": "high",
+      "flood_depth_m": 1.8,
+      "note": "intake pump house flooded"
+    }
+  ],
+  "source": "manual (illustrative)",
+  "notes": "Illustrative Kerala (Aug 2018) flood use case mapped onto the IEEE-57 benchmark. IEEE-57 components are a benchmark abstraction, not KSEB assets. Repair times default to RTS-GMLC class medians unless stated. load_priority is illustrative: 3 = critical feeders (district hospital B9, water works B31, telecom hub B25), 2 = important (industrial B8, B12), 1 = normal.",
+  "load_priority": {
+    "9": 3,
+    "31": 3,
+    "25": 3,
+    "8": 2,
+    "12": 2
+  }
+}

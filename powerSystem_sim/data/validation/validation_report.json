@@ -1,0 +1,738 @@
+{
+  "generated": "2026-09-17 22:22:21",
+  "checks": {
+    "V1": {
+      "name": "Base case power flow: pandapower vs PYPOWER (PGLib case57)",
+      "pypower_converged": true,
+      "pandapower_converged": true,
+      "max_abs_dvm_pu": 2.4589219549397967e-12,
+      "max_abs_dva_deg": 1.3201884030422661e-10,
+      "threshold_dvm_pu": 0.0001,
+      "passed": true
+    },
+    "V2": {
+      "name": "AC-OPF objective vs published PGLib-OPF baseline (PowerModels.jl, TYP)",
+      "published_usd_per_h": 37589.0,
+      "computed_usd_per_h": 37589.34,
+      "relative_error": 9.018234130376764e-06,
+      "threshold": 0.001,
+      "opf_vmin_pu": 0.9500277206826208,
+      "opf_vmax_pu": 1.0599999630096064,
+      "passed": 1.0
+    },
+    "V3": {
+      "name": "N-1 branch outage sweep at the OPF operating point: pandapower vs PYPOWER",
+      "cases": 80,
+      "convergence_agreement": 79,
+      "both_converged": 78,
+      "max_abs_dvm_pu": 8.018070707382918e-08,
+      "mean_abs_dvm_pu": 1.4086709562354791e-09,
+      "convergence_disagreements": [
+        {
+          "branch": 45,
+          "from": 32,
+          "to": 33,
+          "pypower_converged": false,
+          "pandapower_converged": true,
+          "max_abs_dvm_pu": null
+        }
+      ],
+      "passed": true,
+      "rows": [
+        {
+          "branch": 1,
+          "from": 1,
+          "to": 2,
+          "pypower_converged": true,
+          "pandapower_converged": true,
+          "max_abs_dvm_pu": 1.0009992834625336e-11
+        },
+        {
+          "branch": 2,
+          "from": 2,
+          "to": 3,
+          "pypower_converged": true,
+          "pandapower_converged": true,
+          "max_abs_dvm_pu": 1.0074496792356058e-11
+        },
+        {
+          "branch": 3,
+          "from": 3,
+          "to": 4,
+          "pypower_converged": true,
+          "pandapower_converged": true,
+          "max_abs_dvm_pu": 2.7371771516015997e-11
+        },
+        {
+          "branch": 4,
+          "from": 4,
+          "to": 5,
+          "pypower_converged": true,
+          "pandapower_converged": true,
+          "max_abs_dvm_pu": 1.2024270468202758e-11
+        },
+        {
+          "branch": 5,
+          "from": 4,
+          "to": 6,
+          "pypower_converged": true,
+          "pandapower_converged": true,
+          "max_abs_dvm_pu": 1.552014072814245e-11
+        },
+        {
+          "branch": 6,
+          "from": 6,
+          "to": 7,
+          "pypower_converged": true,
+          "pandapower_converged": true,
+          "max_abs_dvm_pu": 3.084721367230259e-11
+        },
+        {
+          "branch": 7,
+          "from": 6,
+          "to": 8,
+          "pypower_converged": true,
+          "pandapower_converged": true,
+          "max_abs_dvm_pu": 1.4773959833291883e-11
+        },
+        {
+          "branch": 8,
+          "from": 8,
+          "to": 9,
+          "pypower_converged": true,
+          "pandapower_converged": true,
+          "max_abs_dvm_pu": 1.0925427229580009e-10
+        },
+        {
+          "branch": 9,
+          "from": 9,
+          "to": 10,
+          "pypower_converged": true,
+          "pandapower_converged": true,
+          "max_abs_dvm_pu": 2.098243800929822e-11
+        },
+        {
+          "branch": 10,
+          "from": 9,
+          "to": 11,
+          "pypower_converged": true,
+          "pandapower_converged": true,
+          "max_abs_dvm_pu": 3.032474271691399e-11
+        },
+        {
+          "branch": 11,
+          "from": 9,
+          "to": 12,
+          "pypower_converged": true,
+          "pandapower_converged": true,
+          "max_abs_dvm_pu": 1.5466516956053056e-11
+        },
+        {
+          "branch": 12,
+          "from": 9,
+          "to": 13,
+          "pypower_converged": true,
+          "pandapower_converged": true,
+          "max_abs_dvm_pu": 1.9202639478521633e-11
+        },
+        {
+          "branch": 13,
+          "from": 13,
+          "to": 14,
+          "pypower_converged": true,
+          "pandapower_converged": true,
+          "max_abs_dvm_pu": 1.3181566949072021e-11
+        },
+        {
+          "branch": 14,
+          "from": 13,
+          "to": 15,
+          "pypower_converged": true,
+          "pandapower_converged": true,
+          "max_abs_dvm_pu": 1.0270340133899936e-11
+        },
+        {
+          "branch": 15,
+          "from": 1,
+          "to": 15,
+          "pypower_converged": true,
+          "pandapower_converged": true,
+          "max_abs_dvm_pu": 1.4172663043154898e-11
+        },
+        {
+          "branch": 16,
+          "from": 1,
+          "to": 16,
+          "pypower_converged": true,
+          "pandapower_converged": true,
+          "max_abs_dvm_pu": 1.1676326572285234e-11
+        },
+        {
+          "branch": 17,
+          "from": 1,
+          "to": 17,
+          "pypower_converged": true,
+          "pandapower_converged": true,
+          "max_abs_dvm_pu": 1.2336243138122427e-11
+        },
+        {
+          "branch": 18,
+          "from": 3,
+          "to": 15,
+          "pypower_converged": true,
+          "pandapower_converged": true,
+          "max_abs_dvm_pu": 2.749944716384789e-11
+        },
+        {
+          "branch": 19,
+          "from": 4,
+          "to": 18,
+          "pypower_converged": true,
+          "pandapower_converged": true,
+          "max_abs_dvm_pu": 1.0578538045535879e-11
+        },
+        {
+          "branch": 20,
+          "from": 4,
+          "to": 18,
+          "pypower_converged": true,
+          "pandapower_converged": true,
+          "max_abs_dvm_pu": 1.1271317212901977e-11
+        },
+        {
+          "branch": 21,
+          "from": 5,
+          "to": 6,
+          "pypower_converged": true,
+          "pandapower_converged": true,
+          "max_abs_dvm_pu": 1.3026246747926962e-11
+        },
+        {
+          "branch": 22,
+          "from": 7,
+          "to": 8,
+          "pypower_converged": true,
+          "pandapower_converged": true,
+          "max_abs_dvm_pu": 3.181344077063386e-12
+        },
+        {
+          "branch": 23,
+          "from": 10,
+          "to": 12,
+          "pypower_converged": true,
+          "pandapower_converged": true,
+          "max_abs_dvm_pu": 1.3656187292099276e-11
+        },
+        {
+          "branch": 24,
+          "from": 11,
+          "to": 13,
+          "pypower_converged": true,
+          "pandapower_converged": true,
+          "max_abs_dvm_pu": 1.3273604437813447e-11
+        },
+        {
+          "branch": 25,
+          "from": 12,
+          "to": 13,
+          "pypower_converged": true,
+          "pandapower_converged": true,
+          "max_abs_dvm_pu": 1.2915002400859521e-11
+        },
+        {
+          "branch": 26,
+          "from": 12,
+          "to": 16,
+          "pypower_converged": true,
+          "pandapower_converged": true,
+          "max_abs_dvm_pu": 1.0388578886022515e-11
+        },
+        {
+          "branch": 27,
+          "from": 12,
+          "to": 17,
+          "pypower_converged": true,
+          "pandapower_converged": true,
+          "max_abs_dvm_pu": 1.0783152148974295e-11
+        },
+        {
+          "branch": 28,
+          "from": 14,
+          "to": 15,
+          "pypower_converged": true,
+          "pandapower_converged": true,
+          "max_abs_dvm_pu": 1.579458785982979e-11
+        },
+        {
+          "branch": 29,
+          "from": 18,
+          "to": 19,
+          "pypower_converged": true,
+          "pandapower_converged": true,
+          "max_abs_dvm_pu": 1.4389600622166654e-11
+        },
+        {
+          "branch": 30,
+          "from": 19,
+          "to": 20,
+          "pypower_converged": true,
+          "pandapower_converged": true,
+          "max_abs_dvm_pu": 1.199829124942653e-11
+        },
+        {
+          "branch": 31,
+          "from": 21,
+          "to": 20,
+          "pypower_converged": true,
+          "pandapower_converged": true,
+          "max_abs_dvm_pu": 1.0537348771322286e-11
+        },
+        {
+          "branch": 32,
+          "from": 21,
+          "to": 22,
+          "pypower_converged": true,
+          "pandapower_converged": true,
+          "max_abs_dvm_pu": 1.0531908678501622e-11
+        },
+        {
+          "branch": 33,
+          "from": 22,
+          "to": 23,
+          "pypower_converged": true,
+          "pandapower_converged": true,
+          "max_abs_dvm_pu": 2.704978463441421e-10
+        },
+        {
+          "branch": 34,
+          "from": 23,
+          "to": 24,
+          "pypower_converged": true,
+          "pandapower_converged": true,
+          "max_abs_dvm_pu": 1.8155499326155677e-10
+        },
+        {
+          "branch": 35,
+          "from": 24,
+          "to": 25,
+          "pypower_converged": true,
+          "pandapower_converged": true,
+          "max_abs_dvm_pu": 6.791278650553068e-11
+        },
+        {
+          "branch": 36,
+          "from": 24,
+          "to": 25,
+          "pypower_converged": true,
+          "pandapower_converged": true,
+          "max_abs_dvm_pu": 5.753253429219285e-11
+        },
+        {
+          "branch": 37,
+          "from": 24,
+          "to": 26,
+          "pypower_converged": true,
+          "pandapower_converged": true,
+          "max_abs_dvm_pu": 1.1872836047643887e-11
+        },
+        {
+          "branch": 38,
+          "from": 26,
+          "to": 27,
+          "pypower_converged": true,
+          "pandapower_converged": true,
+          "max_abs_dvm_pu": 6.222877768635726e-11
+        },
+        {
+          "branch": 39,
+          "from": 27,
+          "to": 28,
+          "pypower_converged": true,
+          "pandapower_converged": true,
+          "max_abs_dvm_pu": 3.973791296019158e-10
+        },
+        {
+          "branch": 40,
+          "from": 28,
+          "to": 29,
+          "pypower_converged": true,
+          "pandapower_converged": true,
+          "max_abs_dvm_pu": 3.44062534018974e-09
+        },
+        {
+          "branch": 41,
+          "from": 7,
+          "to": 29,
+          "pypower_converged": true,
+          "pandapower_converged": true,
+          "max_abs_dvm_pu": 6.412537167932442e-12
+        },
+        {
+          "branch": 42,
+          "from": 25,
+          "to": 30,
+          "pypower_converged": true,
+          "pandapower_converged": true,
+          "max_abs_dvm_pu": 8.018070707382918e-08
+        },
+        {
+          "branch": 43,
+          "from": 30,
+          "to": 31,
+          "pypower_converged": true,
+          "pandapower_converged": true,
+          "max_abs_dvm_pu": 3.0226227076823875e-09
+        },
+        {
+          "branch": 44,
+          "from": 31,
+          "to": 32,
+          "pypower_converged": true,
+          "pandapower_converged": true,
+          "max_abs_dvm_pu": 4.856448576617822e-11
+        },
+        {
+          "branch": 45,
+          "from": 32,
+          "to": 33,
+          "pypower_converged": false,
+          "pandapower_converged": true,
+          "max_abs_dvm_pu": null
+        },
+        {
+          "branch": 46,
+          "from": 34,
+          "to": 32,
+          "pypower_converged": true,
+          "pandapower_converged": true,
+          "max_abs_dvm_pu": 3.1755520435439166e-10
+        },
+        {
+          "branch": 47,
+          "from": 34,
+          "to": 35,
+          "pypower_converged": true,
+          "pandapower_converged": true,
+          "max_abs_dvm_pu": 3.4989777741856187e-10
+        },
+        {
+          "branch": 48,
+          "from": 35,
+          "to": 36,
+          "pypower_converged": false,
+          "pandapower_converged": false,
+          "max_abs_dvm_pu": null
+        },
+        {
+          "branch": 49,
+          "from": 36,
+          "to": 37,
+          "pypower_converged": true,
+          "pandapower_converged": true,
+          "max_abs_dvm_pu": 1.0221656854270122e-09
+        },
+        {
+          "branch": 50,
+          "from": 37,
+          "to": 38,
+          "pypower_converged": true,
+          "pandapower_converged": true,
+          "max_abs_dvm_pu": 1.9126040418093737e-08
+        },
+        {
+          "branch": 51,
+          "from": 37,
+          "to": 39,
+          "pypower_converged": true,
+          "pandapower_converged": true,
+          "max_abs_dvm_pu": 9.279021995212133e-12
+        },
+        {
+          "branch": 52,
+          "from": 36,
+          "to": 40,
+          "pypower_converged": true,
+          "pandapower_converged": true,
+          "max_abs_dvm_pu": 8.854139643688086e-12
+        },
+        {
+          "branch": 53,
+          "from": 22,
+          "to": 38,
+          "pypower_converged": true,
+          "pandapower_converged": true,
+          "max_abs_dvm_pu": 1.0086886881310875e-10
+        },
+        {
+          "branch": 54,
+          "from": 11,
+          "to": 41,
+          "pypower_converged": true,
+          "pandapower_converged": true,
+          "max_abs_dvm_pu": 1.2826295581191971e-11
+        },
+        {
+          "branch": 55,
+          "from": 41,
+          "to": 42,
+          "pypower_converged": true,
+          "pandapower_converged": true,
+          "max_abs_dvm_pu": 1.741162769519633e-11
+        },
+        {
+          "branch": 56,
+          "from": 41,
+          "to": 43,
+          "pypower_converged": true,
+          "pandapower_converged": true,
+          "max_abs_dvm_pu": 1.5680456932898323e-11
+        },
+        {
+          "branch": 57,
+          "from": 38,
+          "to": 44,
+          "pypower_converged": true,
+          "pandapower_converged": true,
+          "max_abs_dvm_pu": 2.3684831873538315e-11
+        },
+        {
+          "branch": 58,
+          "from": 15,
+          "to": 45,
+          "pypower_converged": true,
+          "pandapower_converged": true,
+          "max_abs_dvm_pu": 3.5840774792461616e-11
+        },
+        {
+          "branch": 59,
+          "from": 14,
+          "to": 46,
+          "pypower_converged": true,
+          "pandapower_converged": true,
+          "max_abs_dvm_pu": 4.717459756164999e-11
+        },
+        {
+          "branch": 60,
+          "from": 46,
+          "to": 47,
+          "pypower_converged": true,
+          "pandapower_converged": true,
+          "max_abs_dvm_pu": 6.365552529530305e-11
+        },
+        {
+          "branch": 61,
+          "from": 47,
+          "to": 48,
+          "pypower_converged": true,
+          "pandapower_converged": true,
+          "max_abs_dvm_pu": 1.699362872642496e-11
+        },
+        {
+          "branch": 62,
+          "from": 48,
+          "to": 49,
+          "pypower_converged": true,
+          "pandapower_converged": true,
+          "max_abs_dvm_pu": 1.0523026894304621e-11
+        },
+        {
+          "branch": 63,
+          "from": 49,
+          "to": 50,
+          "pypower_converged": true,
+          "pandapower_converged": true,
+          "max_abs_dvm_pu": 9.279355062119521e-12
+        },
+        {
+          "branch": 64,
+          "from": 50,
+          "to": 51,
+          "pypower_converged": true,
+          "pandapower_converged": true,
+          "max_abs_dvm_pu": 1.5100476424834142e-11
+        },
+        {
+          "branch": 65,
+          "from": 10,
+          "to": 51,
+          "pypower_converged": true,
+          "pandapower_converged": true,
+          "max_abs_dvm_pu": 3.615963084513396e-11
+        },
+        {
+          "branch": 66,
+          "from": 13,
+          "to": 49,
+          "pypower_converged": true,
+          "pandapower_converged": true,
+          "max_abs_dvm_pu": 3.230948841803638e-11
+        },
+        {
+          "branch": 67,
+          "from": 29,
+          "to": 52,
+          "pypower_converged": true,
+          "pandapower_converged": true,
+          "max_abs_dvm_pu": 1.9072965429245414e-11
+        },
+        {
+          "branch": 68,
+          "from": 52,
+          "to": 53,
+          "pypower_converged": true,
+          "pandapower_converged": true,
+          "max_abs_dvm_pu": 1.2560619211399171e-11
+        },
+        {
+          "branch": 69,
+          "from": 53,
+          "to": 54,
+          "pypower_converged": true,
+          "pandapower_converged": true,
+          "max_abs_dvm_pu": 1.1387668585882693e-11
+        },
+        {
+          "branch": 70,
+          "from": 54,
+          "to": 55,
+          "pypower_converged": true,
+          "pandapower_converged": true,
+          "max_abs_dvm_pu": 1.1748602091188332e-11
+        },
+        {
+          "branch": 71,
+          "from": 11,
+          "to": 43,
+          "pypower_converged": true,
+          "pandapower_converged": true,
+          "max_abs_dvm_pu": 1.7379320205179738e-11
+        },
+        {
+          "branch": 72,
+          "from": 44,
+          "to": 45,
+          "pypower_converged": true,
+          "pandapower_converged": true,
+          "max_abs_dvm_pu": 3.696587480561675e-11
+        },
+        {
+          "branch": 73,
+          "from": 40,
+          "to": 56,
+          "pypower_converged": true,
+          "pandapower_converged": true,
+          "max_abs_dvm_pu": 8.787304217605652e-12
+        },
+        {
+          "branch": 74,
+          "from": 56,
+          "to": 41,
+          "pypower_converged": true,
+          "pandapower_converged": true,
+          "max_abs_dvm_pu": 1.2276735184002519e-11
+        },
+        {
+          "branch": 75,
+          "from": 56,
+          "to": 42,
+          "pypower_converged": true,
+          "pandapower_converged": true,
+          "max_abs_dvm_pu": 1.0585754495195943e-11
+        },
+        {
+          "branch": 76,
+          "from": 39,
+          "to": 57,
+          "pypower_converged": true,
+          "pandapower_converged": true,
+          "max_abs_dvm_pu": 9.264367051287081e-12
+        },
+        {
+          "branch": 77,
+          "from": 57,
+          "to": 56,
+          "pypower_converged": true,
+          "pandapower_converged": true,
+          "max_abs_dvm_pu": 1.1304956970548119e-11
+        },
+        {
+          "branch": 78,
+          "from": 38,
+          "to": 49,
+          "pypower_converged": true,
+          "pandapower_converged": true,
+          "max_abs_dvm_pu": 1.2445600106048005e-11
+        },
+        {
+          "branch": 79,
+          "from": 38,
+          "to": 48,
+          "pypower_converged": true,
+          "pandapower_converged": true,
+          "max_abs_dvm_pu": 2.3849477948090225e-11
+        },
+        {
+          "branch": 80,
+          "from": 9,
+          "to": 55,
+          "pypower_converged": true,
+          "pandapower_converged": true,
+          "max_abs_dvm_pu": 9.21787091101578e-11
+        }
+      ]
+    },
+    "V4": {
+      "name": "PF\u0394 (NeurIPS 2025) N-1 / N-2 instances re-solved and compared with published solutions",
+      "available": true,
+      "by_type": {
+        "n-1": {
+          "samples": 300,
+          "outages_in_samples": {
+            "branch": 120,
+            "gen": 180
+          },
+          "pandapower_converged": 299,
+          "pypower_converged": 295,
+          "pandapower_max_abs_dvm_pu": 7.46422376762812e-06,
+          "pandapower_mean_abs_dvm_pu": 1.1815962466474159e-07,
+          "pandapower_p95_abs_dvm_pu": 1.1857994721697581e-07,
+          "pandapower_max_abs_dva_deg": 0.0005073655635925434,
+          "pypower_max_abs_dvm_pu": 5.382290690802982e-06,
+          "pandapower_within_1e-3_pu": 299,
+          "nonconverged": [
+            {
+              "sample": "sample_252.json",
+              "pypower_converged": false,
+              "published_vmin_pu": 0.602
+            }
+          ]
+        },
+        "n-2": {
+          "samples": 300,
+          "outages_in_samples": {
+            "branch": 288,
+            "gen": 312
+          },
+          "pandapower_converged": 299,
+          "pypower_converged": 299,
+          "pandapower_max_abs_dvm_pu": 2.6543357479758e-06,
+          "pandapower_mean_abs_dvm_pu": 2.619883731028961e-08,
+          "pandapower_p95_abs_dvm_pu": 7.862301288907842e-08,
+          "pandapower_max_abs_dva_deg": 0.00016293904982944696,
+          "pypower_max_abs_dvm_pu": 2.708846487120553e-06,
+          "pandapower_within_1e-3_pu": 299,
+          "nonconverged": [
+            {
+              "sample": "sample_75.json",
+              "pypower_converged": false,
+              "published_vmin_pu": 0.625
+            }
+          ]
+        }
+      },
+      "passed": true
+    }
+  },
+  "runtime_s": 58.8,
+  "all_passed": true
+}

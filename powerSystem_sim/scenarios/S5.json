@@ -1,0 +1,40 @@
+{
+  "id": "S5",
+  "name": "Generating substation islanded",
+  "description": "All three lines out of B8 are lost: G8 keeps supplying its local island while the main grid loses 860 MW.",
+  "contingencies": [
+    {
+      "component_type": "line",
+      "id": 6,
+      "status": "out",
+      "risk": "high",
+      "flood_depth_m": 1.9,
+      "note": "approach spans washed out"
+    },
+    {
+      "component_type": "line",
+      "id": 7,
+      "status": "out",
+      "risk": "high",
+      "flood_depth_m": 2.1,
+      "note": "approach spans washed out"
+    },
+    {
+      "component_type": "line",
+      "id": 19,
+      "status": "out",
+      "risk": "high",
+      "flood_depth_m": 1.2,
+      "note": "approach spans washed out"
+    }
+  ],
+  "source": "manual (illustrative)",
+  "notes": "Illustrative Kerala (Aug 2018) flood use case mapped onto the IEEE-57 benchmark. IEEE-57 components are a benchmark abstraction, not KSEB assets. Repair times default to RTS-GMLC class medians unless stated. load_priority is illustrative: 3 = critical feeders (district hospital B9, water works B31, telecom hub B25), 2 = important (industrial B8, B12), 1 = normal.",
+  "load_priority": {
+    "9": 3,
+    "31": 3,
+    "25": 3,
+    "8": 2,
+    "12": 2
+  }
+}

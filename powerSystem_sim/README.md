@@ -1,94 +1,73 @@
-# Power-System Simulation & Restoration Platform
+# Electrical simulation & restoration planning (architecture blocks 5–11)
 
-Standalone module implementing the complete simulation workflow from
-`simulation_plan.md`: load a benchmark network → inject electrical
-contingencies → simulate the actual post-contingency state → assess impact →
-generate and evaluate a data-driven restoration plan.
+Takes a flood-damage contingency list (block 4 output), simulates the damaged
+IEEE 57-bus grid, and produces a sequential restoration plan in which **every
+action is verified by AC power flow**. An XGBoost surrogate ranks candidate
+actions so fewer power flows are needed; physics stays the final authority.
 
-Every electrical value shown is produced by a real **pandapower** AC power-flow
-(or OPF) solve. No fabricated numbers.
+> IEEE-57 is a standardized benchmark. The Kerala 2018 flood scenarios are an
+> illustrative mapping onto it, not a model of the KSEB network.
 
-## Layout
+## Data sources
 
-```
-powerSystem_sim/
-  backend/
-    config.py                    # thresholds, scoring weights, normalization (documented)
-    networks/                    # registry + loader (IEEE 57 primary; 14/30/118 available)
-    simulation/                  # power flow, contingency (line/trafo/gen/bus/multi),
-                                 #   load shedding, base case, results
-    topology/                    # islands, components, source reachability (networkx)
-    metrics/                     # metric extraction + NORMAL/DEGRADED/PARTIAL/BLACKOUT
-    restoration/                 # candidate gen/eval, scoring, OPF verifier, engine,
-                                 #   baseline strategies (random / fixed)
-    reporting/                   # Markdown restoration report writer
-    api/routes.py                # FastAPI app + endpoints
-    reports/                     # generated .md reports + .png recovery traces
-  run_experiment.py              # scenarios A-F + strategy comparison
-```
+| Role | Dataset |
+|---|---|
+| Network model | PGLib-OPF v23.07 `pglib_opf_case57_ieee` (CC-BY 4.0) |
+| Validation | PYPOWER power flow; PGLib published AC-OPF objective; PFΔ (NeurIPS 2025) N-1/N-2 solutions |
+| Repair / start-up times | RTS-GMLC `branch.csv`, `gen.csv` (IEEE RTS-96 based) |
+| Method basis | IEEE PES TR-135 (2025) |
 
-## Setup
+`data/SOURCES.json` lists URLs, licenses, checksums and every modelling
+assumption. pandapower's bundled `case57` is **not** used: its conversion gives
+Vmin 0.72 pu instead of the reference 0.936 pu.
+
+## Setup and run (from the repository root)
 
 ```bash
-# from the repo root
-python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+.venv/bin/python powerSystem_sim/scripts/fetch_data.py            # add --pfdelta for the 1.6 GB PFΔ archive
+.venv/bin/python powerSystem_sim/scripts/validate_grid.py         # V1-V4 model validation
+.venv/bin/python powerSystem_sim/scripts/generate_dataset.py      # ~10 min, 240 random N-k scenarios
+.venv/bin/python powerSystem_sim/scripts/train_surrogate.py       # XGBoost + MLP baseline
+.venv/bin/python powerSystem_sim/scripts/run_demo.py              # S1-S7, all policies -> outputs/ (+ index.html backup)
+.venv/bin/python -m pytest powerSystem_sim/tests
 ```
 
-## Run the offline experiment (recommended first check)
+API and dashboard:
 
 ```bash
-.venv/bin/python powerSystem_sim/run_experiment.py
+.venv/bin/python -m uvicorn backend.api.routes:app --app-dir powerSystem_sim --port 8000
+cd grid-restoration-ui && npm install && npm run dev               # http://localhost:5173 (proxies /api)
 ```
 
-Runs scenarios A–F on IEEE-57, prints a comparison of the proposed strategy vs
-random / fixed-sequential baselines, and writes a Markdown report per scenario
-to `powerSystem_sim/backend/reports/`.
+Static backup (no server needed): `powerSystem_sim/outputs/index.html`, per-scenario charts and CSVs in `outputs/<scenario>/`.
 
-## Run the API
+## Pipeline
 
-```bash
-.venv/bin/python -m uvicorn backend.api.routes:app --reload --host 0.0.0.0 --port 8000 --app-dir powerSystem_sim
-```
-
-Endpoints (all values from real power-flow/OPF solves):
-
-| Method | Path | Purpose |
+| Block | What happens | Code |
 |---|---|---|
-| GET | `/networks` | list available models |
-| POST | `/networks/{id}/load` | healthy base case + element catalogs + **network layout** |
-| POST | `/networks/{id}/contingency` | apply outages, simulate impact + degraded-state layout |
-| POST | `/networks/{id}/restoration/plan` | staged plan (each step carries its own status layout) + strategy comparison + report |
-| POST | `/networks/{id}/restoration/report` | (re)generate the Markdown report |
+| 4→5 contract | `scenarios/*.json`: `component_type`, `id`, `status` (`out`/`derated`), `derate_pct`, `repair_h`, `repairable`, `risk`, `flood_depth_m`, plus `load_priority` (3 = critical feeder, 2 = important, 1 = normal) | `simulation/contingency.py` |
+| 5 Simulation | inject damage (substation outage trips connected equipment) → AC power flow with a reference per island and proportional generator response → overload protection cascade → emergency minimum load shedding + redispatch (AC-OPF at constant power factor; AC-verified fallbacks) | `simulation/` |
+| 6 Candidates | close line / restore transformer / synchronize islands / re-energize substation / restart generator / pick up load; load pickups are **sized by island headroom at the cold-load inrush level**; filters: energized terminal, substation in service, black-start capability, sufficient headroom; damaged items go to repair crews (equipment marked `repairable: false` never does) | `restoration/actions.py` |
+| 7 ML surrogate | 43 features (grid state, action, location, topology, flood risk) → predicted S(a), ΔMW, Vmin, max loading, feasibility | `ml/` |
+| 8 Ranking | **critical feeders first** (priority tier, all policies), then S(a) = w1·L + w2·B + w3·T + w4·V − w5·O with a priority-weighted load term; hybrid ranks by ML and takes the top-K first | `restoration/verification.py`, `policies.py` |
+| 9 Verification | AC power flow: PGLib voltage limits (0.94–1.06 pu), branch ratings, generator P/Q limits, no de-energization, no lost load; optional corrective OPF redispatch | `restoration/verification.py` |
+| 10 Sequencing | event-driven clock: crews repair in parallel (RTS-GMLC durations) while operators switch; stops when fully restored or nothing feasible remains | `restoration/engine.py` |
+| 11 Output | step rationale, KPIs (total and critical load, served at 6/24/72 h, still-unserved MW, energy not served), policy comparison, JSON/CSV/PNG/HTML | `reporting/`, `api/routes.py` |
 
-Layout payloads (`backend/topology/layout.py`) contain deterministic node
-positions (computed once on the intact network) plus the electrical status of
-every bus/line/trafo/gen/load per state, so the dashboard can render the
-degradation frame-by-frame without doing any math itself.
+Policies compared under the identical gate and the same critical-first rule:
+`hybrid_ml`, `ac_only` (every candidate simulated), `priority_pjm` (industry rule order).
 
-## Dashboard (React/Vite)
+A plan does **not** always end at 100%: equipment marked `repairable: false`, or
+load that cannot be picked up within voltage/thermal/generation limits, stays
+unserved and is reported with the reason.
 
-```bash
-cd maria-simulation-ui
-npm install
-npm run dev      # proxies /api -> http://localhost:8000
-```
+## Limitations (reported, not hidden)
 
-## Key modeling decisions (also documented in code)
-
-- **Thermal-rating normalization**: the shipped IEEE-57 branch kA ratings are
-  unrealistically high (`loading_percent ~1%`). `NORMALIZE_THERMAL_RATINGS`
-  rescales ratings so the base-case peak loading is 80%, preserving the real
-  relative flow distribution (`backend/config.py`).
-- **Voltage is a soft metric, thermal is a hard gate**: IEEE-57 has a natively
-  low-voltage zone (~0.72 p.u. at buses 30–35). Voltage violations are reported
-  and used as a scoring relief/penalty, but only thermal overloads and
-  non-convergence hard-reject a candidate.
-- **Load shedding**: if a severe contingency makes AC power flow diverge (e.g.
-  generation deficiency), load is shed in a documented order
-  (far-from-source first, then largest) until a feasible operating point is
-  found — the reported "load served" is a real result of that loop.
-- **Restoration is sequential, not transient**: each step restores one
-  component and re-runs AC power flow; scores rank candidates by electrical
-  impact; committed steps are OPF-verified (AC-OPF with DC-OPF fallback,
-  fail-open).
+- Quasi-steady-state only: no transient or frequency dynamics during switching.
+- Cold-load pickup is a single documented multiplier, not a decaying time profile.
+- Load priority classes are illustrative; a real deployment takes them from the utility's customer database.
+- Cascade trip threshold, crews, switching time, substation dewatering time and
+  score weights are documented assumptions (see `config.py`, `SOURCES.json`).
+- Repair durations are RTS-GMLC class medians, not component-specific data.
+- Greedy sequencing is a baseline; no optimality claim is made.
