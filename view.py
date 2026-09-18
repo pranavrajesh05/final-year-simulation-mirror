@@ -1,36 +1,122 @@
 import rasterio
 import numpy as np
-import matplotlib.pyplot as plt
+from PIL import Image
+from pathlib import Path
 
+
+# ============================================================
+# FILES
+# ============================================================
 
 PRE_FILE = "imagery/pre_flood_20260729.tif"
 POST_FILE = "imagery/post_flood_20260810.tif"
 
+OUTPUT_DIR = Path("imagery/processed")
+OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+
+
+# ============================================================
+# READ SENTINEL-1
+# ============================================================
 
 def read_sar(path):
+
     with rasterio.open(path) as src:
+
         vv = src.read(1).astype(np.float32)
         vh = src.read(2).astype(np.float32)
-        mask = src.read(3)
+        mask = src.read(3).astype(np.uint8)
 
-        print(f"\n{path}")
+        print(f"\nReading: {path}")
         print("Shape:", vv.shape)
         print("CRS:", src.crs)
         print("Bounds:", src.bounds)
-        print("VV range:", np.nanmin(vv), np.nanmax(vv))
-        print("VH range:", np.nanmin(vh), np.nanmax(vh))
 
     return vv, vh, mask
 
 
+# ============================================================
+# LINEAR -> dB
+# ============================================================
+
 def to_db(data):
-    """Convert linear SAR backscatter to dB."""
-    data = np.maximum(data, 1e-10)
-    return 10 * np.log10(data)
+
+    data = np.maximum(
+        data,
+        1e-10
+    )
+
+    return 10.0 * np.log10(data)
 
 
-pre_vv, pre_vh, pre_mask = read_sar(PRE_FILE)
-post_vv, post_vh, post_mask = read_sar(POST_FILE)
+# ============================================================
+# NORMALIZE SAR FOR IMAGE
+# ============================================================
+
+def normalize_sar(
+    db,
+    mask,
+    min_db,
+    max_db
+):
+
+    normalized = (
+        db - min_db
+    ) / (
+        max_db - min_db
+    )
+
+    normalized = np.clip(
+        normalized,
+        0,
+        1
+    )
+
+    normalized[mask == 0] = 0
+
+    return normalized
+
+
+# ============================================================
+# SAVE GRAYSCALE IMAGE
+# ============================================================
+
+def save_gray(data, output_path):
+
+    image = (
+        np.clip(data, 0, 1) * 255
+    ).astype(np.uint8)
+
+    Image.fromarray(
+        image,
+        mode="L"
+    ).save(output_path)
+
+    print("Saved:", output_path)
+    print(
+        "Output dimensions:",
+        image.shape[1],
+        "x",
+        image.shape[0]
+    )
+
+
+# ============================================================
+# READ
+# ============================================================
+
+pre_vv, pre_vh, pre_mask = read_sar(
+    PRE_FILE
+)
+
+post_vv, post_vh, post_mask = read_sar(
+    POST_FILE
+)
+
+
+# ============================================================
+# CONVERT TO dB
+# ============================================================
 
 pre_vv_db = to_db(pre_vv)
 pre_vh_db = to_db(pre_vh)
@@ -39,57 +125,79 @@ post_vv_db = to_db(post_vv)
 post_vh_db = to_db(post_vh)
 
 
-# ---------------------------------------------------------
-# PRE-FLOOD VV
-# ---------------------------------------------------------
+# ============================================================
+# NORMALIZE
+#
+# IMPORTANT:
+# Same ranges are used for PRE and POST.
+#
+# Do NOT independently stretch pre/post images because that
+# would change their radiometric relationship.
+# ============================================================
 
-plt.figure(figsize=(8, 8))
-plt.imshow(pre_vv_db, cmap="gray", vmin=-25, vmax=0)
-plt.title("Pre-Flood Sentinel-1 VV\n29 July 2026")
-plt.colorbar(label="Backscatter (dB)")
-plt.axis("off")
-plt.tight_layout()
-plt.savefig("pre_flood_VV.png", dpi=200)
-plt.show()
+pre_vv_img = normalize_sar(
+    pre_vv_db,
+    pre_mask,
+    -25,
+    0
+)
 
-
-# ---------------------------------------------------------
-# POST-FLOOD VV
-# ---------------------------------------------------------
-
-plt.figure(figsize=(8, 8))
-plt.imshow(post_vv_db, cmap="gray", vmin=-25, vmax=0)
-plt.title("Post-Flood Sentinel-1 VV\n10 August 2026")
-plt.colorbar(label="Backscatter (dB)")
-plt.axis("off")
-plt.tight_layout()
-plt.savefig("post_flood_VV.png", dpi=200)
-plt.show()
+post_vv_img = normalize_sar(
+    post_vv_db,
+    post_mask,
+    -25,
+    0
+)
 
 
-# ---------------------------------------------------------
-# PRE-FLOOD VH
-# ---------------------------------------------------------
+pre_vh_img = normalize_sar(
+    pre_vh_db,
+    pre_mask,
+    -30,
+    -5
+)
 
-plt.figure(figsize=(8, 8))
-plt.imshow(pre_vh_db, cmap="gray", vmin=-30, vmax=-5)
-plt.title("Pre-Flood Sentinel-1 VH\n29 July 2026")
-plt.colorbar(label="Backscatter (dB)")
-plt.axis("off")
-plt.tight_layout()
-plt.savefig("pre_flood_VH.png", dpi=200)
-plt.show()
+post_vh_img = normalize_sar(
+    post_vh_db,
+    post_mask,
+    -30,
+    -5
+)
 
 
-# ---------------------------------------------------------
-# POST-FLOOD VH
-# ---------------------------------------------------------
+# ============================================================
+# SAVE PURE IMAGES
+# ============================================================
 
-plt.figure(figsize=(8, 8))
-plt.imshow(post_vh_db, cmap="gray", vmin=-30, vmax=-5)
-plt.title("Post-Flood Sentinel-1 VH\n10 August 2026")
-plt.colorbar(label="Backscatter (dB)")
-plt.axis("off")
-plt.tight_layout()
-plt.savefig("post_flood_VH.png", dpi=200)
-plt.show()
+save_gray(
+    pre_vv_img,
+    OUTPUT_DIR / "pre_flood_VV.png"
+)
+
+save_gray(
+    post_vv_img,
+    OUTPUT_DIR / "flood_VV.png"
+)
+
+save_gray(
+    pre_vh_img,
+    OUTPUT_DIR / "pre_flood_VH.png"
+)
+
+save_gray(
+    post_vh_img,
+    OUTPUT_DIR / "flood_VH.png"
+)
+
+
+print("\nDone.")
+
+print(f"""
+Outputs:
+
+{OUTPUT_DIR}/pre_flood_VV.png
+{OUTPUT_DIR}/flood_VV.png
+
+{OUTPUT_DIR}/pre_flood_VH.png
+{OUTPUT_DIR}/flood_VH.png
+""")
