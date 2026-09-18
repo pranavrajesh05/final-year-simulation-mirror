@@ -1,0 +1,37 @@
+Each row is one affected region: a separate patch of connected flooded pixels. Your fil
+has 38 rows, so 38 separate patches were found. Rows are numbered in the order they wer found, scanning from the top of the image down, not by size.
+The columns:
+Column
+Meaning
+Example (row 4)
+id
+Region number
+4
+area_px
+Size of the region in pixels
+11,137
+area_pct
+Share of the whole image (1024x1024= 1,048,576 pixels) it covers
+1.062%
+centroid_x
+Horizontal position of the region's center, in pixels from the left edge
+627.0
+centroid_y
+Vertical position of the region's center, in pixels from the top edge
+422.2
+bbox_x
+Left edge of the smallest rectangle that contains the region
+547
+bbox_y
+Top edge of that rectangle
+311
+bbox_w
+Rectangle width in pixels
+164
+bbox_h
+Rectangle height in pixels
+218
+mean_score
+Average change score inside the region (0 = no change, 1 = strongest change)
+0.869
+So row 4 reads: a flooded patch of 11,137 pixels (about 1% of the image), centered 627 pixels from the left and 422 from the top, fitting inside a 164x218 box whose top-left corner is at (547, 311). It has a strong average change score of 0.87.

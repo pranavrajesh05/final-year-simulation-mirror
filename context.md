@@ -991,4 +991,228 @@ NRSC binary flood mask
 pixel-aligned ML sample
 ```
 
-That is the next major preprocessing stage.
+---
+
+# 26. Flood–Electrical Infrastructure H3 Mapping
+
+The segmented flood output in:
+
+```text
+process-satellite/flood_VH_mask.png
+```
+
+is now georeferenced with the exact affine transform from:
+
+```text
+imagery/post_flood_20260810.tif
+```
+
+The actual positive mask pixels are used as the flood geometry. The rectangular
+bounding boxes in `flood_VH_regions.csv` are not treated as flooded areas; that CSV is
+used for the 38 region IDs, areas, centroids, and mean change scores.
+
+The new stage is located at:
+
+```text
+power_mapping/
+├── download_power_data.py
+├── map_flood_power_h3.py
+├── README.md
+├── data/       # downloaded release archives/extracted GeoJSONL; gitignored
+└── output/     # generated joins and QA artifacts; gitignored
+```
+
+It downloads all GeoJSONL releases from:
+
+```text
+https://github.com/ramSeraph/indian_power_infra/releases
+```
+
+for transformers, substations, power sources, power lines, towers, and pylons. The
+release page identifies REC/Bharatmaps, GatiShakti/Ministry of Power, Survey of
+India/NCOG, and VEDAS as upstream sources.
+
+## Spatial method
+
+```text
+flood mask pixel (row, col)
+        ↓ GeoTIFF affine transform
+longitude, latitude (EPSG:4326)
+        ↓
+Uber H3 cell (default resolution 12)
+        ↓
+same-cell and nearby electrical-asset join
+```
+
+Distances are calculated in metres using UTM zone 43N (`EPSG:32643`). Exact electrical
+asset/flood intersections are evaluated against the 1024 × 1024 binary mask. A 5 km
+buffer around the satellite AOI is retained so nearest infrastructure just outside the
+image is visible. `nearby_*` fields default to a 100 m radius.
+
+## Current run
+
+```text
+Flood pixels:                    54,006
+Flood regions:                  38
+H3 resolution:                  12
+Occupied flood H3 cells:        17,887
+Infrastructure search buffer:   5 km
+Candidate assets retained:      14
+  transformers:                 12
+  power lines:                  2
+Exact flood-overlapping assets: 0
+Closest transformer to mask:    1,023.89 m
+Closest power line to mask:     3,975.76 m
+```
+
+No substation, mapped power-source, tower, or pylon feature from these releases was
+found in the AOI plus 5 km buffer. This is a statement about the coverage of the
+selected public releases, not proof that no such real-world infrastructure exists.
+
+## Generated outputs
+
+```text
+power_mapping/output/
+├── flood_pixels_power_h3.csv
+├── h3_flood_power_summary.csv
+├── flood_regions_power_summary.csv
+├── electrical_assets_aoi_buffer.geojson
+├── electrical_assets_flood_exposure.csv
+├── flood_power_overlay.png
+└── summary.json
+```
+
+`flood_pixels_power_h3.csv` is the pixel-level result. Every positive segmented pixel
+has its raster row/column, longitude/latitude, flood region, mean change score, H3 cell,
+same-H3 electrical counts/IDs, nearby electrical counts, and nearest mapped asset by
+class.
+
+Run the stage with:
+
+```bash
+cd /home/sai-nivedh-26/fyp/final-year-simulation
+source /home/sai-nivedh-26/fyp/proj/bin/activate
+python power_mapping/download_power_data.py
+python power_mapping/map_flood_power_h3.py
+```
+
+This was the first H3/electrical join. Its sparse infrastructure coverage motivated a
+Kerala-wide search for a stronger showcase AOI.
+
+---
+
+# 27. Flood and Electrical Infrastructure Showcase AOI
+
+A Kerala-wide spatial intersection was run between all 544 NRSC flood polygons and
+the downloaded electrical-infrastructure releases. Nine transmission-line features
+were found to intersect the official flood geometry. The richest presentation area
+was selected near Eloor/Ernakulam.
+
+```text
+Center latitude:  10.068
+Center longitude: 76.323
+AOI:              approximately 15 km × 15 km
+Bounding box:
+  West:  76.25457295168385
+  South: 10.000626661875673
+  East:  76.39142704831613
+  North: 10.135373338124326
+```
+
+This AOI contains:
+
+```text
+Power-line segments:               31
+Transformers:                       3
+Named 66 kV substations:            2
+Power sources:                      1 (Eloor CCGT)
+Power-line/flood intersections:     2
+Rasterized NRSC flood pixels:   2,734
+```
+
+The two line/flood intersections are actual geometry intersections between the VEDAS
+transmission-line release and the official NRSC flood polygons. Other mapped assets
+are shown in their geographic positions and are not automatically claimed as flooded.
+
+## Satellite observations
+
+```text
+Sentinel-1 SAR before:       29 Jul 2026
+Sentinel-1 SAR flood event:  10 Aug 2026 00:40 UTC
+Sentinel-2 RGB before:       24 Jul 2026
+Sentinel-2 RGB flood event:  10 Aug 2026
+```
+
+The Sentinel-1 event acquisition remains approximately 6 hours 40 minutes after the
+NRSC timestamp. The Sentinel-2 flood-day tile has 65.73% cloud metadata and is used as
+true-colour context, not as the primary flood observation.
+
+## Showcase implementation and outputs
+
+```text
+power_mapping/
+├── build_flood_power_showcase.py
+└── showcase/
+    ├── data/
+    │   ├── sentinel1_pre_20260729.tif
+    │   ├── sentinel1_flood_20260810.tif
+    │   ├── sentinel2_pre_20260724.tif
+    │   └── sentinel2_flood_20260810.tif
+    └── output/
+        ├── final_flood_power_map.png
+        ├── s1_pre_overlay.png
+        ├── s1_flood_overlay.png
+        ├── s2_pre_overlay.png
+        ├── s2_flood_overlay.png
+        ├── electrical_assets_showcase.geojson
+        ├── nrsc_flood_showcase.geojson
+        └── showcase_metadata.json
+```
+
+`final_flood_power_map.png` is the presentation-ready 2 × 2 comparison. Every panel
+uses the identical extent and overlays the same infrastructure and NRSC boundaries.
+
+The four scoped GeoTIFF downloads plus outputs occupy approximately 51 MB. After the
+showcase was verified, the reproducible national power-release cache was deleted,
+freeing approximately 1.1 GB. It can be restored with:
+
+```bash
+python power_mapping/download_power_data.py
+```
+
+## H3 impact-grid extension
+
+The presentation AOI now also has a resolution-8 H3 analysis grid generated by:
+
+```bash
+python power_mapping/add_h3_showcase.py
+```
+
+Current H3 result:
+
+```text
+AOI cells:                       352
+Cells intersecting NRSC flood:     8
+Flood cells containing lines:      3
+Flood cells containing transformers: 0
+Nearest transformer distance:   3,930.27 m
+```
+
+The three transformer records occupy two H3 cells. Two records share cell
+`886031a5a5fffff` and are 4,933.29 m from the flood geometry; the nearest transformer
+is in cell `886031accbfffff`, 3,930.27 m away. These are marked as nearby monitoring
+candidates, not directly flooded transformers.
+
+Machine-readable outputs:
+
+```text
+power_mapping/showcase/output/h3_impact_cells.geojson
+power_mapping/showcase/output/h3_asset_impact.csv
+power_mapping/showcase/output/h3_impact_summary.json
+```
+
+The presentation-ready H3 image is:
+
+```text
+power_mapping/showcase/output/final_flood_power_h3_map.png
+```
