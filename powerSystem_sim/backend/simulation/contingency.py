@@ -91,6 +91,15 @@ def _entry(net, etype, eid, state, cause, c=None):
         "repairable": bool(c.get("repairable", True)) if state == "damaged" else True,
         "risk": c.get("risk"), "flood_depth_m": c.get("flood_depth_m"),
         "derate_pct": c.get("derate_pct"), "note": c.get("note"),
+        "source_event_id": c.get("source_event_id"),
+        "source_asset_ids": c.get("source_asset_ids") or [],
+        "exposure_evidence": c.get("exposure_evidence"),
+        "damage_rule_id": c.get("damage_rule_id"),
+        "mapping_batch_id": c.get("mapping_batch_id"),
+        "mapping_method": c.get("mapping_method"),
+        "mapping_seed": c.get("mapping_seed"),
+        "proxy_criticality_stratum": c.get("proxy_criticality_stratum"),
+        "assumption_ids": c.get("assumption_ids") or [],
     }
 
 

@@ -5,8 +5,10 @@ import ScenarioView from './views/ScenarioView.jsx'
 import PlanView from './views/PlanView.jsx'
 import CompareView from './views/CompareView.jsx'
 import ValidationView from './views/ValidationView.jsx'
+import IntegrationView from './views/IntegrationView.jsx'
 
 const TABS = [
+  { id: 'integration', label: '0 · Geo → grid integration', blocks: 'Evidence & mapping' },
   { id: 'scenario', label: '1 · Contingency & damage', blocks: 'Blocks 4–5' },
   { id: 'plan', label: '2 · Restoration plan', blocks: 'Blocks 6–10' },
   { id: 'compare', label: '3 · Policy comparison', blocks: 'Benchmark' },
@@ -14,7 +16,7 @@ const TABS = [
 ]
 
 export default function App() {
-  const [tab, setTab] = useState('scenario')
+  const [tab, setTab] = useState('integration')
   const [overview, setOverview] = useState(null)
   const [network, setNetwork] = useState(null)
   const [scenarioId, setScenarioId] = useState('S6')
@@ -83,6 +85,9 @@ export default function App() {
           {tab === 'scenario' && (
             <ScenarioView overview={overview} network={network} scenarioId={scenarioId} setScenarioId={setScenarioId}
               result={result} loading={loadingId === scenarioId} onCustom={addCustom} />
+          )}
+          {tab === 'integration' && (
+            <IntegrationView network={network} onCustom={addCustom} />
           )}
           {tab === 'plan' && (result ? <PlanView result={result} network={network} scenarioId={scenarioId} />
             : <Loading text={`Computing restoration plans for ${scenarioId}…`} />)}

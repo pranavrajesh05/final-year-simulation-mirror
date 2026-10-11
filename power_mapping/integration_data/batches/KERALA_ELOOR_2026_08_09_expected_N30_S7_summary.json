@@ -1,0 +1,588 @@
+{
+  "batch_id": "KERALA_ELOOR_2026_08_09_expected_N30_S7",
+  "batch_file": "/home/sai-nivedh-26/Documents/ChatGPT/final-year-project/geo-grid-integration/power_mapping/integration_data/batches/KERALA_ELOOR_2026_08_09_expected_N30_S7.json",
+  "profile": "expected",
+  "policy_for_ensemble": "hybrid_ml",
+  "runs": [
+    {
+      "mapping_index": 1,
+      "criticality_stratum": "low",
+      "proxy_line_ids": [
+        47,
+        61
+      ],
+      "scenario_id": "GEO_EXPE_001",
+      "converged": true,
+      "initial_served_pct": 99.72,
+      "final_served_pct": 100.0,
+      "ens_mwh": 40.02,
+      "time_to_90_pct_h": 0.0,
+      "restoration_duration_h": 11.5,
+      "minimum_voltage_pu": 0.9422,
+      "maximum_loading_pct": 46.24,
+      "stop_reason": "fully restored"
+    },
+    {
+      "mapping_index": 2,
+      "criticality_stratum": "medium",
+      "proxy_line_ids": [
+        42,
+        44
+      ],
+      "scenario_id": "GEO_EXPE_002",
+      "converged": true,
+      "initial_served_pct": 92.56,
+      "final_served_pct": 100.0,
+      "ens_mwh": 382.74,
+      "time_to_90_pct_h": 0.0,
+      "restoration_duration_h": 13.5,
+      "minimum_voltage_pu": 0.9395,
+      "maximum_loading_pct": 74.61,
+      "stop_reason": "fully restored"
+    },
+    {
+      "mapping_index": 3,
+      "criticality_stratum": "high",
+      "proxy_line_ids": [
+        7,
+        8
+      ],
+      "scenario_id": "GEO_EXPE_003",
+      "converged": true,
+      "initial_served_pct": 99.97,
+      "final_served_pct": 100.0,
+      "ens_mwh": 4.02,
+      "time_to_90_pct_h": 0.0,
+      "restoration_duration_h": 11.5,
+      "minimum_voltage_pu": 0.9412,
+      "maximum_loading_pct": 74.63,
+      "stop_reason": "fully restored"
+    },
+    {
+      "mapping_index": 4,
+      "criticality_stratum": "low",
+      "proxy_line_ids": [
+        5,
+        18
+      ],
+      "scenario_id": "GEO_EXPE_004",
+      "converged": true,
+      "initial_served_pct": 100.0,
+      "final_served_pct": 100.0,
+      "ens_mwh": 0.0,
+      "time_to_90_pct_h": 0.0,
+      "restoration_duration_h": 11.25,
+      "minimum_voltage_pu": 0.9436,
+      "maximum_loading_pct": 83.9,
+      "stop_reason": "fully restored"
+    },
+    {
+      "mapping_index": 5,
+      "criticality_stratum": "medium",
+      "proxy_line_ids": [
+        53,
+        63
+      ],
+      "scenario_id": "GEO_EXPE_005",
+      "converged": true,
+      "initial_served_pct": 100.0,
+      "final_served_pct": 100.0,
+      "ens_mwh": 0.0,
+      "time_to_90_pct_h": 0.0,
+      "restoration_duration_h": 11.25,
+      "minimum_voltage_pu": 0.9425,
+      "maximum_loading_pct": 74.85,
+      "stop_reason": "fully restored"
+    },
+    {
+      "mapping_index": 6,
+      "criticality_stratum": "high",
+      "proxy_line_ids": [
+        5,
+        19
+      ],
+      "scenario_id": "GEO_EXPE_006",
+      "converged": true,
+      "initial_served_pct": 100.0,
+      "final_served_pct": 100.0,
+      "ens_mwh": 0.0,
+      "time_to_90_pct_h": 0.0,
+      "restoration_duration_h": 11.25,
+      "minimum_voltage_pu": 0.9436,
+      "maximum_loading_pct": 83.9,
+      "stop_reason": "fully restored"
+    },
+    {
+      "mapping_index": 7,
+      "criticality_stratum": "low",
+      "proxy_line_ids": [
+        49,
+        64
+      ],
+      "scenario_id": "GEO_EXPE_007",
+      "converged": true,
+      "initial_served_pct": 100.0,
+      "final_served_pct": 100.0,
+      "ens_mwh": 0.0,
+      "time_to_90_pct_h": 0.0,
+      "restoration_duration_h": 11.25,
+      "minimum_voltage_pu": 0.9441,
+      "maximum_loading_pct": 74.69,
+      "stop_reason": "fully restored"
+    },
+    {
+      "mapping_index": 8,
+      "criticality_stratum": "medium",
+      "proxy_line_ids": [
+        11,
+        12
+      ],
+      "scenario_id": "GEO_EXPE_008",
+      "converged": true,
+      "initial_served_pct": 100.0,
+      "final_served_pct": 100.0,
+      "ens_mwh": 0.0,
+      "time_to_90_pct_h": 0.0,
+      "restoration_duration_h": 11.25,
+      "minimum_voltage_pu": 0.946,
+      "maximum_loading_pct": 74.61,
+      "stop_reason": "fully restored"
+    },
+    {
+      "mapping_index": 9,
+      "criticality_stratum": "high",
+      "proxy_line_ids": [
+        5,
+        6
+      ],
+      "scenario_id": "GEO_EXPE_009",
+      "converged": true,
+      "initial_served_pct": 100.0,
+      "final_served_pct": 100.0,
+      "ens_mwh": 0.0,
+      "time_to_90_pct_h": 0.0,
+      "restoration_duration_h": 11.25,
+      "minimum_voltage_pu": 0.9421,
+      "maximum_loading_pct": 92.53,
+      "stop_reason": "fully restored"
+    },
+    {
+      "mapping_index": 10,
+      "criticality_stratum": "low",
+      "proxy_line_ids": [
+        2,
+        3
+      ],
+      "scenario_id": "GEO_EXPE_010",
+      "converged": true,
+      "initial_served_pct": 100.0,
+      "final_served_pct": 100.0,
+      "ens_mwh": 0.0,
+      "time_to_90_pct_h": 0.0,
+      "restoration_duration_h": 11.25,
+      "minimum_voltage_pu": 0.9451,
+      "maximum_loading_pct": 75.22,
+      "stop_reason": "fully restored"
+    },
+    {
+      "mapping_index": 11,
+      "criticality_stratum": "medium",
+      "proxy_line_ids": [
+        43,
+        44
+      ],
+      "scenario_id": "GEO_EXPE_011",
+      "converged": true,
+      "initial_served_pct": 91.18,
+      "final_served_pct": 100.0,
+      "ens_mwh": 420.69,
+      "time_to_90_pct_h": 0.0,
+      "restoration_duration_h": 13.25,
+      "minimum_voltage_pu": 0.9402,
+      "maximum_loading_pct": 74.85,
+      "stop_reason": "fully restored"
+    },
+    {
+      "mapping_index": 12,
+      "criticality_stratum": "high",
+      "proxy_line_ids": [
+        10,
+        23
+      ],
+      "scenario_id": "GEO_EXPE_012",
+      "converged": true,
+      "initial_served_pct": 100.0,
+      "final_served_pct": 100.0,
+      "ens_mwh": 0.0,
+      "time_to_90_pct_h": 0.0,
+      "restoration_duration_h": 11.25,
+      "minimum_voltage_pu": 0.9467,
+      "maximum_loading_pct": 68.64,
+      "stop_reason": "fully restored"
+    },
+    {
+      "mapping_index": 13,
+      "criticality_stratum": "low",
+      "proxy_line_ids": [
+        57,
+        58
+      ],
+      "scenario_id": "GEO_EXPE_013",
+      "converged": true,
+      "initial_served_pct": 100.0,
+      "final_served_pct": 100.0,
+      "ens_mwh": 0.0,
+      "time_to_90_pct_h": 0.0,
+      "restoration_duration_h": 11.25,
+      "minimum_voltage_pu": 0.948,
+      "maximum_loading_pct": 74.64,
+      "stop_reason": "fully restored"
+    },
+    {
+      "mapping_index": 14,
+      "criticality_stratum": "medium",
+      "proxy_line_ids": [
+        36,
+        37
+      ],
+      "scenario_id": "GEO_EXPE_014",
+      "converged": true,
+      "initial_served_pct": 94.04,
+      "final_served_pct": 100.0,
+      "ens_mwh": 192.74,
+      "time_to_90_pct_h": 0.0,
+      "restoration_duration_h": 12.5,
+      "minimum_voltage_pu": 0.9416,
+      "maximum_loading_pct": 75.33,
+      "stop_reason": "fully restored"
+    },
+    {
+      "mapping_index": 15,
+      "criticality_stratum": "high",
+      "proxy_line_ids": [
+        8,
+        9
+      ],
+      "scenario_id": "GEO_EXPE_015",
+      "converged": true,
+      "initial_served_pct": 100.0,
+      "final_served_pct": 100.0,
+      "ens_mwh": 0.0,
+      "time_to_90_pct_h": 0.0,
+      "restoration_duration_h": 11.25,
+      "minimum_voltage_pu": 0.9466,
+      "maximum_loading_pct": 67.81,
+      "stop_reason": "fully restored"
+    },
+    {
+      "mapping_index": 16,
+      "criticality_stratum": "low",
+      "proxy_line_ids": [
+        50,
+        51
+      ],
+      "scenario_id": "GEO_EXPE_016",
+      "converged": true,
+      "initial_served_pct": 98.83,
+      "final_served_pct": 100.0,
+      "ens_mwh": 177.69,
+      "time_to_90_pct_h": 0.0,
+      "restoration_duration_h": 12.75,
+      "minimum_voltage_pu": 0.9411,
+      "maximum_loading_pct": 74.79,
+      "stop_reason": "fully restored"
+    },
+    {
+      "mapping_index": 17,
+      "criticality_stratum": "medium",
+      "proxy_line_ids": [
+        14,
+        16
+      ],
+      "scenario_id": "GEO_EXPE_017",
+      "converged": true,
+      "initial_served_pct": 100.0,
+      "final_served_pct": 100.0,
+      "ens_mwh": 0.0,
+      "time_to_90_pct_h": 0.0,
+      "restoration_duration_h": 11.25,
+      "minimum_voltage_pu": 0.9431,
+      "maximum_loading_pct": 75.01,
+      "stop_reason": "fully restored"
+    },
+    {
+      "mapping_index": 18,
+      "criticality_stratum": "high",
+      "proxy_line_ids": [
+        31,
+        32
+      ],
+      "scenario_id": "GEO_EXPE_018",
+      "converged": true,
+      "initial_served_pct": 99.93,
+      "final_served_pct": 100.0,
+      "ens_mwh": 10.46,
+      "time_to_90_pct_h": 0.0,
+      "restoration_duration_h": 11.5,
+      "minimum_voltage_pu": 0.9427,
+      "maximum_loading_pct": 75.23,
+      "stop_reason": "fully restored"
+    },
+    {
+      "mapping_index": 19,
+      "criticality_stratum": "low",
+      "proxy_line_ids": [
+        60,
+        62
+      ],
+      "scenario_id": "GEO_EXPE_019",
+      "converged": true,
+      "initial_served_pct": 100.0,
+      "final_served_pct": 100.0,
+      "ens_mwh": 0.0,
+      "time_to_90_pct_h": 0.0,
+      "restoration_duration_h": 11.25,
+      "minimum_voltage_pu": 0.9468,
+      "maximum_loading_pct": 74.64,
+      "stop_reason": "fully restored"
+    },
+    {
+      "mapping_index": 20,
+      "criticality_stratum": "medium",
+      "proxy_line_ids": [
+        9,
+        21
+      ],
+      "scenario_id": "GEO_EXPE_020",
+      "converged": true,
+      "initial_served_pct": 100.0,
+      "final_served_pct": 100.0,
+      "ens_mwh": 0.0,
+      "time_to_90_pct_h": 0.0,
+      "restoration_duration_h": 11.25,
+      "minimum_voltage_pu": 0.9428,
+      "maximum_loading_pct": 74.61,
+      "stop_reason": "fully restored"
+    },
+    {
+      "mapping_index": 21,
+      "criticality_stratum": "high",
+      "proxy_line_ids": [
+        30,
+        32
+      ],
+      "scenario_id": "GEO_EXPE_021",
+      "converged": true,
+      "initial_served_pct": 100.0,
+      "final_served_pct": 100.0,
+      "ens_mwh": 0.0,
+      "time_to_90_pct_h": 0.0,
+      "restoration_duration_h": 11.25,
+      "minimum_voltage_pu": 0.9453,
+      "maximum_loading_pct": 75.89,
+      "stop_reason": "fully restored"
+    },
+    {
+      "mapping_index": 22,
+      "criticality_stratum": "low",
+      "proxy_line_ids": [
+        60,
+        61
+      ],
+      "scenario_id": "GEO_EXPE_022",
+      "converged": true,
+      "initial_served_pct": 100.0,
+      "final_served_pct": 100.0,
+      "ens_mwh": 0.0,
+      "time_to_90_pct_h": 0.0,
+      "restoration_duration_h": 11.25,
+      "minimum_voltage_pu": 0.9468,
+      "maximum_loading_pct": 74.64,
+      "stop_reason": "fully restored"
+    },
+    {
+      "mapping_index": 23,
+      "criticality_stratum": "medium",
+      "proxy_line_ids": [
+        20,
+        24
+      ],
+      "scenario_id": "GEO_EXPE_023",
+      "converged": true,
+      "initial_served_pct": 100.0,
+      "final_served_pct": 100.0,
+      "ens_mwh": 0.0,
+      "time_to_90_pct_h": 0.0,
+      "restoration_duration_h": 11.25,
+      "minimum_voltage_pu": 0.9458,
+      "maximum_loading_pct": 70.69,
+      "stop_reason": "fully restored"
+    },
+    {
+      "mapping_index": 24,
+      "criticality_stratum": "high",
+      "proxy_line_ids": [
+        8,
+        10
+      ],
+      "scenario_id": "GEO_EXPE_024",
+      "converged": true,
+      "initial_served_pct": 100.0,
+      "final_served_pct": 100.0,
+      "ens_mwh": 0.0,
+      "time_to_90_pct_h": 0.0,
+      "restoration_duration_h": 11.25,
+      "minimum_voltage_pu": 0.9466,
+      "maximum_loading_pct": 96.7,
+      "stop_reason": "fully restored"
+    },
+    {
+      "mapping_index": 25,
+      "criticality_stratum": "low",
+      "proxy_line_ids": [
+        12,
+        25
+      ],
+      "scenario_id": "GEO_EXPE_025",
+      "converged": true,
+      "initial_served_pct": 100.0,
+      "final_served_pct": 100.0,
+      "ens_mwh": 0.0,
+      "time_to_90_pct_h": 0.0,
+      "restoration_duration_h": 11.25,
+      "minimum_voltage_pu": 0.9471,
+      "maximum_loading_pct": 74.64,
+      "stop_reason": "fully restored"
+    },
+    {
+      "mapping_index": 26,
+      "criticality_stratum": "medium",
+      "proxy_line_ids": [
+        40,
+        41
+      ],
+      "scenario_id": "GEO_EXPE_026",
+      "converged": true,
+      "initial_served_pct": 94.18,
+      "final_served_pct": 100.0,
+      "ens_mwh": 166.51,
+      "time_to_90_pct_h": 0.0,
+      "restoration_duration_h": 12.5,
+      "minimum_voltage_pu": 0.9425,
+      "maximum_loading_pct": 75.01,
+      "stop_reason": "fully restored"
+    },
+    {
+      "mapping_index": 27,
+      "criticality_stratum": "high",
+      "proxy_line_ids": [
+        7,
+        9
+      ],
+      "scenario_id": "GEO_EXPE_027",
+      "converged": true,
+      "initial_served_pct": 99.97,
+      "final_served_pct": 100.0,
+      "ens_mwh": 4.02,
+      "time_to_90_pct_h": 0.0,
+      "restoration_duration_h": 11.5,
+      "minimum_voltage_pu": 0.9412,
+      "maximum_loading_pct": 74.63,
+      "stop_reason": "fully restored"
+    },
+    {
+      "mapping_index": 28,
+      "criticality_stratum": "low",
+      "proxy_line_ids": [
+        3,
+        18
+      ],
+      "scenario_id": "GEO_EXPE_028",
+      "converged": true,
+      "initial_served_pct": 100.0,
+      "final_served_pct": 100.0,
+      "ens_mwh": 0.0,
+      "time_to_90_pct_h": 0.0,
+      "restoration_duration_h": 11.25,
+      "minimum_voltage_pu": 0.9486,
+      "maximum_loading_pct": 76.33,
+      "stop_reason": "fully restored"
+    },
+    {
+      "mapping_index": 29,
+      "criticality_stratum": "medium",
+      "proxy_line_ids": [
+        35,
+        55
+      ],
+      "scenario_id": "GEO_EXPE_029",
+      "converged": true,
+      "initial_served_pct": 98.6,
+      "final_served_pct": 100.0,
+      "ens_mwh": 203.95,
+      "time_to_90_pct_h": 0.0,
+      "restoration_duration_h": 12.25,
+      "minimum_voltage_pu": 0.9425,
+      "maximum_loading_pct": 73.13,
+      "stop_reason": "fully restored"
+    },
+    {
+      "mapping_index": 30,
+      "criticality_stratum": "high",
+      "proxy_line_ids": [
+        6,
+        7
+      ],
+      "scenario_id": "GEO_EXPE_030",
+      "converged": true,
+      "initial_served_pct": 76.77,
+      "final_served_pct": 100.0,
+      "ens_mwh": 1049.41,
+      "time_to_90_pct_h": 4.75,
+      "restoration_duration_h": 11.5,
+      "minimum_voltage_pu": 0.9404,
+      "maximum_loading_pct": 99.99,
+      "stop_reason": "fully restored"
+    }
+  ],
+  "percentiles": {
+    "initial_served_pct": {
+      "p10": 93.892,
+      "p50": 100.0,
+      "p90": 100.0
+    },
+    "final_served_pct": {
+      "p10": 100.0,
+      "p50": 100.0,
+      "p90": 100.0
+    },
+    "ens_mwh": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 221.829
+    },
+    "time_to_90_pct_h": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+    },
+    "restoration_duration_h": {
+      "p10": 11.25,
+      "p50": 11.25,
+      "p90": 12.525
+    },
+    "minimum_voltage_pu": {
+      "p10": 0.94103,
+      "p50": 0.94335,
+      "p90": 0.94683
+    },
+    "maximum_loading_pct": {
+      "p10": 70.485,
+      "p50": 74.74,
+      "p90": 84.763
+    }
+  },
+  "failed_runs": 0,
+  "representative_mapping_index": 4,
+  "representative_scenario_id": "GEO_EXPE_004"
+}

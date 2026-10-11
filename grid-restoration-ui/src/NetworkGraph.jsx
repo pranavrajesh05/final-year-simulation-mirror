@@ -16,6 +16,7 @@ const C = {
 }
 
 const pos = (positions, id) => positions?.[id] ?? positions?.[String(id)]
+const highlighted = (highlight, key) => Array.isArray(highlight) ? highlight.includes(key) : highlight === key
 
 function edgeStyle(el, kind, statusByKey) {
   const key = `${kind}:${el.id}`
@@ -35,7 +36,7 @@ function Edge({ el, kind, statusByKey, positions, highlight }) {
   const b = pos(positions, el.to_bus)
   if (!a || !b) return null
   const s = edgeStyle(el, kind, statusByKey)
-  const hl = highlight === `${kind}:${el.id}`
+  const hl = highlighted(highlight, `${kind}:${el.id}`)
   return (
     <g>
       {hl && <line x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke="#fff" strokeOpacity={0.35} strokeWidth={10} />}
@@ -55,7 +56,7 @@ function Bus({ bus, positions, highlight }) {
     fill = bus.vm_pu < 0.95 || bus.vm_pu > 1.05 ? C.busBand : C.busOk
     stroke = 'transparent'
   }
-  const hl = highlight === `bus:${bus.id}`
+  const hl = highlighted(highlight, `bus:${bus.id}`)
   return (
     <g>
       <circle cx={p[0]} cy={p[1]} r={hl ? 12 : 8} fill={fill} stroke={hl ? '#fff' : stroke} strokeWidth={hl ? 2.5 : 1}>
@@ -70,7 +71,7 @@ function Gen({ el, positions, highlight }) {
   const p = pos(positions, el.bus)
   if (!p) return null
   const [x, y] = p
-  const hl = highlight === `gen:${el.id}`
+  const hl = highlighted(highlight, `gen:${el.id}`)
   const on = el.in_service
   const points = `${x},${y - 22} ${x - 9},${y - 9} ${x + 9},${y - 9}`
   return (
@@ -85,7 +86,7 @@ function Load({ el, positions, highlight }) {
   if (!p) return null
   const [x, y] = p
   const frac = el.in_service ? el.served_frac ?? 1 : 0
-  const hl = highlight === `load:${el.id}`
+  const hl = highlighted(highlight, `load:${el.id}`)
   return (
     <g>
       <rect x={x - 5} y={y + 10} width={10} height={10} rx={1.5} fill="transparent" stroke={frac < 1 ? C.damaged : C.load}

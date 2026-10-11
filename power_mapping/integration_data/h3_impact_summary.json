@@ -1,0 +1,9 @@
+{
+  "h3_resolution": 8,
+  "aoi_cells": 352,
+  "flood_cells": 8,
+  "flood_power_line_cells": 3,
+  "transformer_flood_cells": 0,
+  "nearest_transformer_to_flood_m": 3930.27,
+  "interpretation": "No mapped transformer point is inside an NRSC-flood-intersecting H3 cell. Transformer cells remain highlighted as nearby monitoring candidates."
+}

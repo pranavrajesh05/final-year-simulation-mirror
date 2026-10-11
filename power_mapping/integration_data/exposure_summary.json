@@ -1,0 +1,24 @@
+{
+  "event_id": "KERALA_ELOOR_2026_08_09",
+  "assets_total": 37,
+  "roles": {
+    "transmission_line": 20,
+    "substation": 13,
+    "generator": 1,
+    "distribution_transformer": 3
+  },
+  "exact_intersections": 2,
+  "scenario_eligible_assets": 2,
+  "eligible_asset_ids": [
+    "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15030",
+    "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15033"
+  ],
+  "corridor_groups": [
+    "KERALA_ELOOR_2026_08_09_CORRIDOR_1"
+  ],
+  "direct_power_transformers": 0,
+  "notes": [
+    "Flood depth is unavailable and is never inferred from polygon intersection.",
+    "Bharatmaps REC transformer rows are town-level aggregates and are excluded from component failure mapping."
+  ]
+}

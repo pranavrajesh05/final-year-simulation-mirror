@@ -15,6 +15,9 @@ from pydantic import BaseModel, Field
 
 from backend import config
 from backend.metrics.state import extract_state, public
+from backend.integration.mapper import (
+    INTEGRATION_DATA, PROFILES, REPO_ROOT, event_summary, generate_mapping_batch, load_exposure_bundle,
+)
 from backend.ml.surrogate import load_surrogate
 from backend.networks import reliability
 from backend.networks.pglib import element_catalog, load_network
@@ -40,9 +43,19 @@ class Contingency(BaseModel):
     status: str = "out"
     derate_pct: float | None = None
     repair_h: float | None = None
+    repairable: bool = True
     risk: str | None = None
     flood_depth_m: float | None = None
     note: str | None = None
+    source_event_id: str | None = None
+    source_asset_ids: list[str] = Field(default_factory=list)
+    exposure_evidence: str | None = None
+    damage_rule_id: str | None = None
+    mapping_batch_id: str | None = None
+    mapping_method: str | None = None
+    mapping_seed: int | None = None
+    proxy_criticality_stratum: str | None = None
+    assumption_ids: list[str] = Field(default_factory=list)
 
 
 class ScenarioIn(BaseModel):
@@ -51,6 +64,12 @@ class ScenarioIn(BaseModel):
     description: str = ""
     source: str = "flood_pipeline"
     contingencies: list[Contingency]
+
+
+class MappingIn(BaseModel):
+    profile: str = "expected"
+    ensemble_size: int = Field(default=30, ge=1, le=120)
+    seed: int = 7
 
 
 def _scenario(sid: str) -> dict:
@@ -110,6 +129,100 @@ def network():
 @app.get("/scenarios")
 def scenarios():
     return list_scenarios()
+
+
+@app.get("/integration/events")
+def integration_events():
+    items = [{
+        **event_summary(),
+        "profiles": list(PROFILES),
+        "regions": [
+            {"id": "observed_extent", "name": "Available NRSC extent", "bbox": [75.71717094, 9.24393922, 76.63967381, 11.86827229], "simulation_ready": False},
+            {"id": "north", "name": "Northern observed extent", "bbox": [75.71717094, 10.75, 76.63967381, 11.86827229], "simulation_ready": False},
+            {"id": "central", "name": "Central observed extent", "bbox": [75.71717094, 9.75, 76.63967381, 10.75], "simulation_ready": False},
+            {"id": "eloor", "name": "Eloor / Kochi integration AOI", "bbox": [76.25457295, 10.00062666, 76.39142705, 10.13537334], "simulation_ready": True},
+            {"id": "south", "name": "Southern observed extent", "bbox": [75.71717094, 9.24393922, 76.63967381, 9.75], "simulation_ready": False},
+        ],
+    }]
+    events_dir = INTEGRATION_DATA / "events"
+    for path in sorted(events_dir.glob("*/manifest.json")) if events_dir.exists() else []:
+        manifest = json.loads(path.read_text())
+        items.append({
+            "event_id": manifest["event_id"], "name": manifest["name"], "region": manifest["region"],
+            "bbox": manifest["bbox"], "observation_dates": {"start": manifest["start"], "end": manifest["end"]},
+            "assets_total": 0, "eligible_assets": 0, "direct_transformer_count": 0,
+            "profiles": list(PROFILES), "simulation_ready": manifest.get("simulation_ready", False),
+            "regions": [{"id": "event_extent", "name": manifest["region"], "bbox": manifest["bbox"],
+                         "simulation_ready": manifest.get("simulation_ready", False)}],
+        })
+    return items
+
+
+@app.get("/integration/events/{event_id}")
+def integration_event(event_id: str):
+    bundle = load_exposure_bundle()
+    if event_id != bundle.get("metadata", {}).get("event_id"):
+        event_dir = INTEGRATION_DATA / "events" / event_id
+        manifest_path = event_dir / "manifest.json"
+        if not manifest_path.exists():
+            raise HTTPException(404, f"Unknown integration event '{event_id}'")
+        manifest = json.loads(manifest_path.read_text())
+        timeline = []
+        for index, row in enumerate(manifest.get("nrsc_snapshots", [])):
+            path = event_dir / row["path"]
+            timeline.append({**row, "index": index, "geojson": json.loads(path.read_text())})
+        empty = {"type": "FeatureCollection", "metadata": {"event_id": event_id, "bbox": manifest["bbox"]}, "features": []}
+        return {"exposure": empty, "flood": timeline[0]["geojson"] if timeline else empty,
+                "flood_overview": timeline[0]["geojson"] if timeline else empty,
+                "timeline": timeline, "manifest": manifest}
+    flood_path = INTEGRATION_DATA / "nrsc_flood_showcase.geojson"
+    flood = json.loads(flood_path.read_text()) if flood_path.exists() else {"type": "FeatureCollection", "features": []}
+    statewide_path = REPO_ROOT / "kerala_flood_09082026.geojson"
+    statewide = json.loads(statewide_path.read_text()) if statewide_path.exists() else flood
+    return {"exposure": bundle, "flood": flood, "flood_overview": statewide}
+
+
+@app.get("/integration/events/{event_id}/timeline/{index}/image")
+def integration_timeline_image(event_id: str, index: int, collection: str = Query("sentinel-1-grd")):
+    if collection not in {"sentinel-1-grd", "sentinel-2-l2a"}:
+        raise HTTPException(404, "Unknown Sentinel collection")
+    event_dir = INTEGRATION_DATA / "events" / event_id
+    manifest_path = event_dir / "manifest.json"
+    if not manifest_path.exists(): raise HTTPException(404, "Unknown ingested event")
+    rows = json.loads(manifest_path.read_text()).get("sentinel", {}).get(collection, [])
+    if index < 0 or index >= len(rows): raise HTTPException(404, "Timeline image not available")
+    path = event_dir / rows[index]["path"]
+    if not path.exists() or path.parent != event_dir: raise HTTPException(404, "Timeline image not available")
+    return FileResponse(path)
+
+
+@app.get("/integration/events/{event_id}/image")
+def integration_event_image(event_id: str):
+    bundle = load_exposure_bundle()
+    if event_id != bundle.get("metadata", {}).get("event_id"):
+        raise HTTPException(404, f"Unknown integration event '{event_id}'")
+    path = INTEGRATION_DATA / "eloor_s1_flood_h3.png"
+    if not path.exists():
+        raise HTTPException(404, "Event image not available")
+    return FileResponse(path)
+
+
+@app.post("/integration/map")
+def integration_map(body: MappingIn):
+    try:
+        return generate_mapping_batch(body.profile, body.ensemble_size, body.seed)
+    except (ValueError, RuntimeError) as exc:
+        raise HTTPException(422, str(exc)) from exc
+
+
+@app.get("/integration/ensembles/{batch_id}")
+def integration_ensemble(batch_id: str):
+    if not batch_id.replace("_", "").replace("-", "").isalnum():
+        raise HTTPException(404, "Invalid batch id")
+    path = INTEGRATION_DATA / "batches" / f"{batch_id}_summary.json"
+    if not path.exists():
+        raise HTTPException(404, "Ensemble has not been run")
+    return json.loads(path.read_text())
 
 
 @app.get("/scenarios/{sid}")

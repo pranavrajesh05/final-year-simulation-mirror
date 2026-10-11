@@ -1,0 +1,2922 @@
+{
+  "batch_id": "KERALA_ELOOR_2026_08_09_severe_N30_S7",
+  "event_id": "KERALA_ELOOR_2026_08_09",
+  "profile": "severe",
+  "ensemble_size": 30,
+  "seed": 7,
+  "exposure_sha256": "cfa29a773db35af29cbadf4d902ddbf68f1ea84c4cfd7fcf62ceff15106759d6",
+  "claim": "Scenario transfer to IEEE-57; not a geographic or physical KSEB mapping.",
+  "criticality_use": "Stratification only; flood exposure does not imply electrical criticality.",
+  "mappings": [
+    {
+      "mapping_index": 1,
+      "criticality_stratum": "low",
+      "pair_relation": "adjacent_shared_bus",
+      "source_asset_ids": [
+        "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15030",
+        "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15033"
+      ],
+      "proxy_line_ids": [
+        47,
+        61
+      ],
+      "proxy_descriptors": [
+        {
+          "id": 47,
+          "name": "L47",
+          "from_bus": 41,
+          "to_bus": 42,
+          "voltage_kv": 1.0,
+          "rating_mva": 72.0,
+          "baseline_loading_pct": 14.811625,
+          "edge_betweenness": 0.02396617,
+          "incident_load_mw": 13.4,
+          "bridge": false,
+          "n1_impact": 0.508,
+          "criticality_score": 0.1235341,
+          "criticality_rank": 25,
+          "criticality_stratum": "medium"
+        },
+        {
+          "id": 61,
+          "name": "L61",
+          "from_bus": 56,
+          "to_bus": 42,
+          "voltage_kv": 1.0,
+          "rating_mva": 72.0,
+          "baseline_loading_pct": 4.73049,
+          "edge_betweenness": 0.01112155,
+          "incident_load_mw": 14.7,
+          "bridge": false,
+          "n1_impact": 0.011,
+          "criticality_score": 0.03265445,
+          "criticality_rank": 1,
+          "criticality_stratum": "low"
+        }
+      ],
+      "scenario": {
+        "id": "GEO_SEVE_001",
+        "name": "Eloor severe proxy 1",
+        "description": "Real Kerala flood exposure transferred to an IEEE-57 benchmark proxy.",
+        "source": "flood_pipeline",
+        "contingencies": [
+          {
+            "component_type": "line",
+            "id": 47,
+            "status": "out",
+            "risk": "high",
+            "source_asset_ids": [
+              "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15030"
+            ],
+            "source_event_id": "KERALA_ELOOR_2026_08_09",
+            "exposure_evidence": "EXACT_GEOMETRY",
+            "damage_rule_id": "PARALLEL_CORRIDOR_SEVERE_V1",
+            "mapping_batch_id": "KERALA_ELOOR_2026_08_09_severe_N30_S7",
+            "mapping_method": "balanced-criticality-strata/corridor-pair",
+            "mapping_seed": 7,
+            "proxy_criticality_stratum": "low",
+            "assumption_ids": [
+              "DAMAGE_PROFILE_SEVERE",
+              "IEEE57_BENCHMARK_PROXY"
+            ],
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity"
+          },
+          {
+            "component_type": "line",
+            "id": 61,
+            "risk": "high",
+            "source_asset_ids": [
+              "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15033"
+            ],
+            "source_event_id": "KERALA_ELOOR_2026_08_09",
+            "exposure_evidence": "EXACT_GEOMETRY",
+            "damage_rule_id": "PARALLEL_CORRIDOR_SEVERE_V1",
+            "mapping_batch_id": "KERALA_ELOOR_2026_08_09_severe_N30_S7",
+            "mapping_method": "balanced-criticality-strata/corridor-pair",
+            "mapping_seed": 7,
+            "proxy_criticality_stratum": "low",
+            "assumption_ids": [
+              "DAMAGE_PROFILE_SEVERE",
+              "IEEE57_BENCHMARK_PROXY"
+            ],
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
+            "status": "out"
+          }
+        ]
+      }
+    },
+    {
+      "mapping_index": 2,
+      "criticality_stratum": "medium",
+      "pair_relation": "adjacent_shared_bus",
+      "source_asset_ids": [
+        "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15030",
+        "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15033"
+      ],
+      "proxy_line_ids": [
+        42,
+        44
+      ],
+      "proxy_descriptors": [
+        {
+          "id": 42,
+          "name": "L42",
+          "from_bus": 36,
+          "to_bus": 37,
+          "voltage_kv": 1.0,
+          "rating_mva": 629.0,
+          "baseline_loading_pct": 2.871674,
+          "edge_betweenness": 0.1271169,
+          "incident_load_mw": 0.0,
+          "bridge": false,
+          "n1_impact": 1.5531,
+          "criticality_score": 0.28292487,
+          "criticality_rank": 50,
+          "criticality_stratum": "high"
+        },
+        {
+          "id": 44,
+          "name": "L44",
+          "from_bus": 37,
+          "to_bus": 39,
+          "voltage_kv": 1.0,
+          "rating_mva": 655.0,
+          "baseline_loading_pct": 0.656039,
+          "edge_betweenness": 0.04777569,
+          "incident_load_mw": 0.0,
+          "bridge": false,
+          "n1_impact": 0.3466,
+          "criticality_score": 0.08448331,
+          "criticality_rank": 11,
+          "criticality_stratum": "low"
+        }
+      ],
+      "scenario": {
+        "id": "GEO_SEVE_002",
+        "name": "Eloor severe proxy 2",
+        "description": "Real Kerala flood exposure transferred to an IEEE-57 benchmark proxy.",
+        "source": "flood_pipeline",
+        "contingencies": [
+          {
+            "component_type": "line",
+            "id": 42,
+            "status": "out",
+            "risk": "high",
+            "source_asset_ids": [
+              "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15030"
+            ],
+            "source_event_id": "KERALA_ELOOR_2026_08_09",
+            "exposure_evidence": "EXACT_GEOMETRY",
+            "damage_rule_id": "PARALLEL_CORRIDOR_SEVERE_V1",
+            "mapping_batch_id": "KERALA_ELOOR_2026_08_09_severe_N30_S7",
+            "mapping_method": "balanced-criticality-strata/corridor-pair",
+            "mapping_seed": 7,
+            "proxy_criticality_stratum": "medium",
+            "assumption_ids": [
+              "DAMAGE_PROFILE_SEVERE",
+              "IEEE57_BENCHMARK_PROXY"
+            ],
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity"
+          },
+          {
+            "component_type": "line",
+            "id": 44,
+            "risk": "high",
+            "source_asset_ids": [
+              "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15033"
+            ],
+            "source_event_id": "KERALA_ELOOR_2026_08_09",
+            "exposure_evidence": "EXACT_GEOMETRY",
+            "damage_rule_id": "PARALLEL_CORRIDOR_SEVERE_V1",
+            "mapping_batch_id": "KERALA_ELOOR_2026_08_09_severe_N30_S7",
+            "mapping_method": "balanced-criticality-strata/corridor-pair",
+            "mapping_seed": 7,
+            "proxy_criticality_stratum": "medium",
+            "assumption_ids": [
+              "DAMAGE_PROFILE_SEVERE",
+              "IEEE57_BENCHMARK_PROXY"
+            ],
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
+            "status": "out"
+          }
+        ]
+      }
+    },
+    {
+      "mapping_index": 3,
+      "criticality_stratum": "high",
+      "pair_relation": "adjacent_shared_bus",
+      "source_asset_ids": [
+        "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15030",
+        "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15033"
+      ],
+      "proxy_line_ids": [
+        7,
+        8
+      ],
+      "proxy_descriptors": [
+        {
+          "id": 7,
+          "name": "L7",
+          "from_bus": 8,
+          "to_bus": 9,
+          "voltage_kv": 1.0,
+          "rating_mva": 570.0,
+          "baseline_loading_pct": 74.63738,
+          "edge_betweenness": 0.14184942,
+          "incident_load_mw": 271.0,
+          "bridge": false,
+          "n1_impact": 1.0,
+          "criticality_score": 0.72902035,
+          "criticality_rank": 65,
+          "criticality_stratum": "high"
+        },
+        {
+          "id": 8,
+          "name": "L8",
+          "from_bus": 9,
+          "to_bus": 10,
+          "voltage_kv": 1.0,
+          "rating_mva": 171.0,
+          "baseline_loading_pct": 44.734142,
+          "edge_betweenness": 0.03867705,
+          "incident_load_mw": 126.0,
+          "bridge": false,
+          "n1_impact": 0.1051,
+          "criticality_score": 0.31606229,
+          "criticality_rank": 57,
+          "criticality_stratum": "high"
+        }
+      ],
+      "scenario": {
+        "id": "GEO_SEVE_003",
+        "name": "Eloor severe proxy 3",
+        "description": "Real Kerala flood exposure transferred to an IEEE-57 benchmark proxy.",
+        "source": "flood_pipeline",
+        "contingencies": [
+          {
+            "component_type": "line",
+            "id": 7,
+            "status": "out",
+            "risk": "high",
+            "source_asset_ids": [
+              "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15030"
+            ],
+            "source_event_id": "KERALA_ELOOR_2026_08_09",
+            "exposure_evidence": "EXACT_GEOMETRY",
+            "damage_rule_id": "PARALLEL_CORRIDOR_SEVERE_V1",
+            "mapping_batch_id": "KERALA_ELOOR_2026_08_09_severe_N30_S7",
+            "mapping_method": "balanced-criticality-strata/corridor-pair",
+            "mapping_seed": 7,
+            "proxy_criticality_stratum": "high",
+            "assumption_ids": [
+              "DAMAGE_PROFILE_SEVERE",
+              "IEEE57_BENCHMARK_PROXY"
+            ],
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity"
+          },
+          {
+            "component_type": "line",
+            "id": 8,
+            "risk": "high",
+            "source_asset_ids": [
+              "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15033"
+            ],
+            "source_event_id": "KERALA_ELOOR_2026_08_09",
+            "exposure_evidence": "EXACT_GEOMETRY",
+            "damage_rule_id": "PARALLEL_CORRIDOR_SEVERE_V1",
+            "mapping_batch_id": "KERALA_ELOOR_2026_08_09_severe_N30_S7",
+            "mapping_method": "balanced-criticality-strata/corridor-pair",
+            "mapping_seed": 7,
+            "proxy_criticality_stratum": "high",
+            "assumption_ids": [
+              "DAMAGE_PROFILE_SEVERE",
+              "IEEE57_BENCHMARK_PROXY"
+            ],
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
+            "status": "out"
+          }
+        ]
+      }
+    },
+    {
+      "mapping_index": 4,
+      "criticality_stratum": "low",
+      "pair_relation": "adjacent_shared_bus",
+      "source_asset_ids": [
+        "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15030",
+        "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15033"
+      ],
+      "proxy_line_ids": [
+        5,
+        18
+      ],
+      "proxy_descriptors": [
+        {
+          "id": 5,
+          "name": "L5",
+          "from_bus": 6,
+          "to_bus": 7,
+          "voltage_kv": 1.0,
+          "rating_mva": 283.0,
+          "baseline_loading_pct": 23.810463,
+          "edge_betweenness": 0.04416249,
+          "incident_load_mw": 75.0,
+          "bridge": false,
+          "n1_impact": 0.1351,
+          "criticality_score": 0.20782821,
+          "criticality_rank": 36,
+          "criticality_stratum": "medium"
+        },
+        {
+          "id": 18,
+          "name": "L18",
+          "from_bus": 5,
+          "to_bus": 6,
+          "voltage_kv": 1.0,
+          "rating_mva": 414.0,
+          "baseline_loading_pct": 10.727925,
+          "edge_betweenness": 0.02048872,
+          "incident_load_mw": 88.0,
+          "bridge": false,
+          "n1_impact": 0.0498,
+          "criticality_score": 0.10781642,
+          "criticality_rank": 19,
+          "criticality_stratum": "low"
+        }
+      ],
+      "scenario": {
+        "id": "GEO_SEVE_004",
+        "name": "Eloor severe proxy 4",
+        "description": "Real Kerala flood exposure transferred to an IEEE-57 benchmark proxy.",
+        "source": "flood_pipeline",
+        "contingencies": [
+          {
+            "component_type": "line",
+            "id": 5,
+            "status": "out",
+            "risk": "high",
+            "source_asset_ids": [
+              "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15030"
+            ],
+            "source_event_id": "KERALA_ELOOR_2026_08_09",
+            "exposure_evidence": "EXACT_GEOMETRY",
+            "damage_rule_id": "PARALLEL_CORRIDOR_SEVERE_V1",
+            "mapping_batch_id": "KERALA_ELOOR_2026_08_09_severe_N30_S7",
+            "mapping_method": "balanced-criticality-strata/corridor-pair",
+            "mapping_seed": 7,
+            "proxy_criticality_stratum": "low",
+            "assumption_ids": [
+              "DAMAGE_PROFILE_SEVERE",
+              "IEEE57_BENCHMARK_PROXY"
+            ],
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity"
+          },
+          {
+            "component_type": "line",
+            "id": 18,
+            "risk": "high",
+            "source_asset_ids": [
+              "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15033"
+            ],
+            "source_event_id": "KERALA_ELOOR_2026_08_09",
+            "exposure_evidence": "EXACT_GEOMETRY",
+            "damage_rule_id": "PARALLEL_CORRIDOR_SEVERE_V1",
+            "mapping_batch_id": "KERALA_ELOOR_2026_08_09_severe_N30_S7",
+            "mapping_method": "balanced-criticality-strata/corridor-pair",
+            "mapping_seed": 7,
+            "proxy_criticality_stratum": "low",
+            "assumption_ids": [
+              "DAMAGE_PROFILE_SEVERE",
+              "IEEE57_BENCHMARK_PROXY"
+            ],
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
+            "status": "out"
+          }
+        ]
+      }
+    },
+    {
+      "mapping_index": 5,
+      "criticality_stratum": "medium",
+      "pair_relation": "adjacent_shared_bus",
+      "source_asset_ids": [
+        "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15030",
+        "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15033"
+      ],
+      "proxy_line_ids": [
+        53,
+        63
+      ],
+      "proxy_descriptors": [
+        {
+          "id": 53,
+          "name": "L53",
+          "from_bus": 49,
+          "to_bus": 50,
+          "voltage_kv": 1.0,
+          "rating_mva": 195.0,
+          "baseline_loading_pct": 5.391236,
+          "edge_betweenness": 0.04872747,
+          "incident_load_mw": 39.0,
+          "bridge": false,
+          "n1_impact": 0.0024,
+          "criticality_score": 0.10851608,
+          "criticality_rank": 21,
+          "criticality_stratum": "low"
+        },
+        {
+          "id": 63,
+          "name": "L63",
+          "from_bus": 38,
+          "to_bus": 49,
+          "voltage_kv": 1.0,
+          "rating_mva": 139.0,
+          "baseline_loading_pct": 7.14777,
+          "edge_betweenness": 0.1862409,
+          "incident_load_mw": 32.0,
+          "bridge": false,
+          "n1_impact": 0.057,
+          "criticality_score": 0.3481942,
+          "criticality_rank": 58,
+          "criticality_stratum": "high"
+        }
+      ],
+      "scenario": {
+        "id": "GEO_SEVE_005",
+        "name": "Eloor severe proxy 5",
+        "description": "Real Kerala flood exposure transferred to an IEEE-57 benchmark proxy.",
+        "source": "flood_pipeline",
+        "contingencies": [
+          {
+            "component_type": "line",
+            "id": 53,
+            "status": "out",
+            "risk": "high",
+            "source_asset_ids": [
+              "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15030"
+            ],
+            "source_event_id": "KERALA_ELOOR_2026_08_09",
+            "exposure_evidence": "EXACT_GEOMETRY",
+            "damage_rule_id": "PARALLEL_CORRIDOR_SEVERE_V1",
+            "mapping_batch_id": "KERALA_ELOOR_2026_08_09_severe_N30_S7",
+            "mapping_method": "balanced-criticality-strata/corridor-pair",
+            "mapping_seed": 7,
+            "proxy_criticality_stratum": "medium",
+            "assumption_ids": [
+              "DAMAGE_PROFILE_SEVERE",
+              "IEEE57_BENCHMARK_PROXY"
+            ],
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity"
+          },
+          {
+            "component_type": "line",
+            "id": 63,
+            "risk": "high",
+            "source_asset_ids": [
+              "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15033"
+            ],
+            "source_event_id": "KERALA_ELOOR_2026_08_09",
+            "exposure_evidence": "EXACT_GEOMETRY",
+            "damage_rule_id": "PARALLEL_CORRIDOR_SEVERE_V1",
+            "mapping_batch_id": "KERALA_ELOOR_2026_08_09_severe_N30_S7",
+            "mapping_method": "balanced-criticality-strata/corridor-pair",
+            "mapping_seed": 7,
+            "proxy_criticality_stratum": "medium",
+            "assumption_ids": [
+              "DAMAGE_PROFILE_SEVERE",
+              "IEEE57_BENCHMARK_PROXY"
+            ],
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
+            "status": "out"
+          }
+        ]
+      }
+    },
+    {
+      "mapping_index": 6,
+      "criticality_stratum": "high",
+      "pair_relation": "adjacent_shared_bus",
+      "source_asset_ids": [
+        "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15030",
+        "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15033"
+      ],
+      "proxy_line_ids": [
+        5,
+        19
+      ],
+      "proxy_descriptors": [
+        {
+          "id": 5,
+          "name": "L5",
+          "from_bus": 6,
+          "to_bus": 7,
+          "voltage_kv": 1.0,
+          "rating_mva": 283.0,
+          "baseline_loading_pct": 23.810463,
+          "edge_betweenness": 0.04416249,
+          "incident_load_mw": 75.0,
+          "bridge": false,
+          "n1_impact": 0.1351,
+          "criticality_score": 0.20782821,
+          "criticality_rank": 36,
+          "criticality_stratum": "medium"
+        },
+        {
+          "id": 19,
+          "name": "L19",
+          "from_bus": 7,
+          "to_bus": 8,
+          "voltage_kv": 1.0,
+          "rating_mva": 405.0,
+          "baseline_loading_pct": 37.671219,
+          "edge_betweenness": 0.07837824,
+          "incident_load_mw": 150.0,
+          "bridge": false,
+          "n1_impact": 0.5857,
+          "criticality_score": 0.38104814,
+          "criticality_rank": 60,
+          "criticality_stratum": "high"
+        }
+      ],
+      "scenario": {
+        "id": "GEO_SEVE_006",
+        "name": "Eloor severe proxy 6",
+        "description": "Real Kerala flood exposure transferred to an IEEE-57 benchmark proxy.",
+        "source": "flood_pipeline",
+        "contingencies": [
+          {
+            "component_type": "line",
+            "id": 5,
+            "status": "out",
+            "risk": "high",
+            "source_asset_ids": [
+              "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15030"
+            ],
+            "source_event_id": "KERALA_ELOOR_2026_08_09",
+            "exposure_evidence": "EXACT_GEOMETRY",
+            "damage_rule_id": "PARALLEL_CORRIDOR_SEVERE_V1",
+            "mapping_batch_id": "KERALA_ELOOR_2026_08_09_severe_N30_S7",
+            "mapping_method": "balanced-criticality-strata/corridor-pair",
+            "mapping_seed": 7,
+            "proxy_criticality_stratum": "high",
+            "assumption_ids": [
+              "DAMAGE_PROFILE_SEVERE",
+              "IEEE57_BENCHMARK_PROXY"
+            ],
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity"
+          },
+          {
+            "component_type": "line",
+            "id": 19,
+            "risk": "high",
+            "source_asset_ids": [
+              "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15033"
+            ],
+            "source_event_id": "KERALA_ELOOR_2026_08_09",
+            "exposure_evidence": "EXACT_GEOMETRY",
+            "damage_rule_id": "PARALLEL_CORRIDOR_SEVERE_V1",
+            "mapping_batch_id": "KERALA_ELOOR_2026_08_09_severe_N30_S7",
+            "mapping_method": "balanced-criticality-strata/corridor-pair",
+            "mapping_seed": 7,
+            "proxy_criticality_stratum": "high",
+            "assumption_ids": [
+              "DAMAGE_PROFILE_SEVERE",
+              "IEEE57_BENCHMARK_PROXY"
+            ],
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
+            "status": "out"
+          }
+        ]
+      }
+    },
+    {
+      "mapping_index": 7,
+      "criticality_stratum": "low",
+      "pair_relation": "adjacent_shared_bus",
+      "source_asset_ids": [
+        "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15030",
+        "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15033"
+      ],
+      "proxy_line_ids": [
+        49,
+        64
+      ],
+      "proxy_descriptors": [
+        {
+          "id": 49,
+          "name": "L49",
+          "from_bus": 38,
+          "to_bus": 44,
+          "voltage_kv": 1.0,
+          "rating_mva": 450.0,
+          "baseline_loading_pct": 2.961678,
+          "edge_betweenness": 0.05935673,
+          "incident_load_mw": 26.0,
+          "bridge": false,
+          "n1_impact": 0.0595,
+          "criticality_score": 0.1123607,
+          "criticality_rank": 23,
+          "criticality_stratum": "medium"
+        },
+        {
+          "id": 64,
+          "name": "L64",
+          "from_bus": 38,
+          "to_bus": 48,
+          "voltage_kv": 1.0,
+          "rating_mva": 511.0,
+          "baseline_loading_pct": 4.360249,
+          "edge_betweenness": 0.04197995,
+          "incident_load_mw": 14.0,
+          "bridge": false,
+          "n1_impact": 0.203,
+          "criticality_score": 0.09128533,
+          "criticality_rank": 14,
+          "criticality_stratum": "low"
+        }
+      ],
+      "scenario": {
+        "id": "GEO_SEVE_007",
+        "name": "Eloor severe proxy 7",
+        "description": "Real Kerala flood exposure transferred to an IEEE-57 benchmark proxy.",
+        "source": "flood_pipeline",
+        "contingencies": [
+          {
+            "component_type": "line",
+            "id": 49,
+            "status": "out",
+            "risk": "high",
+            "source_asset_ids": [
+              "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15030"
+            ],
+            "source_event_id": "KERALA_ELOOR_2026_08_09",
+            "exposure_evidence": "EXACT_GEOMETRY",
+            "damage_rule_id": "PARALLEL_CORRIDOR_SEVERE_V1",
+            "mapping_batch_id": "KERALA_ELOOR_2026_08_09_severe_N30_S7",
+            "mapping_method": "balanced-criticality-strata/corridor-pair",
+            "mapping_seed": 7,
+            "proxy_criticality_stratum": "low",
+            "assumption_ids": [
+              "DAMAGE_PROFILE_SEVERE",
+              "IEEE57_BENCHMARK_PROXY"
+            ],
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity"
+          },
+          {
+            "component_type": "line",
+            "id": 64,
+            "risk": "high",
+            "source_asset_ids": [
+              "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15033"
+            ],
+            "source_event_id": "KERALA_ELOOR_2026_08_09",
+            "exposure_evidence": "EXACT_GEOMETRY",
+            "damage_rule_id": "PARALLEL_CORRIDOR_SEVERE_V1",
+            "mapping_batch_id": "KERALA_ELOOR_2026_08_09_severe_N30_S7",
+            "mapping_method": "balanced-criticality-strata/corridor-pair",
+            "mapping_seed": 7,
+            "proxy_criticality_stratum": "low",
+            "assumption_ids": [
+              "DAMAGE_PROFILE_SEVERE",
+              "IEEE57_BENCHMARK_PROXY"
+            ],
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
+            "status": "out"
+          }
+        ]
+      }
+    },
+    {
+      "mapping_index": 8,
+      "criticality_stratum": "medium",
+      "pair_relation": "adjacent_shared_bus",
+      "source_asset_ids": [
+        "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15030",
+        "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15033"
+      ],
+      "proxy_line_ids": [
+        11,
+        12
+      ],
+      "proxy_descriptors": [
+        {
+          "id": 11,
+          "name": "L11",
+          "from_bus": 9,
+          "to_bus": 13,
+          "voltage_kv": 1.0,
+          "rating_mva": 178.0,
+          "baseline_loading_pct": 40.144595,
+          "edge_betweenness": 0.10911803,
+          "incident_load_mw": 139.0,
+          "bridge": false,
+          "n1_impact": 0.0733,
+          "criticality_score": 0.41700636,
+          "criticality_rank": 61,
+          "criticality_stratum": "high"
+        },
+        {
+          "id": 12,
+          "name": "L12",
+          "from_bus": 13,
+          "to_bus": 14,
+          "voltage_kv": 1.0,
+          "rating_mva": 647.0,
+          "baseline_loading_pct": 1.901823,
+          "edge_betweenness": 0.04525898,
+          "incident_load_mw": 28.5,
+          "bridge": false,
+          "n1_impact": 0.029,
+          "criticality_score": 0.08324896,
+          "criticality_rank": 8,
+          "criticality_stratum": "low"
+        }
+      ],
+      "scenario": {
+        "id": "GEO_SEVE_008",
+        "name": "Eloor severe proxy 8",
+        "description": "Real Kerala flood exposure transferred to an IEEE-57 benchmark proxy.",
+        "source": "flood_pipeline",
+        "contingencies": [
+          {
+            "component_type": "line",
+            "id": 11,
+            "status": "out",
+            "risk": "high",
+            "source_asset_ids": [
+              "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15030"
+            ],
+            "source_event_id": "KERALA_ELOOR_2026_08_09",
+            "exposure_evidence": "EXACT_GEOMETRY",
+            "damage_rule_id": "PARALLEL_CORRIDOR_SEVERE_V1",
+            "mapping_batch_id": "KERALA_ELOOR_2026_08_09_severe_N30_S7",
+            "mapping_method": "balanced-criticality-strata/corridor-pair",
+            "mapping_seed": 7,
+            "proxy_criticality_stratum": "medium",
+            "assumption_ids": [
+              "DAMAGE_PROFILE_SEVERE",
+              "IEEE57_BENCHMARK_PROXY"
+            ],
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity"
+          },
+          {
+            "component_type": "line",
+            "id": 12,
+            "risk": "high",
+            "source_asset_ids": [
+              "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15033"
+            ],
+            "source_event_id": "KERALA_ELOOR_2026_08_09",
+            "exposure_evidence": "EXACT_GEOMETRY",
+            "damage_rule_id": "PARALLEL_CORRIDOR_SEVERE_V1",
+            "mapping_batch_id": "KERALA_ELOOR_2026_08_09_severe_N30_S7",
+            "mapping_method": "balanced-criticality-strata/corridor-pair",
+            "mapping_seed": 7,
+            "proxy_criticality_stratum": "medium",
+            "assumption_ids": [
+              "DAMAGE_PROFILE_SEVERE",
+              "IEEE57_BENCHMARK_PROXY"
+            ],
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
+            "status": "out"
+          }
+        ]
+      }
+    },
+    {
+      "mapping_index": 9,
+      "criticality_stratum": "high",
+      "pair_relation": "adjacent_shared_bus",
+      "source_asset_ids": [
+        "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15030",
+        "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15033"
+      ],
+      "proxy_line_ids": [
+        5,
+        6
+      ],
+      "proxy_descriptors": [
+        {
+          "id": 5,
+          "name": "L5",
+          "from_bus": 6,
+          "to_bus": 7,
+          "voltage_kv": 1.0,
+          "rating_mva": 283.0,
+          "baseline_loading_pct": 23.810463,
+          "edge_betweenness": 0.04416249,
+          "incident_load_mw": 75.0,
+          "bridge": false,
+          "n1_impact": 0.1351,
+          "criticality_score": 0.20782821,
+          "criticality_rank": 36,
+          "criticality_stratum": "medium"
+        },
+        {
+          "id": 6,
+          "name": "L6",
+          "from_bus": 6,
+          "to_bus": 8,
+          "voltage_kv": 1.0,
+          "rating_mva": 167.0,
+          "baseline_loading_pct": 61.114423,
+          "edge_betweenness": 0.05219298,
+          "incident_load_mw": 225.0,
+          "bridge": false,
+          "n1_impact": 0.1367,
+          "criticality_score": 0.45701682,
+          "criticality_rank": 63,
+          "criticality_stratum": "high"
+        }
+      ],
+      "scenario": {
+        "id": "GEO_SEVE_009",
+        "name": "Eloor severe proxy 9",
+        "description": "Real Kerala flood exposure transferred to an IEEE-57 benchmark proxy.",
+        "source": "flood_pipeline",
+        "contingencies": [
+          {
+            "component_type": "line",
+            "id": 5,
+            "status": "out",
+            "risk": "high",
+            "source_asset_ids": [
+              "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15030"
+            ],
+            "source_event_id": "KERALA_ELOOR_2026_08_09",
+            "exposure_evidence": "EXACT_GEOMETRY",
+            "damage_rule_id": "PARALLEL_CORRIDOR_SEVERE_V1",
+            "mapping_batch_id": "KERALA_ELOOR_2026_08_09_severe_N30_S7",
+            "mapping_method": "balanced-criticality-strata/corridor-pair",
+            "mapping_seed": 7,
+            "proxy_criticality_stratum": "high",
+            "assumption_ids": [
+              "DAMAGE_PROFILE_SEVERE",
+              "IEEE57_BENCHMARK_PROXY"
+            ],
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity"
+          },
+          {
+            "component_type": "line",
+            "id": 6,
+            "risk": "high",
+            "source_asset_ids": [
+              "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15033"
+            ],
+            "source_event_id": "KERALA_ELOOR_2026_08_09",
+            "exposure_evidence": "EXACT_GEOMETRY",
+            "damage_rule_id": "PARALLEL_CORRIDOR_SEVERE_V1",
+            "mapping_batch_id": "KERALA_ELOOR_2026_08_09_severe_N30_S7",
+            "mapping_method": "balanced-criticality-strata/corridor-pair",
+            "mapping_seed": 7,
+            "proxy_criticality_stratum": "high",
+            "assumption_ids": [
+              "DAMAGE_PROFILE_SEVERE",
+              "IEEE57_BENCHMARK_PROXY"
+            ],
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
+            "status": "out"
+          }
+        ]
+      }
+    },
+    {
+      "mapping_index": 10,
+      "criticality_stratum": "low",
+      "pair_relation": "adjacent_shared_bus",
+      "source_asset_ids": [
+        "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15030",
+        "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15033"
+      ],
+      "proxy_line_ids": [
+        2,
+        3
+      ],
+      "proxy_descriptors": [
+        {
+          "id": 2,
+          "name": "L2",
+          "from_bus": 3,
+          "to_bus": 4,
+          "voltage_kv": 1.0,
+          "rating_mva": 767.0,
+          "baseline_loading_pct": 6.611688,
+          "edge_betweenness": 0.06952799,
+          "incident_load_mw": 41.0,
+          "bridge": false,
+          "n1_impact": 0.1231,
+          "criticality_score": 0.1555468,
+          "criticality_rank": 28,
+          "criticality_stratum": "medium"
+        },
+        {
+          "id": 3,
+          "name": "L3",
+          "from_bus": 4,
+          "to_bus": 5,
+          "voltage_kv": 1.0,
+          "rating_mva": 201.0,
+          "baseline_loading_pct": 16.176011,
+          "edge_betweenness": 0.014599,
+          "incident_load_mw": 13.0,
+          "bridge": false,
+          "n1_impact": 0.0309,
+          "criticality_score": 0.09252606,
+          "criticality_rank": 16,
+          "criticality_stratum": "low"
+        }
+      ],
+      "scenario": {
+        "id": "GEO_SEVE_010",
+        "name": "Eloor severe proxy 10",
+        "description": "Real Kerala flood exposure transferred to an IEEE-57 benchmark proxy.",
+        "source": "flood_pipeline",
+        "contingencies": [
+          {
+            "component_type": "line",
+            "id": 2,
+            "status": "out",
+            "risk": "high",
+            "source_asset_ids": [
+              "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15030"
+            ],
+            "source_event_id": "KERALA_ELOOR_2026_08_09",
+            "exposure_evidence": "EXACT_GEOMETRY",
+            "damage_rule_id": "PARALLEL_CORRIDOR_SEVERE_V1",
+            "mapping_batch_id": "KERALA_ELOOR_2026_08_09_severe_N30_S7",
+            "mapping_method": "balanced-criticality-strata/corridor-pair",
+            "mapping_seed": 7,
+            "proxy_criticality_stratum": "low",
+            "assumption_ids": [
+              "DAMAGE_PROFILE_SEVERE",
+              "IEEE57_BENCHMARK_PROXY"
+            ],
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity"
+          },
+          {
+            "component_type": "line",
+            "id": 3,
+            "risk": "high",
+            "source_asset_ids": [
+              "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15033"
+            ],
+            "source_event_id": "KERALA_ELOOR_2026_08_09",
+            "exposure_evidence": "EXACT_GEOMETRY",
+            "damage_rule_id": "PARALLEL_CORRIDOR_SEVERE_V1",
+            "mapping_batch_id": "KERALA_ELOOR_2026_08_09_severe_N30_S7",
+            "mapping_method": "balanced-criticality-strata/corridor-pair",
+            "mapping_seed": 7,
+            "proxy_criticality_stratum": "low",
+            "assumption_ids": [
+              "DAMAGE_PROFILE_SEVERE",
+              "IEEE57_BENCHMARK_PROXY"
+            ],
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
+            "status": "out"
+          }
+        ]
+      }
+    },
+    {
+      "mapping_index": 11,
+      "criticality_stratum": "medium",
+      "pair_relation": "adjacent_shared_bus",
+      "source_asset_ids": [
+        "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15030",
+        "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15033"
+      ],
+      "proxy_line_ids": [
+        43,
+        44
+      ],
+      "proxy_descriptors": [
+        {
+          "id": 43,
+          "name": "L43",
+          "from_bus": 37,
+          "to_bus": 38,
+          "voltage_kv": 1.0,
+          "rating_mva": 244.99999999999997,
+          "baseline_loading_pct": 9.100249,
+          "edge_betweenness": 0.18053169,
+          "incident_load_mw": 14.0,
+          "bridge": false,
+          "n1_impact": 2.0547,
+          "criticality_score": 0.43042799,
+          "criticality_rank": 62,
+          "criticality_stratum": "high"
+        },
+        {
+          "id": 44,
+          "name": "L44",
+          "from_bus": 37,
+          "to_bus": 39,
+          "voltage_kv": 1.0,
+          "rating_mva": 655.0,
+          "baseline_loading_pct": 0.656039,
+          "edge_betweenness": 0.04777569,
+          "incident_load_mw": 0.0,
+          "bridge": false,
+          "n1_impact": 0.3466,
+          "criticality_score": 0.08448331,
+          "criticality_rank": 11,
+          "criticality_stratum": "low"
+        }
+      ],
+      "scenario": {
+        "id": "GEO_SEVE_011",
+        "name": "Eloor severe proxy 11",
+        "description": "Real Kerala flood exposure transferred to an IEEE-57 benchmark proxy.",
+        "source": "flood_pipeline",
+        "contingencies": [
+          {
+            "component_type": "line",
+            "id": 43,
+            "status": "out",
+            "risk": "high",
+            "source_asset_ids": [
+              "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15030"
+            ],
+            "source_event_id": "KERALA_ELOOR_2026_08_09",
+            "exposure_evidence": "EXACT_GEOMETRY",
+            "damage_rule_id": "PARALLEL_CORRIDOR_SEVERE_V1",
+            "mapping_batch_id": "KERALA_ELOOR_2026_08_09_severe_N30_S7",
+            "mapping_method": "balanced-criticality-strata/corridor-pair",
+            "mapping_seed": 7,
+            "proxy_criticality_stratum": "medium",
+            "assumption_ids": [
+              "DAMAGE_PROFILE_SEVERE",
+              "IEEE57_BENCHMARK_PROXY"
+            ],
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity"
+          },
+          {
+            "component_type": "line",
+            "id": 44,
+            "risk": "high",
+            "source_asset_ids": [
+              "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15033"
+            ],
+            "source_event_id": "KERALA_ELOOR_2026_08_09",
+            "exposure_evidence": "EXACT_GEOMETRY",
+            "damage_rule_id": "PARALLEL_CORRIDOR_SEVERE_V1",
+            "mapping_batch_id": "KERALA_ELOOR_2026_08_09_severe_N30_S7",
+            "mapping_method": "balanced-criticality-strata/corridor-pair",
+            "mapping_seed": 7,
+            "proxy_criticality_stratum": "medium",
+            "assumption_ids": [
+              "DAMAGE_PROFILE_SEVERE",
+              "IEEE57_BENCHMARK_PROXY"
+            ],
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
+            "status": "out"
+          }
+        ]
+      }
+    },
+    {
+      "mapping_index": 12,
+      "criticality_stratum": "high",
+      "pair_relation": "adjacent_shared_bus",
+      "source_asset_ids": [
+        "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15030",
+        "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15033"
+      ],
+      "proxy_line_ids": [
+        10,
+        23
+      ],
+      "proxy_descriptors": [
+        {
+          "id": 10,
+          "name": "L10",
+          "from_bus": 9,
+          "to_bus": 12,
+          "voltage_kv": 1.0,
+          "rating_mva": 98.0,
+          "baseline_loading_pct": 63.618619,
+          "edge_betweenness": 0.03477444,
+          "incident_load_mw": 498.0,
+          "bridge": false,
+          "n1_impact": 0.036,
+          "criticality_score": 0.54453523,
+          "criticality_rank": 64,
+          "criticality_stratum": "high"
+        },
+        {
+          "id": 23,
+          "name": "L23",
+          "from_bus": 12,
+          "to_bus": 16,
+          "voltage_kv": 1.0,
+          "rating_mva": 353.0,
+          "baseline_loading_pct": 4.245561,
+          "edge_betweenness": 0.0316416,
+          "incident_load_mw": 420.0,
+          "bridge": false,
+          "n1_impact": 0.0045,
+          "criticality_score": 0.22743976,
+          "criticality_rank": 40,
+          "criticality_stratum": "medium"
+        }
+      ],
+      "scenario": {
+        "id": "GEO_SEVE_012",
+        "name": "Eloor severe proxy 12",
+        "description": "Real Kerala flood exposure transferred to an IEEE-57 benchmark proxy.",
+        "source": "flood_pipeline",
+        "contingencies": [
+          {
+            "component_type": "line",
+            "id": 10,
+            "status": "out",
+            "risk": "high",
+            "source_asset_ids": [
+              "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15030"
+            ],
+            "source_event_id": "KERALA_ELOOR_2026_08_09",
+            "exposure_evidence": "EXACT_GEOMETRY",
+            "damage_rule_id": "PARALLEL_CORRIDOR_SEVERE_V1",
+            "mapping_batch_id": "KERALA_ELOOR_2026_08_09_severe_N30_S7",
+            "mapping_method": "balanced-criticality-strata/corridor-pair",
+            "mapping_seed": 7,
+            "proxy_criticality_stratum": "high",
+            "assumption_ids": [
+              "DAMAGE_PROFILE_SEVERE",
+              "IEEE57_BENCHMARK_PROXY"
+            ],
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity"
+          },
+          {
+            "component_type": "line",
+            "id": 23,
+            "risk": "high",
+            "source_asset_ids": [
+              "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15033"
+            ],
+            "source_event_id": "KERALA_ELOOR_2026_08_09",
+            "exposure_evidence": "EXACT_GEOMETRY",
+            "damage_rule_id": "PARALLEL_CORRIDOR_SEVERE_V1",
+            "mapping_batch_id": "KERALA_ELOOR_2026_08_09_severe_N30_S7",
+            "mapping_method": "balanced-criticality-strata/corridor-pair",
+            "mapping_seed": 7,
+            "proxy_criticality_stratum": "high",
+            "assumption_ids": [
+              "DAMAGE_PROFILE_SEVERE",
+              "IEEE57_BENCHMARK_PROXY"
+            ],
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
+            "status": "out"
+          }
+        ]
+      }
+    },
+    {
+      "mapping_index": 13,
+      "criticality_stratum": "low",
+      "pair_relation": "adjacent_shared_bus",
+      "source_asset_ids": [
+        "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15030",
+        "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15033"
+      ],
+      "proxy_line_ids": [
+        57,
+        58
+      ],
+      "proxy_descriptors": [
+        {
+          "id": 57,
+          "name": "L57",
+          "from_bus": 53,
+          "to_bus": 54,
+          "voltage_kv": 1.0,
+          "rating_mva": 99.0,
+          "baseline_loading_pct": 5.213405,
+          "edge_betweenness": 0.03899854,
+          "incident_load_mw": 24.1,
+          "bridge": false,
+          "n1_impact": 0.02,
+          "criticality_score": 0.08609048,
+          "criticality_rank": 12,
+          "criticality_stratum": "low"
+        },
+        {
+          "id": 58,
+          "name": "L58",
+          "from_bus": 54,
+          "to_bus": 55,
+          "voltage_kv": 1.0,
+          "rating_mva": 103.0,
+          "baseline_loading_pct": 8.014956,
+          "edge_betweenness": 0.06092836,
+          "incident_load_mw": 10.9,
+          "bridge": false,
+          "n1_impact": 0.028,
+          "criticality_score": 0.13127973,
+          "criticality_rank": 26,
+          "criticality_stratum": "medium"
+        }
+      ],
+      "scenario": {
+        "id": "GEO_SEVE_013",
+        "name": "Eloor severe proxy 13",
+        "description": "Real Kerala flood exposure transferred to an IEEE-57 benchmark proxy.",
+        "source": "flood_pipeline",
+        "contingencies": [
+          {
+            "component_type": "line",
+            "id": 57,
+            "status": "out",
+            "risk": "high",
+            "source_asset_ids": [
+              "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15030"
+            ],
+            "source_event_id": "KERALA_ELOOR_2026_08_09",
+            "exposure_evidence": "EXACT_GEOMETRY",
+            "damage_rule_id": "PARALLEL_CORRIDOR_SEVERE_V1",
+            "mapping_batch_id": "KERALA_ELOOR_2026_08_09_severe_N30_S7",
+            "mapping_method": "balanced-criticality-strata/corridor-pair",
+            "mapping_seed": 7,
+            "proxy_criticality_stratum": "low",
+            "assumption_ids": [
+              "DAMAGE_PROFILE_SEVERE",
+              "IEEE57_BENCHMARK_PROXY"
+            ],
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity"
+          },
+          {
+            "component_type": "line",
+            "id": 58,
+            "risk": "high",
+            "source_asset_ids": [
+              "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15033"
+            ],
+            "source_event_id": "KERALA_ELOOR_2026_08_09",
+            "exposure_evidence": "EXACT_GEOMETRY",
+            "damage_rule_id": "PARALLEL_CORRIDOR_SEVERE_V1",
+            "mapping_batch_id": "KERALA_ELOOR_2026_08_09_severe_N30_S7",
+            "mapping_method": "balanced-criticality-strata/corridor-pair",
+            "mapping_seed": 7,
+            "proxy_criticality_stratum": "low",
+            "assumption_ids": [
+              "DAMAGE_PROFILE_SEVERE",
+              "IEEE57_BENCHMARK_PROXY"
+            ],
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
+            "status": "out"
+          }
+        ]
+      }
+    },
+    {
+      "mapping_index": 14,
+      "criticality_stratum": "medium",
+      "pair_relation": "adjacent_shared_bus",
+      "source_asset_ids": [
+        "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15030",
+        "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15033"
+      ],
+      "proxy_line_ids": [
+        36,
+        37
+      ],
+      "proxy_descriptors": [
+        {
+          "id": 36,
+          "name": "L36",
+          "from_bus": 25,
+          "to_bus": 30,
+          "voltage_kv": 1.0,
+          "rating_mva": 121.0,
+          "baseline_loading_pct": 8.495748,
+          "edge_betweenness": 0.07022467,
+          "incident_load_mw": 9.9,
+          "bridge": false,
+          "n1_impact": 3.3329,
+          "criticality_score": 0.29754655,
+          "criticality_rank": 52,
+          "criticality_stratum": "high"
+        },
+        {
+          "id": 37,
+          "name": "L37",
+          "from_bus": 30,
+          "to_bus": 31,
+          "voltage_kv": 1.0,
+          "rating_mva": 50.0,
+          "baseline_loading_pct": 12.356501,
+          "edge_betweenness": 0.0503834,
+          "incident_load_mw": 9.4,
+          "bridge": false,
+          "n1_impact": 1.2045,
+          "criticality_score": 0.18626004,
+          "criticality_rank": 32,
+          "criticality_stratum": "medium"
+        }
+      ],
+      "scenario": {
+        "id": "GEO_SEVE_014",
+        "name": "Eloor severe proxy 14",
+        "description": "Real Kerala flood exposure transferred to an IEEE-57 benchmark proxy.",
+        "source": "flood_pipeline",
+        "contingencies": [
+          {
+            "component_type": "line",
+            "id": 36,
+            "status": "out",
+            "risk": "high",
+            "source_asset_ids": [
+              "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15030"
+            ],
+            "source_event_id": "KERALA_ELOOR_2026_08_09",
+            "exposure_evidence": "EXACT_GEOMETRY",
+            "damage_rule_id": "PARALLEL_CORRIDOR_SEVERE_V1",
+            "mapping_batch_id": "KERALA_ELOOR_2026_08_09_severe_N30_S7",
+            "mapping_method": "balanced-criticality-strata/corridor-pair",
+            "mapping_seed": 7,
+            "proxy_criticality_stratum": "medium",
+            "assumption_ids": [
+              "DAMAGE_PROFILE_SEVERE",
+              "IEEE57_BENCHMARK_PROXY"
+            ],
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity"
+          },
+          {
+            "component_type": "line",
+            "id": 37,
+            "risk": "high",
+            "source_asset_ids": [
+              "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15033"
+            ],
+            "source_event_id": "KERALA_ELOOR_2026_08_09",
+            "exposure_evidence": "EXACT_GEOMETRY",
+            "damage_rule_id": "PARALLEL_CORRIDOR_SEVERE_V1",
+            "mapping_batch_id": "KERALA_ELOOR_2026_08_09_severe_N30_S7",
+            "mapping_method": "balanced-criticality-strata/corridor-pair",
+            "mapping_seed": 7,
+            "proxy_criticality_stratum": "medium",
+            "assumption_ids": [
+              "DAMAGE_PROFILE_SEVERE",
+              "IEEE57_BENCHMARK_PROXY"
+            ],
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
+            "status": "out"
+          }
+        ]
+      }
+    },
+    {
+      "mapping_index": 15,
+      "criticality_stratum": "high",
+      "pair_relation": "adjacent_shared_bus",
+      "source_asset_ids": [
+        "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15030",
+        "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15033"
+      ],
+      "proxy_line_ids": [
+        8,
+        9
+      ],
+      "proxy_descriptors": [
+        {
+          "id": 8,
+          "name": "L8",
+          "from_bus": 9,
+          "to_bus": 10,
+          "voltage_kv": 1.0,
+          "rating_mva": 171.0,
+          "baseline_loading_pct": 44.734142,
+          "edge_betweenness": 0.03867705,
+          "incident_load_mw": 126.0,
+          "bridge": false,
+          "n1_impact": 0.1051,
+          "criticality_score": 0.31606229,
+          "criticality_rank": 57,
+          "criticality_stratum": "high"
+        },
+        {
+          "id": 9,
+          "name": "L9",
+          "from_bus": 9,
+          "to_bus": 11,
+          "voltage_kv": 1.0,
+          "rating_mva": 331.0,
+          "baseline_loading_pct": 25.05278,
+          "edge_betweenness": 0.088686,
+          "incident_load_mw": 121.0,
+          "bridge": false,
+          "n1_impact": 0.1548,
+          "criticality_score": 0.30807138,
+          "criticality_rank": 55,
+          "criticality_stratum": "high"
+        }
+      ],
+      "scenario": {
+        "id": "GEO_SEVE_015",
+        "name": "Eloor severe proxy 15",
+        "description": "Real Kerala flood exposure transferred to an IEEE-57 benchmark proxy.",
+        "source": "flood_pipeline",
+        "contingencies": [
+          {
+            "component_type": "line",
+            "id": 8,
+            "status": "out",
+            "risk": "high",
+            "source_asset_ids": [
+              "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15030"
+            ],
+            "source_event_id": "KERALA_ELOOR_2026_08_09",
+            "exposure_evidence": "EXACT_GEOMETRY",
+            "damage_rule_id": "PARALLEL_CORRIDOR_SEVERE_V1",
+            "mapping_batch_id": "KERALA_ELOOR_2026_08_09_severe_N30_S7",
+            "mapping_method": "balanced-criticality-strata/corridor-pair",
+            "mapping_seed": 7,
+            "proxy_criticality_stratum": "high",
+            "assumption_ids": [
+              "DAMAGE_PROFILE_SEVERE",
+              "IEEE57_BENCHMARK_PROXY"
+            ],
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity"
+          },
+          {
+            "component_type": "line",
+            "id": 9,
+            "risk": "high",
+            "source_asset_ids": [
+              "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15033"
+            ],
+            "source_event_id": "KERALA_ELOOR_2026_08_09",
+            "exposure_evidence": "EXACT_GEOMETRY",
+            "damage_rule_id": "PARALLEL_CORRIDOR_SEVERE_V1",
+            "mapping_batch_id": "KERALA_ELOOR_2026_08_09_severe_N30_S7",
+            "mapping_method": "balanced-criticality-strata/corridor-pair",
+            "mapping_seed": 7,
+            "proxy_criticality_stratum": "high",
+            "assumption_ids": [
+              "DAMAGE_PROFILE_SEVERE",
+              "IEEE57_BENCHMARK_PROXY"
+            ],
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
+            "status": "out"
+          }
+        ]
+      }
+    },
+    {
+      "mapping_index": 16,
+      "criticality_stratum": "low",
+      "pair_relation": "adjacent_shared_bus",
+      "source_asset_ids": [
+        "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15030",
+        "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15033"
+      ],
+      "proxy_line_ids": [
+        50,
+        51
+      ],
+      "proxy_descriptors": [
+        {
+          "id": 50,
+          "name": "L50",
+          "from_bus": 46,
+          "to_bus": 47,
+          "voltage_kv": 1.0,
+          "rating_mva": 409.0,
+          "baseline_loading_pct": 11.168983,
+          "edge_betweenness": 0.02583542,
+          "incident_load_mw": 29.7,
+          "bridge": false,
+          "n1_impact": 0.363,
+          "criticality_score": 0.10958345,
+          "criticality_rank": 22,
+          "criticality_stratum": "low"
+        },
+        {
+          "id": 51,
+          "name": "L51",
+          "from_bus": 47,
+          "to_bus": 48,
+          "voltage_kv": 1.0,
+          "rating_mva": 992.9999999999999,
+          "baseline_loading_pct": 1.744855,
+          "edge_betweenness": 0.03650794,
+          "incident_load_mw": 29.7,
+          "bridge": false,
+          "n1_impact": 0.15,
+          "criticality_score": 0.0736891,
+          "criticality_rank": 7,
+          "criticality_stratum": "low"
+        }
+      ],
+      "scenario": {
+        "id": "GEO_SEVE_016",
+        "name": "Eloor severe proxy 16",
+        "description": "Real Kerala flood exposure transferred to an IEEE-57 benchmark proxy.",
+        "source": "flood_pipeline",
+        "contingencies": [
+          {
+            "component_type": "line",
+            "id": 50,
+            "status": "out",
+            "risk": "high",
+            "source_asset_ids": [
+              "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15030"
+            ],
+            "source_event_id": "KERALA_ELOOR_2026_08_09",
+            "exposure_evidence": "EXACT_GEOMETRY",
+            "damage_rule_id": "PARALLEL_CORRIDOR_SEVERE_V1",
+            "mapping_batch_id": "KERALA_ELOOR_2026_08_09_severe_N30_S7",
+            "mapping_method": "balanced-criticality-strata/corridor-pair",
+            "mapping_seed": 7,
+            "proxy_criticality_stratum": "low",
+            "assumption_ids": [
+              "DAMAGE_PROFILE_SEVERE",
+              "IEEE57_BENCHMARK_PROXY"
+            ],
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity"
+          },
+          {
+            "component_type": "line",
+            "id": 51,
+            "risk": "high",
+            "source_asset_ids": [
+              "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15033"
+            ],
+            "source_event_id": "KERALA_ELOOR_2026_08_09",
+            "exposure_evidence": "EXACT_GEOMETRY",
+            "damage_rule_id": "PARALLEL_CORRIDOR_SEVERE_V1",
+            "mapping_batch_id": "KERALA_ELOOR_2026_08_09_severe_N30_S7",
+            "mapping_method": "balanced-criticality-strata/corridor-pair",
+            "mapping_seed": 7,
+            "proxy_criticality_stratum": "low",
+            "assumption_ids": [
+              "DAMAGE_PROFILE_SEVERE",
+              "IEEE57_BENCHMARK_PROXY"
+            ],
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
+            "status": "out"
+          }
+        ]
+      }
+    },
+    {
+      "mapping_index": 17,
+      "criticality_stratum": "medium",
+      "pair_relation": "adjacent_shared_bus",
+      "source_asset_ids": [
+        "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15030",
+        "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15033"
+      ],
+      "proxy_line_ids": [
+        14,
+        16
+      ],
+      "proxy_descriptors": [
+        {
+          "id": 14,
+          "name": "L14",
+          "from_bus": 1,
+          "to_bus": 15,
+          "voltage_kv": 1.0,
+          "rating_mva": 317.0,
+          "baseline_loading_pct": 18.229493,
+          "edge_betweenness": 0.04423037,
+          "incident_load_mw": 77.0,
+          "bridge": false,
+          "n1_impact": 0.15,
+          "criticality_score": 0.18318409,
+          "criticality_rank": 31,
+          "criticality_stratum": "medium"
+        },
+        {
+          "id": 16,
+          "name": "L16",
+          "from_bus": 1,
+          "to_bus": 17,
+          "voltage_kv": 1.0,
+          "rating_mva": 266.0,
+          "baseline_loading_pct": 27.041614,
+          "edge_betweenness": 0.01180033,
+          "incident_load_mw": 97.0,
+          "bridge": false,
+          "n1_impact": 0.0595,
+          "criticality_score": 0.17390286,
+          "criticality_rank": 30,
+          "criticality_stratum": "medium"
+        }
+      ],
+      "scenario": {
+        "id": "GEO_SEVE_017",
+        "name": "Eloor severe proxy 17",
+        "description": "Real Kerala flood exposure transferred to an IEEE-57 benchmark proxy.",
+        "source": "flood_pipeline",
+        "contingencies": [
+          {
+            "component_type": "line",
+            "id": 14,
+            "status": "out",
+            "risk": "high",
+            "source_asset_ids": [
+              "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15030"
+            ],
+            "source_event_id": "KERALA_ELOOR_2026_08_09",
+            "exposure_evidence": "EXACT_GEOMETRY",
+            "damage_rule_id": "PARALLEL_CORRIDOR_SEVERE_V1",
+            "mapping_batch_id": "KERALA_ELOOR_2026_08_09_severe_N30_S7",
+            "mapping_method": "balanced-criticality-strata/corridor-pair",
+            "mapping_seed": 7,
+            "proxy_criticality_stratum": "medium",
+            "assumption_ids": [
+              "DAMAGE_PROFILE_SEVERE",
+              "IEEE57_BENCHMARK_PROXY"
+            ],
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity"
+          },
+          {
+            "component_type": "line",
+            "id": 16,
+            "risk": "high",
+            "source_asset_ids": [
+              "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15033"
+            ],
+            "source_event_id": "KERALA_ELOOR_2026_08_09",
+            "exposure_evidence": "EXACT_GEOMETRY",
+            "damage_rule_id": "PARALLEL_CORRIDOR_SEVERE_V1",
+            "mapping_batch_id": "KERALA_ELOOR_2026_08_09_severe_N30_S7",
+            "mapping_method": "balanced-criticality-strata/corridor-pair",
+            "mapping_seed": 7,
+            "proxy_criticality_stratum": "medium",
+            "assumption_ids": [
+              "DAMAGE_PROFILE_SEVERE",
+              "IEEE57_BENCHMARK_PROXY"
+            ],
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
+            "status": "out"
+          }
+        ]
+      }
+    },
+    {
+      "mapping_index": 18,
+      "criticality_stratum": "high",
+      "pair_relation": "parallel",
+      "source_asset_ids": [
+        "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15030",
+        "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15033"
+      ],
+      "proxy_line_ids": [
+        31,
+        32
+      ],
+      "proxy_descriptors": [
+        {
+          "id": 31,
+          "name": "L31",
+          "from_bus": 24,
+          "to_bus": 25,
+          "voltage_kv": 1.0,
+          "rating_mva": 25.0,
+          "baseline_loading_pct": 31.910702,
+          "edge_betweenness": 0.09580946,
+          "incident_load_mw": 6.3,
+          "bridge": false,
+          "n1_impact": 0.1729,
+          "criticality_score": 0.30706257,
+          "criticality_rank": 54,
+          "criticality_stratum": "high"
+        },
+        {
+          "id": 32,
+          "name": "L32",
+          "from_bus": 24,
+          "to_bus": 25,
+          "voltage_kv": 1.0,
+          "rating_mva": 24.0,
+          "baseline_loading_pct": 31.943131,
+          "edge_betweenness": 0.09580946,
+          "incident_load_mw": 6.3,
+          "bridge": false,
+          "n1_impact": 0.1578,
+          "criticality_score": 0.30653541,
+          "criticality_rank": 53,
+          "criticality_stratum": "high"
+        }
+      ],
+      "scenario": {
+        "id": "GEO_SEVE_018",
+        "name": "Eloor severe proxy 18",
+        "description": "Real Kerala flood exposure transferred to an IEEE-57 benchmark proxy.",
+        "source": "flood_pipeline",
+        "contingencies": [
+          {
+            "component_type": "line",
+            "id": 31,
+            "status": "out",
+            "risk": "high",
+            "source_asset_ids": [
+              "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15030"
+            ],
+            "source_event_id": "KERALA_ELOOR_2026_08_09",
+            "exposure_evidence": "EXACT_GEOMETRY",
+            "damage_rule_id": "PARALLEL_CORRIDOR_SEVERE_V1",
+            "mapping_batch_id": "KERALA_ELOOR_2026_08_09_severe_N30_S7",
+            "mapping_method": "balanced-criticality-strata/corridor-pair",
+            "mapping_seed": 7,
+            "proxy_criticality_stratum": "high",
+            "assumption_ids": [
+              "DAMAGE_PROFILE_SEVERE",
+              "IEEE57_BENCHMARK_PROXY"
+            ],
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity"
+          },
+          {
+            "component_type": "line",
+            "id": 32,
+            "risk": "high",
+            "source_asset_ids": [
+              "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15033"
+            ],
+            "source_event_id": "KERALA_ELOOR_2026_08_09",
+            "exposure_evidence": "EXACT_GEOMETRY",
+            "damage_rule_id": "PARALLEL_CORRIDOR_SEVERE_V1",
+            "mapping_batch_id": "KERALA_ELOOR_2026_08_09_severe_N30_S7",
+            "mapping_method": "balanced-criticality-strata/corridor-pair",
+            "mapping_seed": 7,
+            "proxy_criticality_stratum": "high",
+            "assumption_ids": [
+              "DAMAGE_PROFILE_SEVERE",
+              "IEEE57_BENCHMARK_PROXY"
+            ],
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
+            "status": "out"
+          }
+        ]
+      }
+    },
+    {
+      "mapping_index": 19,
+      "criticality_stratum": "low",
+      "pair_relation": "adjacent_shared_bus",
+      "source_asset_ids": [
+        "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15030",
+        "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15033"
+      ],
+      "proxy_line_ids": [
+        60,
+        62
+      ],
+      "proxy_descriptors": [
+        {
+          "id": 60,
+          "name": "L60",
+          "from_bus": 56,
+          "to_bus": 41,
+          "voltage_kv": 1.0,
+          "rating_mva": 38.0,
+          "baseline_loading_pct": 18.395216,
+          "edge_betweenness": 0.08534431,
+          "incident_load_mw": 13.9,
+          "bridge": false,
+          "n1_impact": 0.032,
+          "criticality_score": 0.22260761,
+          "criticality_rank": 39,
+          "criticality_stratum": "medium"
+        },
+        {
+          "id": 62,
+          "name": "L62",
+          "from_bus": 57,
+          "to_bus": 56,
+          "voltage_kv": 1.0,
+          "rating_mva": 94.0,
+          "baseline_loading_pct": 4.45884,
+          "edge_betweenness": 0.03336466,
+          "incident_load_mw": 14.3,
+          "bridge": false,
+          "n1_impact": 0.006,
+          "criticality_score": 0.06848219,
+          "criticality_rank": 6,
+          "criticality_stratum": "low"
+        }
+      ],
+      "scenario": {
+        "id": "GEO_SEVE_019",
+        "name": "Eloor severe proxy 19",
+        "description": "Real Kerala flood exposure transferred to an IEEE-57 benchmark proxy.",
+        "source": "flood_pipeline",
+        "contingencies": [
+          {
+            "component_type": "line",
+            "id": 60,
+            "status": "out",
+            "risk": "high",
+            "source_asset_ids": [
+              "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15030"
+            ],
+            "source_event_id": "KERALA_ELOOR_2026_08_09",
+            "exposure_evidence": "EXACT_GEOMETRY",
+            "damage_rule_id": "PARALLEL_CORRIDOR_SEVERE_V1",
+            "mapping_batch_id": "KERALA_ELOOR_2026_08_09_severe_N30_S7",
+            "mapping_method": "balanced-criticality-strata/corridor-pair",
+            "mapping_seed": 7,
+            "proxy_criticality_stratum": "low",
+            "assumption_ids": [
+              "DAMAGE_PROFILE_SEVERE",
+              "IEEE57_BENCHMARK_PROXY"
+            ],
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity"
+          },
+          {
+            "component_type": "line",
+            "id": 62,
+            "risk": "high",
+            "source_asset_ids": [
+              "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15033"
+            ],
+            "source_event_id": "KERALA_ELOOR_2026_08_09",
+            "exposure_evidence": "EXACT_GEOMETRY",
+            "damage_rule_id": "PARALLEL_CORRIDOR_SEVERE_V1",
+            "mapping_batch_id": "KERALA_ELOOR_2026_08_09_severe_N30_S7",
+            "mapping_method": "balanced-criticality-strata/corridor-pair",
+            "mapping_seed": 7,
+            "proxy_criticality_stratum": "low",
+            "assumption_ids": [
+              "DAMAGE_PROFILE_SEVERE",
+              "IEEE57_BENCHMARK_PROXY"
+            ],
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
+            "status": "out"
+          }
+        ]
+      }
+    },
+    {
+      "mapping_index": 20,
+      "criticality_stratum": "medium",
+      "pair_relation": "adjacent_shared_bus",
+      "source_asset_ids": [
+        "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15030",
+        "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15033"
+      ],
+      "proxy_line_ids": [
+        9,
+        21
+      ],
+      "proxy_descriptors": [
+        {
+          "id": 9,
+          "name": "L9",
+          "from_bus": 9,
+          "to_bus": 11,
+          "voltage_kv": 1.0,
+          "rating_mva": 331.0,
+          "baseline_loading_pct": 25.05278,
+          "edge_betweenness": 0.088686,
+          "incident_load_mw": 121.0,
+          "bridge": false,
+          "n1_impact": 0.1548,
+          "criticality_score": 0.30807138,
+          "criticality_rank": 55,
+          "criticality_stratum": "high"
+        },
+        {
+          "id": 21,
+          "name": "L21",
+          "from_bus": 11,
+          "to_bus": 13,
+          "voltage_kv": 1.0,
+          "rating_mva": 384.0,
+          "baseline_loading_pct": 15.220328,
+          "edge_betweenness": 0.0768066,
+          "incident_load_mw": 18.0,
+          "bridge": false,
+          "n1_impact": 0.014,
+          "criticality_score": 0.19413099,
+          "criticality_rank": 34,
+          "criticality_stratum": "medium"
+        }
+      ],
+      "scenario": {
+        "id": "GEO_SEVE_020",
+        "name": "Eloor severe proxy 20",
+        "description": "Real Kerala flood exposure transferred to an IEEE-57 benchmark proxy.",
+        "source": "flood_pipeline",
+        "contingencies": [
+          {
+            "component_type": "line",
+            "id": 9,
+            "status": "out",
+            "risk": "high",
+            "source_asset_ids": [
+              "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15030"
+            ],
+            "source_event_id": "KERALA_ELOOR_2026_08_09",
+            "exposure_evidence": "EXACT_GEOMETRY",
+            "damage_rule_id": "PARALLEL_CORRIDOR_SEVERE_V1",
+            "mapping_batch_id": "KERALA_ELOOR_2026_08_09_severe_N30_S7",
+            "mapping_method": "balanced-criticality-strata/corridor-pair",
+            "mapping_seed": 7,
+            "proxy_criticality_stratum": "medium",
+            "assumption_ids": [
+              "DAMAGE_PROFILE_SEVERE",
+              "IEEE57_BENCHMARK_PROXY"
+            ],
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity"
+          },
+          {
+            "component_type": "line",
+            "id": 21,
+            "risk": "high",
+            "source_asset_ids": [
+              "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15033"
+            ],
+            "source_event_id": "KERALA_ELOOR_2026_08_09",
+            "exposure_evidence": "EXACT_GEOMETRY",
+            "damage_rule_id": "PARALLEL_CORRIDOR_SEVERE_V1",
+            "mapping_batch_id": "KERALA_ELOOR_2026_08_09_severe_N30_S7",
+            "mapping_method": "balanced-criticality-strata/corridor-pair",
+            "mapping_seed": 7,
+            "proxy_criticality_stratum": "medium",
+            "assumption_ids": [
+              "DAMAGE_PROFILE_SEVERE",
+              "IEEE57_BENCHMARK_PROXY"
+            ],
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
+            "status": "out"
+          }
+        ]
+      }
+    },
+    {
+      "mapping_index": 21,
+      "criticality_stratum": "high",
+      "pair_relation": "adjacent_shared_bus",
+      "source_asset_ids": [
+        "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15030",
+        "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15033"
+      ],
+      "proxy_line_ids": [
+        30,
+        32
+      ],
+      "proxy_descriptors": [
+        {
+          "id": 30,
+          "name": "L30",
+          "from_bus": 23,
+          "to_bus": 24,
+          "voltage_kv": 1.0,
+          "rating_mva": 97.0,
+          "baseline_loading_pct": 16.095419,
+          "edge_betweenness": 0.12015157,
+          "incident_load_mw": 6.3,
+          "bridge": false,
+          "n1_impact": 0.0136,
+          "criticality_score": 0.26658437,
+          "criticality_rank": 47,
+          "criticality_stratum": "high"
+        },
+        {
+          "id": 32,
+          "name": "L32",
+          "from_bus": 24,
+          "to_bus": 25,
+          "voltage_kv": 1.0,
+          "rating_mva": 24.0,
+          "baseline_loading_pct": 31.943131,
+          "edge_betweenness": 0.09580946,
+          "incident_load_mw": 6.3,
+          "bridge": false,
+          "n1_impact": 0.1578,
+          "criticality_score": 0.30653541,
+          "criticality_rank": 53,
+          "criticality_stratum": "high"
+        }
+      ],
+      "scenario": {
+        "id": "GEO_SEVE_021",
+        "name": "Eloor severe proxy 21",
+        "description": "Real Kerala flood exposure transferred to an IEEE-57 benchmark proxy.",
+        "source": "flood_pipeline",
+        "contingencies": [
+          {
+            "component_type": "line",
+            "id": 30,
+            "status": "out",
+            "risk": "high",
+            "source_asset_ids": [
+              "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15030"
+            ],
+            "source_event_id": "KERALA_ELOOR_2026_08_09",
+            "exposure_evidence": "EXACT_GEOMETRY",
+            "damage_rule_id": "PARALLEL_CORRIDOR_SEVERE_V1",
+            "mapping_batch_id": "KERALA_ELOOR_2026_08_09_severe_N30_S7",
+            "mapping_method": "balanced-criticality-strata/corridor-pair",
+            "mapping_seed": 7,
+            "proxy_criticality_stratum": "high",
+            "assumption_ids": [
+              "DAMAGE_PROFILE_SEVERE",
+              "IEEE57_BENCHMARK_PROXY"
+            ],
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity"
+          },
+          {
+            "component_type": "line",
+            "id": 32,
+            "risk": "high",
+            "source_asset_ids": [
+              "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15033"
+            ],
+            "source_event_id": "KERALA_ELOOR_2026_08_09",
+            "exposure_evidence": "EXACT_GEOMETRY",
+            "damage_rule_id": "PARALLEL_CORRIDOR_SEVERE_V1",
+            "mapping_batch_id": "KERALA_ELOOR_2026_08_09_severe_N30_S7",
+            "mapping_method": "balanced-criticality-strata/corridor-pair",
+            "mapping_seed": 7,
+            "proxy_criticality_stratum": "high",
+            "assumption_ids": [
+              "DAMAGE_PROFILE_SEVERE",
+              "IEEE57_BENCHMARK_PROXY"
+            ],
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
+            "status": "out"
+          }
+        ]
+      }
+    },
+    {
+      "mapping_index": 22,
+      "criticality_stratum": "low",
+      "pair_relation": "adjacent_shared_bus",
+      "source_asset_ids": [
+        "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15030",
+        "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15033"
+      ],
+      "proxy_line_ids": [
+        60,
+        61
+      ],
+      "proxy_descriptors": [
+        {
+          "id": 60,
+          "name": "L60",
+          "from_bus": 56,
+          "to_bus": 41,
+          "voltage_kv": 1.0,
+          "rating_mva": 38.0,
+          "baseline_loading_pct": 18.395216,
+          "edge_betweenness": 0.08534431,
+          "incident_load_mw": 13.9,
+          "bridge": false,
+          "n1_impact": 0.032,
+          "criticality_score": 0.22260761,
+          "criticality_rank": 39,
+          "criticality_stratum": "medium"
+        },
+        {
+          "id": 61,
+          "name": "L61",
+          "from_bus": 56,
+          "to_bus": 42,
+          "voltage_kv": 1.0,
+          "rating_mva": 72.0,
+          "baseline_loading_pct": 4.73049,
+          "edge_betweenness": 0.01112155,
+          "incident_load_mw": 14.7,
+          "bridge": false,
+          "n1_impact": 0.011,
+          "criticality_score": 0.03265445,
+          "criticality_rank": 1,
+          "criticality_stratum": "low"
+        }
+      ],
+      "scenario": {
+        "id": "GEO_SEVE_022",
+        "name": "Eloor severe proxy 22",
+        "description": "Real Kerala flood exposure transferred to an IEEE-57 benchmark proxy.",
+        "source": "flood_pipeline",
+        "contingencies": [
+          {
+            "component_type": "line",
+            "id": 60,
+            "status": "out",
+            "risk": "high",
+            "source_asset_ids": [
+              "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15030"
+            ],
+            "source_event_id": "KERALA_ELOOR_2026_08_09",
+            "exposure_evidence": "EXACT_GEOMETRY",
+            "damage_rule_id": "PARALLEL_CORRIDOR_SEVERE_V1",
+            "mapping_batch_id": "KERALA_ELOOR_2026_08_09_severe_N30_S7",
+            "mapping_method": "balanced-criticality-strata/corridor-pair",
+            "mapping_seed": 7,
+            "proxy_criticality_stratum": "low",
+            "assumption_ids": [
+              "DAMAGE_PROFILE_SEVERE",
+              "IEEE57_BENCHMARK_PROXY"
+            ],
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity"
+          },
+          {
+            "component_type": "line",
+            "id": 61,
+            "risk": "high",
+            "source_asset_ids": [
+              "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15033"
+            ],
+            "source_event_id": "KERALA_ELOOR_2026_08_09",
+            "exposure_evidence": "EXACT_GEOMETRY",
+            "damage_rule_id": "PARALLEL_CORRIDOR_SEVERE_V1",
+            "mapping_batch_id": "KERALA_ELOOR_2026_08_09_severe_N30_S7",
+            "mapping_method": "balanced-criticality-strata/corridor-pair",
+            "mapping_seed": 7,
+            "proxy_criticality_stratum": "low",
+            "assumption_ids": [
+              "DAMAGE_PROFILE_SEVERE",
+              "IEEE57_BENCHMARK_PROXY"
+            ],
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
+            "status": "out"
+          }
+        ]
+      }
+    },
+    {
+      "mapping_index": 23,
+      "criticality_stratum": "medium",
+      "pair_relation": "adjacent_shared_bus",
+      "source_asset_ids": [
+        "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15030",
+        "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15033"
+      ],
+      "proxy_line_ids": [
+        20,
+        24
+      ],
+      "proxy_descriptors": [
+        {
+          "id": 20,
+          "name": "L20",
+          "from_bus": 10,
+          "to_bus": 12,
+          "voltage_kv": 1.0,
+          "rating_mva": 227.99999999999997,
+          "baseline_loading_pct": 19.815782,
+          "edge_betweenness": 0.01409924,
+          "incident_load_mw": 382.0,
+          "bridge": false,
+          "n1_impact": 0.057,
+          "criticality_score": 0.25815922,
+          "criticality_rank": 46,
+          "criticality_stratum": "high"
+        },
+        {
+          "id": 24,
+          "name": "L24",
+          "from_bus": 12,
+          "to_bus": 17,
+          "voltage_kv": 1.0,
+          "rating_mva": 160.0,
+          "baseline_loading_pct": 18.928156,
+          "edge_betweenness": 0.0316416,
+          "incident_load_mw": 419.0,
+          "bridge": false,
+          "n1_impact": 0.0101,
+          "criticality_score": 0.29630303,
+          "criticality_rank": 51,
+          "criticality_stratum": "high"
+        }
+      ],
+      "scenario": {
+        "id": "GEO_SEVE_023",
+        "name": "Eloor severe proxy 23",
+        "description": "Real Kerala flood exposure transferred to an IEEE-57 benchmark proxy.",
+        "source": "flood_pipeline",
+        "contingencies": [
+          {
+            "component_type": "line",
+            "id": 20,
+            "status": "out",
+            "risk": "high",
+            "source_asset_ids": [
+              "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15030"
+            ],
+            "source_event_id": "KERALA_ELOOR_2026_08_09",
+            "exposure_evidence": "EXACT_GEOMETRY",
+            "damage_rule_id": "PARALLEL_CORRIDOR_SEVERE_V1",
+            "mapping_batch_id": "KERALA_ELOOR_2026_08_09_severe_N30_S7",
+            "mapping_method": "balanced-criticality-strata/corridor-pair",
+            "mapping_seed": 7,
+            "proxy_criticality_stratum": "medium",
+            "assumption_ids": [
+              "DAMAGE_PROFILE_SEVERE",
+              "IEEE57_BENCHMARK_PROXY"
+            ],
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity"
+          },
+          {
+            "component_type": "line",
+            "id": 24,
+            "risk": "high",
+            "source_asset_ids": [
+              "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15033"
+            ],
+            "source_event_id": "KERALA_ELOOR_2026_08_09",
+            "exposure_evidence": "EXACT_GEOMETRY",
+            "damage_rule_id": "PARALLEL_CORRIDOR_SEVERE_V1",
+            "mapping_batch_id": "KERALA_ELOOR_2026_08_09_severe_N30_S7",
+            "mapping_method": "balanced-criticality-strata/corridor-pair",
+            "mapping_seed": 7,
+            "proxy_criticality_stratum": "medium",
+            "assumption_ids": [
+              "DAMAGE_PROFILE_SEVERE",
+              "IEEE57_BENCHMARK_PROXY"
+            ],
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
+            "status": "out"
+          }
+        ]
+      }
+    },
+    {
+      "mapping_index": 24,
+      "criticality_stratum": "high",
+      "pair_relation": "adjacent_shared_bus",
+      "source_asset_ids": [
+        "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15030",
+        "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15033"
+      ],
+      "proxy_line_ids": [
+        8,
+        10
+      ],
+      "proxy_descriptors": [
+        {
+          "id": 8,
+          "name": "L8",
+          "from_bus": 9,
+          "to_bus": 10,
+          "voltage_kv": 1.0,
+          "rating_mva": 171.0,
+          "baseline_loading_pct": 44.734142,
+          "edge_betweenness": 0.03867705,
+          "incident_load_mw": 126.0,
+          "bridge": false,
+          "n1_impact": 0.1051,
+          "criticality_score": 0.31606229,
+          "criticality_rank": 57,
+          "criticality_stratum": "high"
+        },
+        {
+          "id": 10,
+          "name": "L10",
+          "from_bus": 9,
+          "to_bus": 12,
+          "voltage_kv": 1.0,
+          "rating_mva": 98.0,
+          "baseline_loading_pct": 63.618619,
+          "edge_betweenness": 0.03477444,
+          "incident_load_mw": 498.0,
+          "bridge": false,
+          "n1_impact": 0.036,
+          "criticality_score": 0.54453523,
+          "criticality_rank": 64,
+          "criticality_stratum": "high"
+        }
+      ],
+      "scenario": {
+        "id": "GEO_SEVE_024",
+        "name": "Eloor severe proxy 24",
+        "description": "Real Kerala flood exposure transferred to an IEEE-57 benchmark proxy.",
+        "source": "flood_pipeline",
+        "contingencies": [
+          {
+            "component_type": "line",
+            "id": 8,
+            "status": "out",
+            "risk": "high",
+            "source_asset_ids": [
+              "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15030"
+            ],
+            "source_event_id": "KERALA_ELOOR_2026_08_09",
+            "exposure_evidence": "EXACT_GEOMETRY",
+            "damage_rule_id": "PARALLEL_CORRIDOR_SEVERE_V1",
+            "mapping_batch_id": "KERALA_ELOOR_2026_08_09_severe_N30_S7",
+            "mapping_method": "balanced-criticality-strata/corridor-pair",
+            "mapping_seed": 7,
+            "proxy_criticality_stratum": "high",
+            "assumption_ids": [
+              "DAMAGE_PROFILE_SEVERE",
+              "IEEE57_BENCHMARK_PROXY"
+            ],
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity"
+          },
+          {
+            "component_type": "line",
+            "id": 10,
+            "risk": "high",
+            "source_asset_ids": [
+              "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15033"
+            ],
+            "source_event_id": "KERALA_ELOOR_2026_08_09",
+            "exposure_evidence": "EXACT_GEOMETRY",
+            "damage_rule_id": "PARALLEL_CORRIDOR_SEVERE_V1",
+            "mapping_batch_id": "KERALA_ELOOR_2026_08_09_severe_N30_S7",
+            "mapping_method": "balanced-criticality-strata/corridor-pair",
+            "mapping_seed": 7,
+            "proxy_criticality_stratum": "high",
+            "assumption_ids": [
+              "DAMAGE_PROFILE_SEVERE",
+              "IEEE57_BENCHMARK_PROXY"
+            ],
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
+            "status": "out"
+          }
+        ]
+      }
+    },
+    {
+      "mapping_index": 25,
+      "criticality_stratum": "low",
+      "pair_relation": "adjacent_shared_bus",
+      "source_asset_ids": [
+        "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15030",
+        "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15033"
+      ],
+      "proxy_line_ids": [
+        12,
+        25
+      ],
+      "proxy_descriptors": [
+        {
+          "id": 12,
+          "name": "L12",
+          "from_bus": 13,
+          "to_bus": 14,
+          "voltage_kv": 1.0,
+          "rating_mva": 647.0,
+          "baseline_loading_pct": 1.901823,
+          "edge_betweenness": 0.04525898,
+          "incident_load_mw": 28.5,
+          "bridge": false,
+          "n1_impact": 0.029,
+          "criticality_score": 0.08324896,
+          "criticality_rank": 8,
+          "criticality_stratum": "low"
+        },
+        {
+          "id": 25,
+          "name": "L25",
+          "from_bus": 14,
+          "to_bus": 15,
+          "voltage_kv": 1.0,
+          "rating_mva": 512.0,
+          "baseline_loading_pct": 10.301812,
+          "edge_betweenness": 0.01973684,
+          "incident_load_mw": 32.5,
+          "bridge": false,
+          "n1_impact": 0.0945,
+          "criticality_score": 0.08426888,
+          "criticality_rank": 9,
+          "criticality_stratum": "low"
+        }
+      ],
+      "scenario": {
+        "id": "GEO_SEVE_025",
+        "name": "Eloor severe proxy 25",
+        "description": "Real Kerala flood exposure transferred to an IEEE-57 benchmark proxy.",
+        "source": "flood_pipeline",
+        "contingencies": [
+          {
+            "component_type": "line",
+            "id": 12,
+            "status": "out",
+            "risk": "high",
+            "source_asset_ids": [
+              "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15030"
+            ],
+            "source_event_id": "KERALA_ELOOR_2026_08_09",
+            "exposure_evidence": "EXACT_GEOMETRY",
+            "damage_rule_id": "PARALLEL_CORRIDOR_SEVERE_V1",
+            "mapping_batch_id": "KERALA_ELOOR_2026_08_09_severe_N30_S7",
+            "mapping_method": "balanced-criticality-strata/corridor-pair",
+            "mapping_seed": 7,
+            "proxy_criticality_stratum": "low",
+            "assumption_ids": [
+              "DAMAGE_PROFILE_SEVERE",
+              "IEEE57_BENCHMARK_PROXY"
+            ],
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity"
+          },
+          {
+            "component_type": "line",
+            "id": 25,
+            "risk": "high",
+            "source_asset_ids": [
+              "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15033"
+            ],
+            "source_event_id": "KERALA_ELOOR_2026_08_09",
+            "exposure_evidence": "EXACT_GEOMETRY",
+            "damage_rule_id": "PARALLEL_CORRIDOR_SEVERE_V1",
+            "mapping_batch_id": "KERALA_ELOOR_2026_08_09_severe_N30_S7",
+            "mapping_method": "balanced-criticality-strata/corridor-pair",
+            "mapping_seed": 7,
+            "proxy_criticality_stratum": "low",
+            "assumption_ids": [
+              "DAMAGE_PROFILE_SEVERE",
+              "IEEE57_BENCHMARK_PROXY"
+            ],
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
+            "status": "out"
+          }
+        ]
+      }
+    },
+    {
+      "mapping_index": 26,
+      "criticality_stratum": "medium",
+      "pair_relation": "adjacent_shared_bus",
+      "source_asset_ids": [
+        "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15030",
+        "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15033"
+      ],
+      "proxy_line_ids": [
+        40,
+        41
+      ],
+      "proxy_descriptors": [
+        {
+          "id": 40,
+          "name": "L40",
+          "from_bus": 34,
+          "to_bus": 35,
+          "voltage_kv": 1.0,
+          "rating_mva": 313.0,
+          "baseline_loading_pct": 2.291135,
+          "edge_betweenness": 0.09842612,
+          "incident_load_mw": 6.0,
+          "bridge": false,
+          "n1_impact": 2.529,
+          "criticality_score": 0.27816935,
+          "criticality_rank": 49,
+          "criticality_stratum": "high"
+        },
+        {
+          "id": 41,
+          "name": "L41",
+          "from_bus": 35,
+          "to_bus": 36,
+          "voltage_kv": 1.0,
+          "rating_mva": 427.0,
+          "baseline_loading_pct": 3.251862,
+          "edge_betweenness": 0.12348878,
+          "incident_load_mw": 6.0,
+          "bridge": false,
+          "n1_impact": 1.0,
+          "criticality_score": 0.25611367,
+          "criticality_rank": 45,
+          "criticality_stratum": "high"
+        }
+      ],
+      "scenario": {
+        "id": "GEO_SEVE_026",
+        "name": "Eloor severe proxy 26",
+        "description": "Real Kerala flood exposure transferred to an IEEE-57 benchmark proxy.",
+        "source": "flood_pipeline",
+        "contingencies": [
+          {
+            "component_type": "line",
+            "id": 40,
+            "status": "out",
+            "risk": "high",
+            "source_asset_ids": [
+              "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15030"
+            ],
+            "source_event_id": "KERALA_ELOOR_2026_08_09",
+            "exposure_evidence": "EXACT_GEOMETRY",
+            "damage_rule_id": "PARALLEL_CORRIDOR_SEVERE_V1",
+            "mapping_batch_id": "KERALA_ELOOR_2026_08_09_severe_N30_S7",
+            "mapping_method": "balanced-criticality-strata/corridor-pair",
+            "mapping_seed": 7,
+            "proxy_criticality_stratum": "medium",
+            "assumption_ids": [
+              "DAMAGE_PROFILE_SEVERE",
+              "IEEE57_BENCHMARK_PROXY"
+            ],
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity"
+          },
+          {
+            "component_type": "line",
+            "id": 41,
+            "risk": "high",
+            "source_asset_ids": [
+              "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15033"
+            ],
+            "source_event_id": "KERALA_ELOOR_2026_08_09",
+            "exposure_evidence": "EXACT_GEOMETRY",
+            "damage_rule_id": "PARALLEL_CORRIDOR_SEVERE_V1",
+            "mapping_batch_id": "KERALA_ELOOR_2026_08_09_severe_N30_S7",
+            "mapping_method": "balanced-criticality-strata/corridor-pair",
+            "mapping_seed": 7,
+            "proxy_criticality_stratum": "medium",
+            "assumption_ids": [
+              "DAMAGE_PROFILE_SEVERE",
+              "IEEE57_BENCHMARK_PROXY"
+            ],
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
+            "status": "out"
+          }
+        ]
+      }
+    },
+    {
+      "mapping_index": 27,
+      "criticality_stratum": "high",
+      "pair_relation": "adjacent_shared_bus",
+      "source_asset_ids": [
+        "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15030",
+        "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15033"
+      ],
+      "proxy_line_ids": [
+        7,
+        9
+      ],
+      "proxy_descriptors": [
+        {
+          "id": 7,
+          "name": "L7",
+          "from_bus": 8,
+          "to_bus": 9,
+          "voltage_kv": 1.0,
+          "rating_mva": 570.0,
+          "baseline_loading_pct": 74.63738,
+          "edge_betweenness": 0.14184942,
+          "incident_load_mw": 271.0,
+          "bridge": false,
+          "n1_impact": 1.0,
+          "criticality_score": 0.72902035,
+          "criticality_rank": 65,
+          "criticality_stratum": "high"
+        },
+        {
+          "id": 9,
+          "name": "L9",
+          "from_bus": 9,
+          "to_bus": 11,
+          "voltage_kv": 1.0,
+          "rating_mva": 331.0,
+          "baseline_loading_pct": 25.05278,
+          "edge_betweenness": 0.088686,
+          "incident_load_mw": 121.0,
+          "bridge": false,
+          "n1_impact": 0.1548,
+          "criticality_score": 0.30807138,
+          "criticality_rank": 55,
+          "criticality_stratum": "high"
+        }
+      ],
+      "scenario": {
+        "id": "GEO_SEVE_027",
+        "name": "Eloor severe proxy 27",
+        "description": "Real Kerala flood exposure transferred to an IEEE-57 benchmark proxy.",
+        "source": "flood_pipeline",
+        "contingencies": [
+          {
+            "component_type": "line",
+            "id": 7,
+            "status": "out",
+            "risk": "high",
+            "source_asset_ids": [
+              "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15030"
+            ],
+            "source_event_id": "KERALA_ELOOR_2026_08_09",
+            "exposure_evidence": "EXACT_GEOMETRY",
+            "damage_rule_id": "PARALLEL_CORRIDOR_SEVERE_V1",
+            "mapping_batch_id": "KERALA_ELOOR_2026_08_09_severe_N30_S7",
+            "mapping_method": "balanced-criticality-strata/corridor-pair",
+            "mapping_seed": 7,
+            "proxy_criticality_stratum": "high",
+            "assumption_ids": [
+              "DAMAGE_PROFILE_SEVERE",
+              "IEEE57_BENCHMARK_PROXY"
+            ],
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity"
+          },
+          {
+            "component_type": "line",
+            "id": 9,
+            "risk": "high",
+            "source_asset_ids": [
+              "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15033"
+            ],
+            "source_event_id": "KERALA_ELOOR_2026_08_09",
+            "exposure_evidence": "EXACT_GEOMETRY",
+            "damage_rule_id": "PARALLEL_CORRIDOR_SEVERE_V1",
+            "mapping_batch_id": "KERALA_ELOOR_2026_08_09_severe_N30_S7",
+            "mapping_method": "balanced-criticality-strata/corridor-pair",
+            "mapping_seed": 7,
+            "proxy_criticality_stratum": "high",
+            "assumption_ids": [
+              "DAMAGE_PROFILE_SEVERE",
+              "IEEE57_BENCHMARK_PROXY"
+            ],
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
+            "status": "out"
+          }
+        ]
+      }
+    },
+    {
+      "mapping_index": 28,
+      "criticality_stratum": "low",
+      "pair_relation": "adjacent_shared_bus",
+      "source_asset_ids": [
+        "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15030",
+        "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15033"
+      ],
+      "proxy_line_ids": [
+        3,
+        18
+      ],
+      "proxy_descriptors": [
+        {
+          "id": 3,
+          "name": "L3",
+          "from_bus": 4,
+          "to_bus": 5,
+          "voltage_kv": 1.0,
+          "rating_mva": 201.0,
+          "baseline_loading_pct": 16.176011,
+          "edge_betweenness": 0.014599,
+          "incident_load_mw": 13.0,
+          "bridge": false,
+          "n1_impact": 0.0309,
+          "criticality_score": 0.09252606,
+          "criticality_rank": 16,
+          "criticality_stratum": "low"
+        },
+        {
+          "id": 18,
+          "name": "L18",
+          "from_bus": 5,
+          "to_bus": 6,
+          "voltage_kv": 1.0,
+          "rating_mva": 414.0,
+          "baseline_loading_pct": 10.727925,
+          "edge_betweenness": 0.02048872,
+          "incident_load_mw": 88.0,
+          "bridge": false,
+          "n1_impact": 0.0498,
+          "criticality_score": 0.10781642,
+          "criticality_rank": 19,
+          "criticality_stratum": "low"
+        }
+      ],
+      "scenario": {
+        "id": "GEO_SEVE_028",
+        "name": "Eloor severe proxy 28",
+        "description": "Real Kerala flood exposure transferred to an IEEE-57 benchmark proxy.",
+        "source": "flood_pipeline",
+        "contingencies": [
+          {
+            "component_type": "line",
+            "id": 3,
+            "status": "out",
+            "risk": "high",
+            "source_asset_ids": [
+              "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15030"
+            ],
+            "source_event_id": "KERALA_ELOOR_2026_08_09",
+            "exposure_evidence": "EXACT_GEOMETRY",
+            "damage_rule_id": "PARALLEL_CORRIDOR_SEVERE_V1",
+            "mapping_batch_id": "KERALA_ELOOR_2026_08_09_severe_N30_S7",
+            "mapping_method": "balanced-criticality-strata/corridor-pair",
+            "mapping_seed": 7,
+            "proxy_criticality_stratum": "low",
+            "assumption_ids": [
+              "DAMAGE_PROFILE_SEVERE",
+              "IEEE57_BENCHMARK_PROXY"
+            ],
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity"
+          },
+          {
+            "component_type": "line",
+            "id": 18,
+            "risk": "high",
+            "source_asset_ids": [
+              "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15033"
+            ],
+            "source_event_id": "KERALA_ELOOR_2026_08_09",
+            "exposure_evidence": "EXACT_GEOMETRY",
+            "damage_rule_id": "PARALLEL_CORRIDOR_SEVERE_V1",
+            "mapping_batch_id": "KERALA_ELOOR_2026_08_09_severe_N30_S7",
+            "mapping_method": "balanced-criticality-strata/corridor-pair",
+            "mapping_seed": 7,
+            "proxy_criticality_stratum": "low",
+            "assumption_ids": [
+              "DAMAGE_PROFILE_SEVERE",
+              "IEEE57_BENCHMARK_PROXY"
+            ],
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
+            "status": "out"
+          }
+        ]
+      }
+    },
+    {
+      "mapping_index": 29,
+      "criticality_stratum": "medium",
+      "pair_relation": "adjacent_shared_bus",
+      "source_asset_ids": [
+        "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15030",
+        "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15033"
+      ],
+      "proxy_line_ids": [
+        35,
+        55
+      ],
+      "proxy_descriptors": [
+        {
+          "id": 35,
+          "name": "L35",
+          "from_bus": 28,
+          "to_bus": 29,
+          "voltage_kv": 1.0,
+          "rating_mva": 408.0,
+          "baseline_loading_pct": 10.826061,
+          "edge_betweenness": 0.08509816,
+          "incident_load_mw": 21.6,
+          "bridge": false,
+          "n1_impact": 1.2646,
+          "criticality_score": 0.24518189,
+          "criticality_rank": 44,
+          "criticality_stratum": "medium"
+        },
+        {
+          "id": 55,
+          "name": "L55",
+          "from_bus": 29,
+          "to_bus": 52,
+          "voltage_kv": 1.0,
+          "rating_mva": 125.0,
+          "baseline_loading_pct": 18.73055,
+          "edge_betweenness": 0.04308166,
+          "incident_load_mw": 21.9,
+          "bridge": false,
+          "n1_impact": 0.8388,
+          "criticality_score": 0.19247462,
+          "criticality_rank": 33,
+          "criticality_stratum": "medium"
+        }
+      ],
+      "scenario": {
+        "id": "GEO_SEVE_029",
+        "name": "Eloor severe proxy 29",
+        "description": "Real Kerala flood exposure transferred to an IEEE-57 benchmark proxy.",
+        "source": "flood_pipeline",
+        "contingencies": [
+          {
+            "component_type": "line",
+            "id": 35,
+            "status": "out",
+            "risk": "high",
+            "source_asset_ids": [
+              "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15030"
+            ],
+            "source_event_id": "KERALA_ELOOR_2026_08_09",
+            "exposure_evidence": "EXACT_GEOMETRY",
+            "damage_rule_id": "PARALLEL_CORRIDOR_SEVERE_V1",
+            "mapping_batch_id": "KERALA_ELOOR_2026_08_09_severe_N30_S7",
+            "mapping_method": "balanced-criticality-strata/corridor-pair",
+            "mapping_seed": 7,
+            "proxy_criticality_stratum": "medium",
+            "assumption_ids": [
+              "DAMAGE_PROFILE_SEVERE",
+              "IEEE57_BENCHMARK_PROXY"
+            ],
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity"
+          },
+          {
+            "component_type": "line",
+            "id": 55,
+            "risk": "high",
+            "source_asset_ids": [
+              "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15033"
+            ],
+            "source_event_id": "KERALA_ELOOR_2026_08_09",
+            "exposure_evidence": "EXACT_GEOMETRY",
+            "damage_rule_id": "PARALLEL_CORRIDOR_SEVERE_V1",
+            "mapping_batch_id": "KERALA_ELOOR_2026_08_09_severe_N30_S7",
+            "mapping_method": "balanced-criticality-strata/corridor-pair",
+            "mapping_seed": 7,
+            "proxy_criticality_stratum": "medium",
+            "assumption_ids": [
+              "DAMAGE_PROFILE_SEVERE",
+              "IEEE57_BENCHMARK_PROXY"
+            ],
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
+            "status": "out"
+          }
+        ]
+      }
+    },
+    {
+      "mapping_index": 30,
+      "criticality_stratum": "high",
+      "pair_relation": "adjacent_shared_bus",
+      "source_asset_ids": [
+        "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15030",
+        "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15033"
+      ],
+      "proxy_line_ids": [
+        6,
+        7
+      ],
+      "proxy_descriptors": [
+        {
+          "id": 6,
+          "name": "L6",
+          "from_bus": 6,
+          "to_bus": 8,
+          "voltage_kv": 1.0,
+          "rating_mva": 167.0,
+          "baseline_loading_pct": 61.114423,
+          "edge_betweenness": 0.05219298,
+          "incident_load_mw": 225.0,
+          "bridge": false,
+          "n1_impact": 0.1367,
+          "criticality_score": 0.45701682,
+          "criticality_rank": 63,
+          "criticality_stratum": "high"
+        },
+        {
+          "id": 7,
+          "name": "L7",
+          "from_bus": 8,
+          "to_bus": 9,
+          "voltage_kv": 1.0,
+          "rating_mva": 570.0,
+          "baseline_loading_pct": 74.63738,
+          "edge_betweenness": 0.14184942,
+          "incident_load_mw": 271.0,
+          "bridge": false,
+          "n1_impact": 1.0,
+          "criticality_score": 0.72902035,
+          "criticality_rank": 65,
+          "criticality_stratum": "high"
+        }
+      ],
+      "scenario": {
+        "id": "GEO_SEVE_030",
+        "name": "Eloor severe proxy 30",
+        "description": "Real Kerala flood exposure transferred to an IEEE-57 benchmark proxy.",
+        "source": "flood_pipeline",
+        "contingencies": [
+          {
+            "component_type": "line",
+            "id": 6,
+            "status": "out",
+            "risk": "high",
+            "source_asset_ids": [
+              "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15030"
+            ],
+            "source_event_id": "KERALA_ELOOR_2026_08_09",
+            "exposure_evidence": "EXACT_GEOMETRY",
+            "damage_rule_id": "PARALLEL_CORRIDOR_SEVERE_V1",
+            "mapping_batch_id": "KERALA_ELOOR_2026_08_09_severe_N30_S7",
+            "mapping_method": "balanced-criticality-strata/corridor-pair",
+            "mapping_seed": 7,
+            "proxy_criticality_stratum": "high",
+            "assumption_ids": [
+              "DAMAGE_PROFILE_SEVERE",
+              "IEEE57_BENCHMARK_PROXY"
+            ],
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity"
+          },
+          {
+            "component_type": "line",
+            "id": 7,
+            "risk": "high",
+            "source_asset_ids": [
+              "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15033"
+            ],
+            "source_event_id": "KERALA_ELOOR_2026_08_09",
+            "exposure_evidence": "EXACT_GEOMETRY",
+            "damage_rule_id": "PARALLEL_CORRIDOR_SEVERE_V1",
+            "mapping_batch_id": "KERALA_ELOOR_2026_08_09_severe_N30_S7",
+            "mapping_method": "balanced-criticality-strata/corridor-pair",
+            "mapping_seed": 7,
+            "proxy_criticality_stratum": "high",
+            "assumption_ids": [
+              "DAMAGE_PROFILE_SEVERE",
+              "IEEE57_BENCHMARK_PROXY"
+            ],
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
+            "status": "out"
+          }
+        ]
+      }
+    }
+  ]
+}

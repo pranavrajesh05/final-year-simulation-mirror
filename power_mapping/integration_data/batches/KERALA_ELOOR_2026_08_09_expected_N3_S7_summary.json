@@ -1,0 +1,102 @@
+{
+  "batch_id": "KERALA_ELOOR_2026_08_09_expected_N3_S7",
+  "batch_file": "/home/sai-nivedh-26/Documents/ChatGPT/final-year-project/geo-grid-integration/power_mapping/integration_data/batches/KERALA_ELOOR_2026_08_09_expected_N3_S7.json",
+  "profile": "expected",
+  "policy_for_ensemble": "hybrid_ml",
+  "runs": [
+    {
+      "mapping_index": 1,
+      "criticality_stratum": "low",
+      "proxy_line_ids": [
+        47,
+        61
+      ],
+      "scenario_id": "GEO_EXPE_001",
+      "converged": true,
+      "initial_served_pct": 99.72,
+      "final_served_pct": 100.0,
+      "ens_mwh": 40.02,
+      "time_to_90_pct_h": 0.0,
+      "restoration_duration_h": 11.5,
+      "minimum_voltage_pu": 0.9422,
+      "maximum_loading_pct": 46.24,
+      "stop_reason": "fully restored"
+    },
+    {
+      "mapping_index": 2,
+      "criticality_stratum": "medium",
+      "proxy_line_ids": [
+        42,
+        44
+      ],
+      "scenario_id": "GEO_EXPE_002",
+      "converged": true,
+      "initial_served_pct": 92.56,
+      "final_served_pct": 100.0,
+      "ens_mwh": 382.74,
+      "time_to_90_pct_h": 0.0,
+      "restoration_duration_h": 13.5,
+      "minimum_voltage_pu": 0.9395,
+      "maximum_loading_pct": 74.61,
+      "stop_reason": "fully restored"
+    },
+    {
+      "mapping_index": 3,
+      "criticality_stratum": "high",
+      "proxy_line_ids": [
+        7,
+        8
+      ],
+      "scenario_id": "GEO_EXPE_003",
+      "converged": true,
+      "initial_served_pct": 99.97,
+      "final_served_pct": 100.0,
+      "ens_mwh": 4.02,
+      "time_to_90_pct_h": 0.0,
+      "restoration_duration_h": 11.5,
+      "minimum_voltage_pu": 0.9412,
+      "maximum_loading_pct": 74.63,
+      "stop_reason": "fully restored"
+    }
+  ],
+  "percentiles": {
+    "initial_served_pct": {
+      "p10": 93.992,
+      "p50": 99.72,
+      "p90": 99.92
+    },
+    "final_served_pct": {
+      "p10": 100.0,
+      "p50": 100.0,
+      "p90": 100.0
+    },
+    "ens_mwh": {
+      "p10": 11.22,
+      "p50": 40.02,
+      "p90": 314.196
+    },
+    "time_to_90_pct_h": {
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.0
+    },
+    "restoration_duration_h": {
+      "p10": 11.5,
+      "p50": 11.5,
+      "p90": 13.1
+    },
+    "minimum_voltage_pu": {
+      "p10": 0.93984,
+      "p50": 0.9412,
+      "p90": 0.942
+    },
+    "maximum_loading_pct": {
+      "p10": 51.914,
+      "p50": 74.61,
+      "p90": 74.626
+    }
+  },
+  "failed_runs": 0,
+  "representative_mapping_index": 1,
+  "representative_scenario_id": "GEO_EXPE_001"
+}

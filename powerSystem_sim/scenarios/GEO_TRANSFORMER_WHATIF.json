@@ -1,0 +1,27 @@
+{
+  "id": "GEO_TRANSFORMER_WHATIF",
+  "name": "Hypothetical flooded power transformer sensitivity",
+  "description": "What-if only: statewide public-data search found no accurately located transformer or substation directly intersecting the NRSC flood geometry. This is not a data-derived Kerala asset failure.",
+  "source": "manual_hypothetical_sensitivity",
+  "contingencies": [
+    {
+      "component_type": "trafo",
+      "id": 0,
+      "status": "out",
+      "repairable": true,
+      "risk": "high",
+      "source_event_id": "KERALA_2026_08_09",
+      "source_asset_ids": [],
+      "exposure_evidence": "NO_DIRECT_TRANSFORMER_EVIDENCE",
+      "damage_rule_id": "TRANSFORMER_WHATIF_V1",
+      "mapping_method": "explicit hypothetical sensitivity",
+      "mapping_seed": 7,
+      "proxy_criticality_stratum": "not_applicable",
+      "assumption_ids": [
+        "HYPOTHETICAL_TRANSFORMER_FAILURE",
+        "IEEE57_BENCHMARK_PROXY"
+      ],
+      "note": "Hypothetical IEEE-57 transformer failure; not inferred from the Kerala exposure dataset"
+    }
+  ]
+}

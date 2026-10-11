@@ -1,0 +1,115 @@
+{
+  "center": {
+    "lat": 10.068,
+    "lon": 76.323
+  },
+  "bbox": [
+    76.25457295168385,
+    10.000626661875673,
+    76.39142704831613,
+    10.135373338124326
+  ],
+  "dimensions": [
+    1024,
+    1024
+  ],
+  "aoi_width_km": 15.0,
+  "dates": {
+    "sentinel1_pre": "2026-07-29",
+    "sentinel1_flood": "2026-08-10",
+    "sentinel2_pre": "2026-07-24",
+    "sentinel2_flood": "2026-08-10"
+  },
+  "assets_by_type": {
+    "power_line": 31,
+    "power_source": 1,
+    "substation": 2,
+    "transformer": 3
+  },
+  "power_lines_intersecting_nrsc_flood": 2,
+  "nrsc_flood_pixels": 2734,
+  "source_stats": {
+    "Bharatmaps_REC_Power_Line_Connections.geojsonl": {
+      "scanned": 100148,
+      "selected": 0
+    },
+    "GatiShakti_Power_Transmission_Lines.geojsonl": {
+      "scanned": 411,
+      "selected": 0
+    },
+    "GatiShakti_Power_Transmission_Towers.geojsonl": {
+      "scanned": 79326,
+      "selected": 0
+    },
+    "NCOG_SOI_Power_line_pylons.geojsonl": {
+      "scanned": 88246,
+      "selected": 0
+    },
+    "NCOG_SOI_Power_lines.geojsonl": {
+      "scanned": 277200,
+      "selected": 0
+    },
+    "SOI_Power_Lines.geojsonl": {
+      "scanned": 33977,
+      "selected": 0
+    },
+    "Vedas_Power_Transmission_Lines.geojsonl": {
+      "scanned": 27767,
+      "selected": 31
+    },
+    "Vedas_Ethanol_Plants.geojsonl": {
+      "scanned": 320,
+      "selected": 0
+    },
+    "Vedas_Oil_Refineries.geojsonl": {
+      "scanned": 23,
+      "selected": 0
+    },
+    "Vedas_Oil_Wells.geojsonl": {
+      "scanned": 18949,
+      "selected": 0
+    },
+    "Vedas_Power_Plants.geojsonl": {
+      "scanned": 535,
+      "selected": 1
+    },
+    "Vedas_Solar_Panel_Areas.geojsonl": {
+      "scanned": 970,
+      "selected": 0
+    },
+    "Vedas_Solar_Panels_AI_2018.geojsonl": {
+      "scanned": 1669,
+      "selected": 0
+    },
+    "Vedas_Solar_Panels_AI_2023.geojsonl": {
+      "scanned": 2817,
+      "selected": 0
+    },
+    "Vedas_Solar_Power_Plants.geojsonl": {
+      "scanned": 166,
+      "selected": 0
+    },
+    "Vedas_Wind_Farms.geojsonl": {
+      "scanned": 20,
+      "selected": 0
+    },
+    "Bharatmaps_REC_Power_Sub_Stations.geojsonl": {
+      "scanned": 8879,
+      "selected": 2
+    },
+    "GatiShakti_Power_Sub_stations.geojsonl": {
+      "scanned": 370,
+      "selected": 0
+    },
+    "Bharatmaps_REC_Transformers.geojsonl": {
+      "scanned": 535625,
+      "selected": 3
+    }
+  },
+  "notes": [
+    "NRSC polygons are the official 09 Aug 2026 18:00 flood extent.",
+    "Sentinel-1 flood observation is approximately 6 h 40 min later.",
+    "Sentinel-2 flood imagery is cloud affected; SAR is the primary event observation.",
+    "Electrical assets are public release records and are not field-validated completeness data."
+  ]
+}
