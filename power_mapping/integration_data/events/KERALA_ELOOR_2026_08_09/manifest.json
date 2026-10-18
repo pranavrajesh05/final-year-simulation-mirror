@@ -1,0 +1,22 @@
+{
+  "event_id": "KERALA_ELOOR_2026_08_09",
+  "name": "Kerala NRSC Eloor — August 2026",
+  "region": "Kerala (Eloor / Kochi)",
+  "bbox": [
+    76.25457295168385,
+    10.000626661875673,
+    76.39142704831613,
+    10.135373338124326
+  ],
+  "start": "2026-08-09",
+  "end": "2026-08-09",
+  "simulation_ready": false,
+  "nrsc_snapshots": [
+    {
+      "timestamp": "2026-08-09T18:00:00+05:30",
+      "path": "nrsc_flood.geojson",
+      "features": 6,
+      "source": "nrsc_flood_showcase.geojson"
+    }
+  ]
+}

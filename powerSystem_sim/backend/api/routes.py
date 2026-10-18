@@ -17,7 +17,9 @@ from backend import config
 from backend.metrics.state import extract_state, public
 from backend.integration.mapper import (
     INTEGRATION_DATA, PROFILES, REPO_ROOT, event_summary, generate_mapping_batch, load_exposure_bundle,
+    _event_bundle_path,
 )
+from backend.integration.pipeline import run_ensemble
 from backend.ml.surrogate import load_surrogate
 from backend.networks import reliability
 from backend.networks.pglib import element_catalog, load_network
@@ -68,8 +70,10 @@ class ScenarioIn(BaseModel):
 
 class MappingIn(BaseModel):
     profile: str = "expected"
+    event_id: str | None = None
     ensemble_size: int = Field(default=30, ge=1, le=120)
     seed: int = 7
+    corridor_id: str | None = None
 
 
 def _scenario(sid: str) -> dict:
@@ -131,50 +135,121 @@ def scenarios():
     return list_scenarios()
 
 
+# Kerala bounding box — anything outside this is filtered from the events list
+_KERALA_BBOX = (74.8, 8.2, 77.4, 12.8)  # (west, south, east, north)
+
+
+def _is_kerala(bbox: list) -> bool:
+    """Return True if the event bbox overlaps Kerala."""
+    if not bbox or len(bbox) < 4:
+        return False
+    west, south, east, north = bbox
+    kw, ks, ke, kn = _KERALA_BBOX
+    return not (east < kw or west > ke or north < ks or south > kn)
+
+
 @app.get("/integration/events")
 def integration_events():
-    items = [{
-        **event_summary(),
-        "profiles": list(PROFILES),
-        "regions": [
-            {"id": "observed_extent", "name": "Available NRSC extent", "bbox": [75.71717094, 9.24393922, 76.63967381, 11.86827229], "simulation_ready": False},
-            {"id": "north", "name": "Northern observed extent", "bbox": [75.71717094, 10.75, 76.63967381, 11.86827229], "simulation_ready": False},
-            {"id": "central", "name": "Central observed extent", "bbox": [75.71717094, 9.75, 76.63967381, 10.75], "simulation_ready": False},
-            {"id": "eloor", "name": "Eloor / Kochi integration AOI", "bbox": [76.25457295, 10.00062666, 76.39142705, 10.13537334], "simulation_ready": True},
-            {"id": "south", "name": "Southern observed extent", "bbox": [75.71717094, 9.24393922, 76.63967381, 9.75], "simulation_ready": False},
-        ],
-    }]
+    items: list[dict] = []
+    seen_ids: set[str] = set()
     events_dir = INTEGRATION_DATA / "events"
     for path in sorted(events_dir.glob("*/manifest.json")) if events_dir.exists() else []:
         manifest = json.loads(path.read_text())
+        eid = manifest["event_id"]
+        # Only include Kerala events; skip duplicates
+        if not _is_kerala(manifest.get("bbox", [])) or eid in seen_ids:
+            continue
+        seen_ids.add(eid)
+        sim_ready = manifest.get("simulation_ready", False)
+        # Load per-event exposure summary if available
+        summary_path = INTEGRATION_DATA / "events" / eid / "exposure_summary.json"
+        assets_total, eligible_assets, direct_tx = 0, 0, 0
+        if summary_path.exists():
+            s = json.loads(summary_path.read_text())
+            assets_total = s.get("assets_total", 0)
+            eligible_assets = s.get("scenario_eligible_assets", 0)
+            direct_tx = s.get("direct_power_transformers", 0)
+            sim_ready = s.get("simulation_ready", sim_ready)
         items.append({
-            "event_id": manifest["event_id"], "name": manifest["name"], "region": manifest["region"],
+            "event_id": eid, "name": manifest["name"], "region": manifest["region"],
             "bbox": manifest["bbox"], "observation_dates": {"start": manifest["start"], "end": manifest["end"]},
-            "assets_total": 0, "eligible_assets": 0, "direct_transformer_count": 0,
-            "profiles": list(PROFILES), "simulation_ready": manifest.get("simulation_ready", False),
+            "assets_total": assets_total, "eligible_assets": eligible_assets,
+            "direct_transformer_count": direct_tx,
+            "profiles": list(PROFILES), "simulation_ready": sim_ready,
+            "has_exposure_bundle": (INTEGRATION_DATA / "events" / eid / "exposure_bundle.geojson").exists(),
             "regions": [{"id": "event_extent", "name": manifest["region"], "bbox": manifest["bbox"],
-                         "simulation_ready": manifest.get("simulation_ready", False)}],
+                         "simulation_ready": sim_ready}],
         })
     return items
 
 
+@app.post("/integration/events/{event_id}/extract-assets")
+def extract_assets(event_id: str):
+    """Trigger Overpass-based OSM power-infrastructure extraction for the event's AOI."""
+    import subprocess, sys
+    event_dir = INTEGRATION_DATA / "events" / event_id
+    if not (event_dir / "manifest.json").exists():
+        raise HTTPException(404, f"Unknown event '{event_id}'")
+    python = sys.executable
+    script = REPO_ROOT / "power_mapping" / "extract_aoi_assets.py"
+    result = subprocess.run(
+        [python, str(script), "--event-id", event_id],
+        capture_output=True, text=True, timeout=300,
+    )
+    if result.returncode != 0:
+        raise HTTPException(500, f"Extraction failed:\n{result.stderr[-2000:]}")
+    summary_path = event_dir / "exposure_summary.json"
+    summary = json.loads(summary_path.read_text()) if summary_path.exists() else {}
+    return {"status": "ok", "event_id": event_id, **summary, "stdout": result.stdout[-2000:]}
+
+
+@app.post("/integration/events/{event_id}/extract-kseb-assets")
+def extract_kseb_assets(event_id: str):
+    """Extract real KSEB Kerala grid assets for a Kerala flood event.
+
+    Uses the KSEB PSE topology layers (pse.kseb.in v3.2) instead of OSM,
+    producing feeder/substation names an electrician can act on directly.
+    Only applicable to events within Kerala (bbox overlaps Kerala bounds).
+    """
+    import subprocess, sys
+    event_dir = INTEGRATION_DATA / "events" / event_id
+    if not (event_dir / "manifest.json").exists():
+        raise HTTPException(404, f"Unknown event '{event_id}'")
+    kseb_dir = REPO_ROOT / "power_mapping" / "kseb_topology"
+    if not kseb_dir.exists():
+        raise HTTPException(503, "KSEB topology layers not present on this server")
+    python = sys.executable
+    script = REPO_ROOT / "power_mapping" / "extract_kseb_assets.py"
+    result = subprocess.run(
+        [python, str(script), "--event-id", event_id],
+        capture_output=True, text=True, timeout=120,
+    )
+    if result.returncode != 0:
+        raise HTTPException(500, f"KSEB extraction failed:\n{result.stderr[-2000:]}")
+    summary_path = event_dir / "exposure_summary.json"
+    summary = json.loads(summary_path.read_text()) if summary_path.exists() else {}
+    return {"status": "ok", "event_id": event_id, **summary, "stdout": result.stdout[-2000:]}
+
+
 @app.get("/integration/events/{event_id}")
 def integration_event(event_id: str):
-    bundle = load_exposure_bundle()
-    if event_id != bundle.get("metadata", {}).get("event_id"):
-        event_dir = INTEGRATION_DATA / "events" / event_id
-        manifest_path = event_dir / "manifest.json"
-        if not manifest_path.exists():
-            raise HTTPException(404, f"Unknown integration event '{event_id}'")
-        manifest = json.loads(manifest_path.read_text())
+    # Always prefer per-event directory if it exists (handles KSEB bundles)
+    event_dir = INTEGRATION_DATA / "events" / event_id
+    per_event_bundle_path = _event_bundle_path(event_id)
+    if (event_dir / "manifest.json").exists():
+        manifest = json.loads((event_dir / "manifest.json").read_text())
         timeline = []
         for index, row in enumerate(manifest.get("nrsc_snapshots", [])):
-            path = event_dir / row["path"]
-            timeline.append({**row, "index": index, "geojson": json.loads(path.read_text())})
+            snap_path = event_dir / row["path"]
+            timeline.append({**row, "index": index, "geojson": json.loads(snap_path.read_text()) if snap_path.exists() else {"type": "FeatureCollection", "features": []}})
         empty = {"type": "FeatureCollection", "metadata": {"event_id": event_id, "bbox": manifest["bbox"]}, "features": []}
-        return {"exposure": empty, "flood": timeline[0]["geojson"] if timeline else empty,
-                "flood_overview": timeline[0]["geojson"] if timeline else empty,
-                "timeline": timeline, "manifest": manifest}
+        flood = timeline[0]["geojson"] if timeline else empty
+        exposure = json.loads(per_event_bundle_path.read_text()) if per_event_bundle_path.exists() else empty
+        return {"exposure": exposure, "flood": flood, "flood_overview": flood, "timeline": timeline, "manifest": manifest}
+    # Fall back to legacy global bundle
+    bundle = load_exposure_bundle()
+    if event_id != bundle.get("metadata", {}).get("event_id"):
+        raise HTTPException(404, f"Unknown integration event '{event_id}'")
     flood_path = INTEGRATION_DATA / "nrsc_flood_showcase.geojson"
     flood = json.loads(flood_path.read_text()) if flood_path.exists() else {"type": "FeatureCollection", "features": []}
     statewide_path = REPO_ROOT / "kerala_flood_09082026.geojson"
@@ -210,7 +285,36 @@ def integration_event_image(event_id: str):
 @app.post("/integration/map")
 def integration_map(body: MappingIn):
     try:
-        return generate_mapping_batch(body.profile, body.ensemble_size, body.seed)
+        return generate_mapping_batch(body.profile, body.ensemble_size, body.seed, event_id=body.event_id, corridor_id=body.corridor_id)
+    except (ValueError, RuntimeError) as exc:
+        raise HTTPException(422, str(exc)) from exc
+
+
+class EnsembleRunIn(BaseModel):
+    profile: str = "expected"
+    event_id: str | None = None
+    ensemble_size: int = Field(default=30, ge=1, le=120)
+    seed: int = 7
+    policy: str = "hybrid_ml"
+    corridor_id: str | None = None
+
+
+@app.post("/integration/ensembles/run")
+def integration_run_ensemble(body: EnsembleRunIn):
+    """Run the full ensemble (all N scenarios) and persist the summary JSON.
+
+    This is the slow step — 30 AC-verified simulations. Typical runtime is
+    30-90 seconds. The summary is then readable via GET /integration/ensembles/{batch_id}.
+    """
+    try:
+        return run_ensemble(
+            profile=body.profile,
+            event_id=body.event_id,
+            ensemble_size=body.ensemble_size,
+            seed=body.seed,
+            policy=body.policy,
+            corridor_id=body.corridor_id,
+        )
     except (ValueError, RuntimeError) as exc:
         raise HTTPException(422, str(exc)) from exc
 

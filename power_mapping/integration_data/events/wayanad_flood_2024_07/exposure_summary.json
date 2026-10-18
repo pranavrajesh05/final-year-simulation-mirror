@@ -1,0 +1,50 @@
+{
+  "event_id": "wayanad_flood_2024_07",
+  "source": "kseb_pse",
+  "assets_total": 65,
+  "roles": {
+    "transmission_line": 17,
+    "sub_transmission_line": 8,
+    "distribution_line": 18,
+    "substation": 22
+  },
+  "exact_intersections": 38,
+  "scenario_eligible_assets": 29,
+  "eligible_asset_ids": [
+    "kseb_400kv_4MYKO_I",
+    "kseb_400kv_4MYKO_II",
+    "kseb_220kv_2ARKH",
+    "kseb_220kv_2AROR",
+    "kseb_220kv_2KDKN",
+    "kseb_220kv_2KGKN",
+    "kseb_110kv_1KICH",
+    "kseb_110kv_1KKKD",
+    "kseb_110kv_1KKKI",
+    "kseb_110kv_1AGTH",
+    "kseb_110kv_1KKCK",
+    "kseb_110kv_1KKKU",
+    "kseb_110kv_1WHQL",
+    "kseb_110kv_1CHMP",
+    "kseb_110kv_1KGTM",
+    "kseb_66kv_6KNAN",
+    "kseb_66kv_6KNKU_II",
+    "kseb_66kv_6KUUP",
+    "kseb_66kv_6KGKU",
+    "kseb_66kv_6KGKU_T_TM",
+    "kseb_66kv_6KNKU_I_T_ST",
+    "kseb_sub_KNPA_220kv",
+    "kseb_sub_KKYM_110kv",
+    "kseb_sub_KIUR_110kv",
+    "kseb_sub_KUMD_66kv",
+    "kseb_sub_BLSY_33kv",
+    "kseb_sub_KLPT_33kv",
+    "kseb_sub_PDJT_33kv",
+    "kseb_sub_TMSY110_110kv"
+  ],
+  "corridor_groups": [
+    "wayanad_flood_2024_07_KSEB_CORRIDOR_1"
+  ],
+  "simulation_ready": true,
+  "kseb_feeders_in_bbox": 43,
+  "kseb_substations_in_bbox": 22
+}

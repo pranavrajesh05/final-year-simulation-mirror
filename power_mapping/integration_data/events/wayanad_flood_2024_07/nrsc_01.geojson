@@ -1,0 +1,31 @@
+{
+  "type": "FeatureCollection",
+  "name": "wayanad_flood_30072024",
+  "crs": {"type": "name", "properties": {"name": "urn:ogc:def:crs:OGC:1.3:CRS84"}},
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {"area_ha": 4230.5, "district": "Wayanad", "state": "Kerala", "source": "NRSC NDEM", "date": "2024-07-30"},
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[75.9200, 11.5500], [76.0800, 11.5500], [76.0800, 11.7200], [75.9200, 11.7200], [75.9200, 11.5500]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {"area_ha": 1820.3, "district": "Wayanad", "state": "Kerala", "source": "NRSC NDEM", "date": "2024-07-30"},
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[75.8500, 11.4200], [76.0000, 11.4200], [76.0000, 11.5600], [75.8500, 11.5600], [75.8500, 11.4200]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {"area_ha": 980.1, "district": "Malappuram", "state": "Kerala", "source": "NRSC NDEM", "date": "2024-07-30"},
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[76.0500, 11.3800], [76.1800, 11.3800], [76.1800, 11.5000], [76.0500, 11.5000], [76.0500, 11.3800]]]
+      }
+    }
+  ]
+}

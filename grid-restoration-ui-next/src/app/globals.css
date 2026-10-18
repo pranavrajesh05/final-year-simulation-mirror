@@ -1,0 +1,44 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap');
+
+/* Force light mode — override Tailwind v4 dark-mode media query */
+@media (prefers-color-scheme: dark) {
+  html { color-scheme: light; }
+}
+
+:root {
+  --bg: #FFFFFF;
+  --surface: #F3F4F6;
+  --surface-2: #E5E7EB;
+  --text: #111827;
+  --text-muted: #374151;
+  --text-faint: #6B7280;
+  --primary: #3B82F6;
+  --primary-dark: #1D4ED8;
+  --success: #10B981;
+  --warn: #F59E0B;
+  --danger: #EF4444;
+  --border: #E5E7EB;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Leaflet overrides for light mode */
+.leaflet-container { font-family: 'Outfit', sans-serif; }
+.leaflet-popup-content-wrapper { border-radius: 6px; box-shadow: none; border: 1px solid var(--border); }
+.leaflet-tooltip { border-radius: 4px; border: 1px solid var(--border); padding: 3px 8px; font-size: 11px; }
+
+/* ReactFlow overrides */
+.react-flow { background: var(--surface); }
+.react-flow__edge-path { stroke-width: 2; }
+.react-flow__controls { box-shadow: none; border: 1px solid var(--border); border-radius: 6px; }
+.react-flow__controls button { background: var(--bg); border-color: var(--border); color: var(--text); }
+.react-flow__minimap { border: 1px solid var(--border); border-radius: 6px; }

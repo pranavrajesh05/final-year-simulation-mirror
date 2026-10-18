@@ -1,0 +1,23 @@
+{
+  "event_id": "KERALA_ELOOR_2026_08_09",
+  "source": "kseb_pse",
+  "assets_total": 121,
+  "roles": {
+    "transmission_line": 57,
+    "sub_transmission_line": 23,
+    "distribution_line": 12,
+    "substation": 29
+  },
+  "exact_intersections": 5,
+  "scenario_eligible_assets": 4,
+  "eligible_asset_ids": [
+    "kseb_110kv_1EDNP_I",
+    "kseb_110kv_1EDCH",
+    "kseb_66kv_6ALNP",
+    "kseb_66kv_6EDNP"
+  ],
+  "corridor_groups": [],
+  "simulation_ready": false,
+  "kseb_feeders_in_bbox": 92,
+  "kseb_substations_in_bbox": 29
+}

@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "event_id": "tn_cyclone_michaung_2023",
+  "name": "Tamil Nadu — Cyclone Michaung Flooding — December 2023",
+  "region": "Tamil Nadu (Chennai, Nellore coastal belt)",
+  "bbox": [
+    79.8,
+    13.0,
+    80.5,
+    14.5
+  ],
+  "start": "2023-12-03",
+  "end": "2023-12-08",
+  "claim": "NRSC flood observations — Cyclone Michaung landfall inundation December 2023; exposure is not confirmed component failure.",
+  "nrsc_snapshots": [
+    {
+      "timestamp": "2023-12-04T10:30:00+05:30",
+      "path": "nrsc_01.geojson",
+      "features": 654,
+      "source": "https://ndem.nrsc.gov.in/geoserver_v3_50d/ndem50d/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=ndem50d%3Atnflood50dsc04122023_1030hrs&outputFormat=application%2Fjson"
+    },
+    {
+      "timestamp": "2023-12-05T18:00:00+05:30",
+      "path": "nrsc_02.geojson",
+      "features": 1023,
+      "source": "https://ndem.nrsc.gov.in/geoserver_v3_50d/ndem50d/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=ndem50d%3Atnflood50dsc05122023_1800hrs&outputFormat=application%2Fjson"
+    }
+  ],
+  "sentinel": {
+    "sentinel-1-grd": [],
+    "sentinel-2-l2a": [
+      {
+        "date": "2023-12-04",
+        "path": "sentinel-2-l2a_2023-12-04.png"
+      },
+      {
+        "date": "2023-12-06",
+        "path": "sentinel-2-l2a_2023-12-06.png"
+      }
+    ]
+  },
+  "simulation_ready": true,
+  "created_at": "2023-12-08T12:00:00+00:00",
+  "storage_policy": {
+    "max_acquisitions_per_collection": 6,
+    "image_size_px": 768,
+    "raw_sentinel_retained": false
+  }
+}

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "event_id": "kerala_nrsc_aug_2026",
-  "name": "Kerala NRSC flood \u2014 August 2026",
+  "name": "Kerala NRSC flood — August 2026",
   "region": "Kerala",
   "bbox": [
     75.71717094,
@@ -21,10 +21,48 @@
     }
   ],
   "sentinel": {
-    "sentinel-1-grd": [],
-    "sentinel-2-l2a": []
+    "sentinel-1-grd": [
+      {
+        "date": "2026-08-03",
+        "path": "sentinel-1-grd_2026-08-03.png"
+      },
+      {
+        "date": "2026-08-10",
+        "path": "sentinel-1-grd_2026-08-10.png"
+      },
+      {
+        "date": "2026-08-15",
+        "path": "sentinel-1-grd_2026-08-15.png"
+      }
+    ],
+    "sentinel-2-l2a": [
+      {
+        "date": "2026-08-03",
+        "path": "sentinel-2-l2a_2026-08-03.png"
+      },
+      {
+        "date": "2026-08-05",
+        "path": "sentinel-2-l2a_2026-08-05.png"
+      },
+      {
+        "date": "2026-08-08",
+        "path": "sentinel-2-l2a_2026-08-08.png"
+      },
+      {
+        "date": "2026-08-10",
+        "path": "sentinel-2-l2a_2026-08-10.png"
+      },
+      {
+        "date": "2026-08-13",
+        "path": "sentinel-2-l2a_2026-08-13.png"
+      },
+      {
+        "date": "2026-08-15",
+        "path": "sentinel-2-l2a_2026-08-15.png"
+      }
+    ]
   },
-  "simulation_ready": false,
+  "simulation_ready": true,
   "created_at": "2026-10-11T05:56:46.310698+00:00",
   "storage_policy": {
     "max_acquisitions_per_collection": 6,

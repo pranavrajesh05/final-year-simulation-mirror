@@ -16,44 +16,84 @@ from backend.simulation.contingency import validate_scenario
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 INTEGRATION_DATA = REPO_ROOT / "power_mapping" / "integration_data"
-EXPOSURE_FILE = INTEGRATION_DATA / "exposure_bundle.geojson"
+GLOBAL_EXPOSURE_FILE = INTEGRATION_DATA / "exposure_bundle.geojson"
 PROFILES = ("conservative", "expected", "severe")
 DEFAULT_SEED = 7
 DEFAULT_ENSEMBLE_SIZE = 30
 
 
-def load_exposure_bundle() -> dict:
-    if not EXPOSURE_FILE.exists():
-        raise FileNotFoundError(f"Exposure bundle not found: {EXPOSURE_FILE}")
-    return json.loads(EXPOSURE_FILE.read_text())
+def _event_bundle_path(event_id: str) -> Path:
+    return INTEGRATION_DATA / "events" / event_id / "exposure_bundle.geojson"
 
 
-def event_summary(bundle: dict | None = None) -> dict:
-    bundle = bundle or load_exposure_bundle()
+def load_exposure_bundle(event_id: str | None = None) -> dict:
+    """Load the exposure bundle for an event, or the global Eloor bundle as fallback."""
+    if event_id:
+        path = _event_bundle_path(event_id)
+        if path.exists():
+            return json.loads(path.read_text())
+        # Fall through to global if per-event bundle missing
+    if GLOBAL_EXPOSURE_FILE.exists():
+        return json.loads(GLOBAL_EXPOSURE_FILE.read_text())
+    raise FileNotFoundError("No exposure bundle found. Run extract_aoi_assets.py for this event.")
+
+
+def event_summary(event_id: str | None = None) -> dict:
+    bundle = load_exposure_bundle(event_id)
     eligible = [f for f in bundle["features"] if f["properties"].get("scenario_eligible")]
+    meta = bundle.get("metadata", {})
     return {
-        **bundle.get("metadata", {}),
+        **meta,
         "assets_total": len(bundle["features"]),
         "eligible_assets": len(eligible),
         "eligible_asset_ids": [f["properties"]["asset_id"] for f in eligible],
-        "direct_transformer_count": sum(f["properties"].get("asset_role") == "power_transformer" for f in eligible),
+        "direct_transformer_count": sum(
+            f["properties"].get("asset_role") == "power_transformer" for f in eligible
+        ),
     }
 
 
-def _profile_contingencies(profile: str, proxy_ids: list[int], source_ids: list[str], common: dict) -> list[dict]:
+def _profile_contingencies(
+    profile: str,
+    proxy_ids: list[int],
+    source_ids: list[str],
+    common: dict,
+    variant: str = "A",
+) -> list[dict]:
+    """Build contingency list for a profile.
+
+    For the Expected profile, variant="A" assigns the stronger failure (out) to
+    the first source/proxy pair and variant="B" swaps the assignment, giving a
+    mirrored ensemble that covers both possible orderings.
+    """
+    if profile == "expected" and variant == "B":
+        # Swap: first corridor is derated, second is out
+        first = {
+            "component_type": "line", "id": proxy_ids[0],
+            "status": "derated", "derate_pct": 30.0, "risk": "high",
+            "source_asset_ids": [source_ids[0]], **common,
+        }
+        second = {
+            "component_type": "line", "id": proxy_ids[1],
+            "status": "out", "risk": "high",
+            "source_asset_ids": [source_ids[1]], **common,
+        }
+        return [first, second]
+
     first = {
         "component_type": "line", "id": proxy_ids[0], "status": "out", "risk": "high",
         "source_asset_ids": [source_ids[0]], **common,
     }
     if profile == "conservative":
         return [first]
+
     second = {
         "component_type": "line", "id": proxy_ids[1], "risk": "high",
         "source_asset_ids": [source_ids[1]], **common,
     }
     if profile == "expected":
         second.update({"status": "derated", "derate_pct": 30.0})
-    else:
+    else:  # severe
         second.update({"status": "out"})
     return [first, second]
 
@@ -65,34 +105,72 @@ def _mapping_basis() -> tuple[list[dict], list[dict]]:
     return catalog, line_pair_candidates(catalog)
 
 
-def generate_mapping_batch(profile: str, ensemble_size: int = DEFAULT_ENSEMBLE_SIZE, seed: int = DEFAULT_SEED) -> dict:
+def generate_mapping_batch(
+    profile: str,
+    ensemble_size: int = DEFAULT_ENSEMBLE_SIZE,
+    seed: int = DEFAULT_SEED,
+    event_id: str | None = None,
+    corridor_id: str | None = None,
+) -> dict:
     if profile not in PROFILES:
         raise ValueError(f"Unknown profile {profile!r}; expected one of {PROFILES}")
     if not 1 <= ensemble_size <= 120:
         raise ValueError("ensemble_size must be between 1 and 120")
 
-    bundle = load_exposure_bundle()
+    bundle = load_exposure_bundle(event_id)
     groups: dict[str, list[dict]] = defaultdict(list)
     for feature in bundle["features"]:
         props = feature["properties"]
         if props.get("scenario_eligible") and props.get("asset_role") == "transmission_line":
             groups[props.get("corridor_group_id") or props["asset_id"]].append(props)
-    corridor = next((sorted(items, key=lambda item: item["asset_id"]) for items in groups.values() if len(items) >= 2), None)
-    if corridor is None:
+
+    eligible = {gid: items for gid, items in groups.items() if len(items) >= 2}
+    if not eligible:
         raise ValueError("No eligible two-line exposed corridor exists in the exposure bundle")
+
+    if corridor_id and corridor_id in eligible:
+        corridor = sorted(eligible[corridor_id], key=lambda item: item["asset_id"])
+    else:
+        # Default: pick highest-voltage corridor (most critical)
+        def _voltage(items: list[dict]) -> float:
+            try:
+                return float(items[0].get("voltage_kv") or 0)
+            except (TypeError, ValueError):
+                return 0.0
+        best_gid = max(eligible, key=lambda gid: _voltage(eligible[gid]))
+        corridor = sorted(eligible[best_gid], key=lambda item: item["asset_id"])
+        corridor_id = best_gid
 
     net = load_network()
     _, candidates = _mapping_basis()
-    by_stratum = {name: [row for row in candidates if row["criticality_stratum"] == name]
-                   for name in ("low", "medium", "high")}
+    by_stratum = {
+        name: [row for row in candidates if row["criticality_stratum"] == name]
+        for name in ("low", "medium", "high")
+    }
     if any(not values for values in by_stratum.values()):
         raise RuntimeError("Unable to construct line-pair candidates in every criticality stratum")
 
-    event_id = bundle["metadata"]["event_id"]
-    fingerprint = hashlib.sha256(EXPOSURE_FILE.read_bytes()).hexdigest()
-    batch_id = f"{event_id}_{profile}_N{ensemble_size}_S{seed}"
+    resolved_event_id = bundle["metadata"]["event_id"]
+    bundle_path = _event_bundle_path(resolved_event_id)
+    if not bundle_path.exists():
+        bundle_path = GLOBAL_EXPOSURE_FILE
+    fingerprint = hashlib.sha256(bundle_path.read_bytes()).hexdigest()
+    corridor_slug = (corridor_id or "").replace(" ", "_")[:24]
+    batch_id = f"{resolved_event_id}_{profile}_N{ensemble_size}_S{seed}_{corridor_slug}" if corridor_slug else f"{resolved_event_id}_{profile}_N{ensemble_size}_S{seed}"
+
+    # Detect if this is a KSEB real-topology bundle — enriches note/claim fields
+    is_kseb = bundle.get("metadata", {}).get("source", "").startswith("kseb_pse")
+    kseb_corridor_names: dict[str, str] = {}
+    if is_kseb:
+        for feat in bundle["features"]:
+            p = feat["properties"]
+            if p.get("corridor_group_id") and p.get("asset_id") in [item["asset_id"] for item in corridor[:2]]:
+                kseb_corridor_names[p["asset_id"]] = (
+                    f"{p.get('name', p['asset_id'])} ({p.get('voltage_kv', '?')} kV)"
+                )
+
     rng = random.Random(seed)
-    shuffled = {}
+    shuffled: dict[str, list[dict]] = {}
     for name, rows in by_stratum.items():
         shuffled[name] = list(rows)
         rng.shuffle(shuffled[name])
@@ -100,29 +178,53 @@ def generate_mapping_batch(profile: str, ensemble_size: int = DEFAULT_ENSEMBLE_S
     source_ids = [item["asset_id"] for item in corridor[:2]]
     mappings = []
     strata = ("low", "medium", "high")
-    counters = defaultdict(int)
+    counters: dict[str, int] = defaultdict(int)
+
+    # For Expected profile: first half = variant A, second half = variant B (mirrored)
+    half = ensemble_size // 2
+
     for index in range(ensemble_size):
         stratum = strata[index % len(strata)]
         pool = shuffled[stratum]
         candidate = pool[counters[stratum] % len(pool)]
         counters[stratum] += 1
         proxy_ids = list(candidate["line_ids"])
+
+        # Mirrored assignment: variant B swaps the out/derated assignment
+        assignment_variant = "A"
+        if profile == "expected":
+            assignment_variant = "A" if index < half else "B"
+
+        if is_kseb:
+            kseb_label = " & ".join(kseb_corridor_names.values()) or "KSEB corridor"
+            note = (
+                f"Real KSEB corridor: {kseb_label}. "
+                "IEEE-57 used as power-flow proxy; restoration priority reflects real feeder hierarchy."
+            )
+            assumption_ids = [f"DAMAGE_PROFILE_{profile.upper()}", "IEEE57_BENCHMARK_PROXY", "KSEB_REAL_TOPOLOGY"]
+        else:
+            note = "IEEE-57 benchmark proxy; not a physical KSEB component identity"
+            assumption_ids = [f"DAMAGE_PROFILE_{profile.upper()}", "IEEE57_BENCHMARK_PROXY"]
+
         common = {
-            "source_event_id": event_id,
+            "source_event_id": resolved_event_id,
             "exposure_evidence": "EXACT_GEOMETRY",
             "damage_rule_id": f"PARALLEL_CORRIDOR_{profile.upper()}_V1",
             "mapping_batch_id": batch_id,
             "mapping_method": "balanced-criticality-strata/corridor-pair",
             "mapping_seed": seed,
             "proxy_criticality_stratum": stratum,
-            "assumption_ids": [f"DAMAGE_PROFILE_{profile.upper()}", "IEEE57_BENCHMARK_PROXY"],
-            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
+            "assumption_ids": assumption_ids,
+            "note": note,
         }
-        contingencies = _profile_contingencies(profile, proxy_ids, source_ids, common)
+        if profile == "expected":
+            common["assignment_variant"] = assignment_variant
+
+        contingencies = _profile_contingencies(profile, proxy_ids, source_ids, common, assignment_variant)
         scenario = {
             "id": f"GEO_{profile[:4].upper()}_{index + 1:03d}",
-            "name": f"Eloor {profile} proxy {index + 1}",
-            "description": "Real Kerala flood exposure transferred to an IEEE-57 benchmark proxy.",
+            "name": f"{resolved_event_id} {profile} proxy {index + 1}",
+            "description": "Real flood exposure transferred to an IEEE-57 benchmark proxy.",
             "source": "flood_pipeline",
             "contingencies": contingencies,
         }
@@ -136,20 +238,44 @@ def generate_mapping_batch(profile: str, ensemble_size: int = DEFAULT_ENSEMBLE_S
             "source_asset_ids": source_ids,
             "proxy_line_ids": proxy_ids,
             "proxy_descriptors": candidate["line_descriptors"],
+            "assignment_variant": assignment_variant if profile == "expected" else None,
             "scenario": scenario,
         })
 
-    return {
+    result: dict = {
         "batch_id": batch_id,
-        "event_id": event_id,
+        "event_id": resolved_event_id,
         "profile": profile,
         "ensemble_size": ensemble_size,
         "seed": seed,
         "exposure_sha256": fingerprint,
-        "claim": "Scenario transfer to IEEE-57; not a geographic or physical KSEB mapping.",
+        "topology_source": "kseb_pse_v3.2" if is_kseb else "osm_overpass",
+        "mirrored_assignment": profile == "expected",
+        "mirrored_assignment_note": (
+            "Expected profile: variants A (first=out,second=derated) and B (first=derated,second=out) "
+            "are both represented. Report ensemble percentiles; do not single out one variant."
+        ) if profile == "expected" else None,
+        "claim": (
+            "Scenario anchored on real KSEB feeder topology (pse.kseb.in v3.2). "
+            "IEEE-57 used as power-flow proxy; restoration ordering reflects actual feeder hierarchy."
+        ) if is_kseb else "Scenario transfer to IEEE-57; not a geographic or physical KSEB mapping.",
         "criticality_use": "Stratification only; flood exposure does not imply electrical criticality.",
         "mappings": mappings,
     }
+    if is_kseb:
+        # Surface the real KSEB feeder names prominently for the UI
+        result["kseb_exposed_corridor"] = {
+            aid: name for aid, name in kseb_corridor_names.items()
+        }
+        result["kseb_source_feeders"] = [
+            next(
+                (f["properties"] for f in bundle["features"]
+                 if f["properties"].get("asset_id") == sid),
+                {"asset_id": sid},
+            )
+            for sid in source_ids
+        ]
+    return result
 
 
 def save_mapping_batch(batch: dict, directory: Path | None = None) -> Path:

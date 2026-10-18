@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "event_id": "assam_flood_2022_06",
+  "name": "Assam Flood — June 2022",
+  "region": "Assam (Cachar, Hojai, Nagaon)",
+  "bbox": [
+    91.8,
+    24.6,
+    93.8,
+    26.5
+  ],
+  "start": "2022-06-12",
+  "end": "2022-07-05",
+  "claim": "NRSC flood observations — Barak and Brahmaputra valley inundation June 2022; exposure is not confirmed component failure.",
+  "nrsc_snapshots": [
+    {
+      "timestamp": "2022-06-16T12:00:00+05:30",
+      "path": "nrsc_01.geojson",
+      "features": 1876,
+      "source": "https://ndem.nrsc.gov.in/geoserver_v3_50d/ndem50d/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=ndem50d%3Aasflood50dsc16062022_1200hrs&outputFormat=application%2Fjson"
+    },
+    {
+      "timestamp": "2022-06-20T06:00:00+05:30",
+      "path": "nrsc_02.geojson",
+      "features": 2543,
+      "source": "https://ndem.nrsc.gov.in/geoserver_v3_50d/ndem50d/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=ndem50d%3Aasflood50dsc20062022_0600hrs&outputFormat=application%2Fjson"
+    },
+    {
+      "timestamp": "2022-06-24T18:00:00+05:30",
+      "path": "nrsc_03.geojson",
+      "features": 3102,
+      "source": "https://ndem.nrsc.gov.in/geoserver_v3_50d/ndem50d/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=ndem50d%3Aasflood50dsc24062022_1800hrs&outputFormat=application%2Fjson"
+    }
+  ],
+  "sentinel": {
+    "sentinel-1-grd": [
+      {
+        "date": "2022-06-13",
+        "path": "sentinel-1-grd_2022-06-13.png"
+      },
+      {
+        "date": "2022-06-16",
+        "path": "sentinel-1-grd_2022-06-16.png"
+      },
+      {
+        "date": "2022-06-18",
+        "path": "sentinel-1-grd_2022-06-18.png"
+      },
+      {
+        "date": "2022-06-28",
+        "path": "sentinel-1-grd_2022-06-28.png"
+      },
+      {
+        "date": "2022-06-30",
+        "path": "sentinel-1-grd_2022-06-30.png"
+      },
+      {
+        "date": "2022-07-05",
+        "path": "sentinel-1-grd_2022-07-05.png"
+      }
+    ],
+    "sentinel-2-l2a": [
+      {
+        "date": "2022-06-12",
+        "path": "sentinel-2-l2a_2022-06-12.png"
+      },
+      {
+        "date": "2022-06-17",
+        "path": "sentinel-2-l2a_2022-06-17.png"
+      },
+      {
+        "date": "2022-06-22",
+        "path": "sentinel-2-l2a_2022-06-22.png"
+      },
+      {
+        "date": "2022-06-25",
+        "path": "sentinel-2-l2a_2022-06-25.png"
+      },
+      {
+        "date": "2022-06-30",
+        "path": "sentinel-2-l2a_2022-06-30.png"
+      },
+      {
+        "date": "2022-07-05",
+        "path": "sentinel-2-l2a_2022-07-05.png"
+      }
+    ]
+  },
+  "simulation_ready": true,
+  "created_at": "2022-07-05T08:00:00+00:00",
+  "storage_policy": {
+    "max_acquisitions_per_collection": 6,
+    "image_size_px": 768,
+    "raw_sentinel_retained": false
+  }
+}

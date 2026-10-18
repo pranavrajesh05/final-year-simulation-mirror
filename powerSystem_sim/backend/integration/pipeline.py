@@ -69,8 +69,15 @@ def _percentiles(rows: list[dict]) -> dict:
     return result
 
 
-def run_ensemble(profile: str, ensemble_size: int = 30, seed: int = 7, policy: str = "hybrid_ml") -> dict:
-    batch = generate_mapping_batch(profile, ensemble_size, seed)
+def run_ensemble(
+    profile: str,
+    event_id: str | None = None,
+    ensemble_size: int = 30,
+    seed: int = 7,
+    policy: str = "hybrid_ml",
+    corridor_id: str | None = None,
+) -> dict:
+    batch = generate_mapping_batch(profile, ensemble_size, seed, event_id=event_id, corridor_id=corridor_id)
     batch_path = save_mapping_batch(batch)
     rows = []
     for mapping in batch["mappings"]:
