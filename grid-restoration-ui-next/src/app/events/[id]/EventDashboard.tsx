@@ -225,7 +225,8 @@ export default function EventDashboard({ eventId, event, summary, network }: Pro
     if (!mapping) return;
     setBusy(true); setError(null);
     try {
-      const r = await runCustomScenario(mapping.scenario);
+      const floodSubs = batch?.flood_exposed_substations ?? [];
+      const r = await runCustomScenario(mapping.scenario, floodSubs);
       setSimResult(r); setRecoveryIdx(0); setPlaying(false);
     } catch (e) { setError(e instanceof Error ? e.message : String(e)); }
     finally { setBusy(false); }
@@ -376,17 +377,15 @@ export default function EventDashboard({ eventId, event, summary, network }: Pro
                   </div>
                 );
               }
-              const byRole: Record<string, typeof features> = {};
-              for (const f of features) {
-                const role = String(f.properties?.asset_role ?? "other");
-                (byRole[role] ??= []).push(f);
-              }
               const floodExposed = features.filter((f) => f.properties?.flood_exposed);
               const corridorGroups: Record<string, typeof features> = {};
               for (const f of features) {
                 const gid = String(f.properties?.corridor_group_id ?? "");
                 if (gid) (corridorGroups[gid] ??= []).push(f);
               }
+              const substationRoles = new Set(["substation", "generating_station", "power_transformer"]);
+              const floodSubstations = floodExposed.filter((f) => substationRoles.has(String(f.properties?.asset_role ?? "")));
+              const floodLines = floodExposed.filter((f) => !substationRoles.has(String(f.properties?.asset_role ?? "")));
               const voltageColor: Record<string, string> = {
                 "400": "#DC2626", "320": "#EA580C", "220": "#D97706", "110": "#16A34A", "66": "#2563EB", "33": "#7C3AED",
               };
@@ -394,18 +393,19 @@ export default function EventDashboard({ eventId, event, summary, network }: Pro
                 <div>
                   {/* Corridor highlight */}
                   {Object.keys(corridorGroups).length > 0 && (
-                    <div style={{ background: "#FEF3C7", border: "1.5px solid #F59E0B", borderRadius: 8, padding: "12px 16px", marginBottom: 16 }}>
-                      <div style={{ fontSize: 11, fontWeight: 700, color: "#92400E", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 8 }}>
+                    <div style={{ background: "#FEF3C7", border: "1.5px solid #F59E0B", borderRadius: 8, padding: "10px 14px", marginBottom: 12 }}>
+                      <div style={{ fontSize: 10, fontWeight: 700, color: "#92400E", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 6 }}>
                         ⚡ Parallel Corridor Detected — Simulation Ready
                       </div>
                       {Object.entries(corridorGroups).map(([gid, members]) => (
-                        <div key={gid} style={{ marginBottom: 8 }}>
-                          <div style={{ fontSize: 11, color: "#78350F", fontFamily: "monospace", marginBottom: 4 }}>{gid}</div>
-                          <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+                        <div key={gid} style={{ marginBottom: 6 }}>
+                          <div style={{ fontSize: 10, color: "#78350F", fontFamily: "monospace", marginBottom: 4 }}>{gid}</div>
+                          <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
                             {members.map((m) => (
-                              <div key={String(m.properties?.asset_id)} onClick={() => setZoomAssetId(String(m.properties?.asset_id))} style={{ background: "#FFFFFF", border: `2px solid ${voltageColor[String(m.properties?.voltage_kv ?? "")] ?? "#6B7280"}`, borderRadius: 6, padding: "6px 10px", cursor: "pointer" }}>
-                                <div style={{ fontWeight: 700, fontSize: 13 }}>{String(m.properties?.name ?? m.properties?.asset_id)}</div>
-                                <div style={{ fontSize: 11, color: "var(--text-faint)" }}>
+                              <div key={String(m.properties?.asset_id)} onClick={() => setZoomAssetId(String(m.properties?.asset_id))}
+                                style={{ background: "#FFFFFF", border: `2px solid ${voltageColor[String(m.properties?.voltage_kv ?? "")] ?? "#6B7280"}`, borderRadius: 6, padding: "5px 8px", cursor: "pointer" }}>
+                                <div style={{ fontWeight: 700, fontSize: 12 }}>{String(m.properties?.name ?? m.properties?.asset_id)}</div>
+                                <div style={{ fontSize: 10, color: "var(--text-faint)" }}>
                                   <span style={{ color: voltageColor[String(m.properties?.voltage_kv ?? "")] ?? "#6B7280", fontWeight: 700 }}>{String(m.properties?.voltage_kv)} kV</span>
                                   {" · "}{String(m.properties?.feeder_code ?? "")}
                                   {m.properties?.length_km ? ` · ${Number(m.properties.length_km).toFixed(1)} km` : ""}
@@ -417,35 +417,63 @@ export default function EventDashboard({ eventId, event, summary, network }: Pro
                       ))}
                     </div>
                   )}
-                  {/* Flood-exposed asset inventory */}
-                  <div style={{ fontSize: 10, color: "var(--text-faint)", marginBottom: 8 }}>
-                    Click any feeder card to zoom the map to that line ↑
-                  </div>
-                  <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))", gap: 8, marginBottom: 16 }}>
-                    {floodExposed.map((f) => {
-                      const role = String(f.properties?.asset_role ?? "other");
-                      const vkv = String(f.properties?.voltage_kv ?? "");
-                      const inCorridor = Boolean(f.properties?.corridor_group_id);
-                      return (
-                        <div key={String(f.properties?.asset_id)} onClick={() => setZoomAssetId(String(f.properties?.asset_id))} style={{ background: inCorridor ? "#FFFBEB" : "#F9FAFB", border: `1.5px solid ${inCorridor ? "#F59E0B" : "var(--border)"}`, borderRadius: 6, padding: "8px 10px", cursor: "pointer" }}>
-                          <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 2 }}>
-                            <div style={{ width: 8, height: 8, borderRadius: "50%", background: voltageColor[vkv] ?? "#9CA3AF", flexShrink: 0, marginTop: 3 }} />
-                            <div style={{ fontWeight: 600, fontSize: 12 }}>{String(f.properties?.name ?? f.properties?.asset_id)}</div>
-                          </div>
-                          <div style={{ fontSize: 10, color: "var(--text-faint)", paddingLeft: 14 }}>
-                            {vkv && <span style={{ color: voltageColor[vkv] ?? "#6B7280", fontWeight: 700 }}>{vkv} kV</span>}
-                            {" · "}{role.replace(/_/g, " ")}
-                            {inCorridor && <span style={{ color: "#D97706", fontWeight: 700 }}> · corridor</span>}
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
+                  {/* ── Flood-exposed Substations — highlighted prominently ── */}
+                  {floodSubstations.length > 0 && (
+                    <div style={{ marginBottom: 12 }}>
+                      <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 6 }}>
+                        <span style={{ fontSize: 11, fontWeight: 700, color: "#DC2626", textTransform: "uppercase", letterSpacing: "0.06em" }}>⚠ Flood-exposed Substations ({floodSubstations.length})</span>
+                        <span style={{ fontSize: 10, color: "var(--text-faint)" }}>— require inspection & re-energisation before restoration</span>
+                      </div>
+                      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(160px, 1fr))", gap: 6 }}>
+                        {floodSubstations.map((f) => {
+                          const vkv = String(f.properties?.voltage_kv ?? "");
+                          const role = String(f.properties?.asset_role ?? "substation");
+                          const color = voltageColor[vkv] ?? "#DC2626";
+                          return (
+                            <div key={String(f.properties?.asset_id)} onClick={() => setZoomAssetId(String(f.properties?.asset_id))}
+                              style={{ background: "#FFF1F2", border: `1.5px solid ${color}55`, borderLeft: `4px solid ${color}`, borderRadius: 6, padding: "7px 10px", cursor: "pointer" }}>
+                              <div style={{ display: "flex", alignItems: "center", gap: 5, marginBottom: 2 }}>
+                                <div style={{ width: 7, height: 7, borderRadius: "50%", background: color, flexShrink: 0 }} />
+                                <div style={{ fontWeight: 700, fontSize: 11, lineHeight: 1.2 }}>{String(f.properties?.name ?? f.properties?.asset_id)}</div>
+                              </div>
+                              <div style={{ fontSize: 10, color, fontWeight: 700, paddingLeft: 12 }}>{vkv} kV</div>
+                              <div style={{ fontSize: 9, color: "var(--text-faint)", paddingLeft: 12 }}>{role.replace(/_/g, " ")}</div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+                  {/* ── Flood-exposed Transmission Lines ── */}
+                  {floodLines.length > 0 && (
+                    <div style={{ marginBottom: 10 }}>
+                      <div style={{ fontSize: 10, fontWeight: 700, color: "var(--text-faint)", textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 6 }}>
+                        Flood-exposed Lines ({floodLines.length}) — click to zoom map
+                      </div>
+                      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(180px, 1fr))", gap: 5 }}>
+                        {floodLines.map((f) => {
+                          const vkv = String(f.properties?.voltage_kv ?? "");
+                          const inCorridor = Boolean(f.properties?.corridor_group_id);
+                          const color = voltageColor[vkv] ?? "#9CA3AF";
+                          return (
+                            <div key={String(f.properties?.asset_id)} onClick={() => setZoomAssetId(String(f.properties?.asset_id))}
+                              style={{ background: inCorridor ? "#FFFBEB" : "#F9FAFB", border: `1px solid ${inCorridor ? "#F59E0B" : "var(--border)"}`, borderLeft: `3px solid ${color}`, borderRadius: 5, padding: "5px 8px", cursor: "pointer" }}>
+                              <div style={{ fontWeight: 600, fontSize: 11, lineHeight: 1.2, marginBottom: 1 }}>{String(f.properties?.name ?? f.properties?.asset_id)}</div>
+                              <div style={{ fontSize: 9, color: "var(--text-faint)" }}>
+                                <span style={{ color, fontWeight: 700 }}>{vkv} kV</span>
+                                {inCorridor && <span style={{ color: "#D97706", fontWeight: 700 }}> · corridor</span>}
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
                   {/* Voltage legend */}
-                  <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
+                  <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 4 }}>
                     {Object.entries(voltageColor).map(([kv, color]) => (
-                      <div key={kv} style={{ display: "flex", alignItems: "center", gap: 4, fontSize: 11, color: "var(--text-muted)" }}>
-                        <div style={{ width: 10, height: 10, borderRadius: "50%", background: color, flexShrink: 0 }} />
+                      <div key={kv} style={{ display: "flex", alignItems: "center", gap: 3, fontSize: 10, color: "var(--text-muted)" }}>
+                        <div style={{ width: 8, height: 8, borderRadius: "50%", background: color, flexShrink: 0 }} />
                         {kv} kV
                       </div>
                     ))}
@@ -659,6 +687,7 @@ export default function EventDashboard({ eventId, event, summary, network }: Pro
                   batch={batch}
                   currentStep={recoveryIdx}
                   totalSteps={recoveryStages.length}
+                  substations={batch?.flood_exposed_substations ?? []}
                 />
               </div>
             </div>

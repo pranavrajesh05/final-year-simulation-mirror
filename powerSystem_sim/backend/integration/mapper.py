@@ -275,6 +275,21 @@ def generate_mapping_batch(
             )
             for sid in source_ids
         ]
+        # Collect flood-exposed substations for the restoration plan and UI
+        substation_roles = {"substation", "generating_station", "power_transformer"}
+        flood_substations = []
+        for feat in bundle["features"]:
+            p = feat["properties"]
+            role = p.get("asset_role", "")
+            if p.get("flood_exposed") and role in substation_roles:
+                flood_substations.append({
+                    "asset_id": p.get("asset_id", ""),
+                    "name": p.get("name", p.get("asset_id", "")),
+                    "asset_role": role,
+                    "voltage_kv": p.get("voltage_kv"),
+                    "feeder_code": p.get("feeder_code"),
+                })
+        result["flood_exposed_substations"] = flood_substations
     return result
 
 

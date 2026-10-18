@@ -60,12 +60,21 @@ class Contingency(BaseModel):
     assumption_ids: list[str] = Field(default_factory=list)
 
 
+class SubstationMeta(BaseModel):
+    asset_id: str
+    name: str
+    asset_role: str = "substation"
+    voltage_kv: float | None = None
+    feeder_code: str | None = None
+
+
 class ScenarioIn(BaseModel):
     id: str = Field(default="CUSTOM", pattern=r"^[A-Za-z0-9_-]{1,40}$")
     name: str = "Custom scenario"
     description: str = ""
     source: str = "flood_pipeline"
     contingencies: list[Contingency]
+    flood_substations: list[SubstationMeta] = Field(default_factory=list)
 
 
 class MappingIn(BaseModel):
@@ -382,9 +391,70 @@ def results(sid: str, refresh: bool = Query(False)):
     return result
 
 
+def _substation_repair_h(voltage_kv: float | None) -> float:
+    """Estimate field restoration hours for a substation by voltage level."""
+    if voltage_kv and voltage_kv >= 220:
+        return 12.0   # Major HV substation — inspection, drying, insulation test
+    if voltage_kv and voltage_kv >= 110:
+        return 8.0
+    if voltage_kv and voltage_kv >= 66:
+        return 6.0
+    return 4.0        # 33 kV / LV substation
+
+
+def _inject_substation_steps(result: dict, substations: list[dict]) -> dict:
+    """Prepend flood-exposed substation restoration steps to every plan in the result."""
+    if not substations:
+        return result
+    plans = result.get("plans") or {}
+    for plan_key, plan in plans.items():
+        steps = list(plan.get("steps") or [])
+        # Sort substations: highest voltage first (most critical)
+        subs = sorted(substations, key=lambda s: -(s.get("voltage_kv") or 0))
+        base_step = 0
+        t_cursor = 0.0
+        injected = []
+        for i, sub in enumerate(subs):
+            duration = _substation_repair_h(sub.get("voltage_kv"))
+            t_end = round(t_cursor + duration, 2)
+            role = sub.get("asset_role", "substation").replace("_", " ")
+            vkv = sub.get("voltage_kv")
+            label = f"Restore {sub['name']}" + (f" ({int(vkv)} kV {role})" if vkv else f" ({role})")
+            injected.append({
+                "step": base_step + i + 1,
+                "kind": "reenergize_substation",
+                "action": {
+                    "kind": "reenergize_substation",
+                    "element_type": "substation_kseb",
+                    "element_id": sub["asset_id"],
+                    "key": f"substation_kseb_{sub['asset_id']}",
+                    "label": label,
+                    "duration_h": duration,
+                },
+                "t_end_h": t_end,
+                "rationale": f"Flood-exposed KSEB {role} — inspect, dry, test insulation before re-energising.",
+                "delta": {"served_mw": 0, "energized_buses": 0},
+                "state": plan.get("steps", [{}])[0].get("state") if steps else plan.get("final_state"),
+                "snapshot": None,
+            })
+            t_cursor = t_end
+        # Renumber original steps and shift their t_end_h
+        offset_steps = []
+        for orig in steps:
+            s = dict(orig)
+            s["step"] = s.get("step", 0) + len(subs)
+            if s.get("t_end_h") is not None:
+                s["t_end_h"] = round(s["t_end_h"] + t_cursor, 2)
+            offset_steps.append(s)
+        plan["steps"] = injected + offset_steps
+    result["plans"] = plans
+    return result
+
+
 @app.post("/scenarios/custom")
 def custom(body: ScenarioIn):
-    scenario = body.model_dump(exclude_none=True)
+    flood_substations = [s.model_dump(exclude_none=True) for s in body.flood_substations]
+    scenario = body.model_dump(exclude_none=True, exclude={"flood_substations"})
     errors = validate_scenario(load_network(), scenario)
     if errors:
         raise HTTPException(422, "; ".join(errors))
@@ -392,6 +462,7 @@ def custom(body: ScenarioIn):
     with _lock:
         result = run_scenario(scenario)
         save_scenario(result)
+    result = _inject_substation_steps(result, flood_substations)
     return result
 
 

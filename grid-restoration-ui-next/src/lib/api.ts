@@ -104,6 +104,14 @@ export interface KsebFeederMeta {
   owner?: string;
 }
 
+export interface FloodSubstation {
+  asset_id: string;
+  name: string;
+  asset_role: string;
+  voltage_kv?: number;
+  feeder_code?: string;
+}
+
 export interface MappingBatch {
   batch_id: string;
   event_id: string;
@@ -116,6 +124,7 @@ export interface MappingBatch {
   claim: string;
   kseb_source_feeders?: KsebFeederMeta[];
   kseb_exposed_corridor?: Record<string, string>;
+  flood_exposed_substations?: FloodSubstation[];
   mappings: Mapping[];
 }
 
@@ -334,8 +343,8 @@ export const runEnsemble = (
     corridor_id: corridorId ?? null,
   });
 
-export const runCustomScenario = (scenario: Scenario) =>
-  post<SimulationResult>("/scenarios/custom", scenario);
+export const runCustomScenario = (scenario: Scenario, floodSubstations?: FloodSubstation[]) =>
+  post<SimulationResult>("/scenarios/custom", { ...scenario, flood_substations: floodSubstations ?? [] });
 
 export const extractAssets = (eventId: string) =>
   post<Record<string, unknown>>(`/integration/events/${eventId}/extract-assets`, {});

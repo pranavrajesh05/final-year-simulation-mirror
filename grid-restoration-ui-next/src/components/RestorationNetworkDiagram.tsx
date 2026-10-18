@@ -11,7 +11,7 @@
  */
 
 import React, { useMemo } from "react";
-import type { GeoFeatureCollection, NetworkSnapshot, MappingBatch } from "@/lib/api";
+import type { GeoFeatureCollection, NetworkSnapshot, MappingBatch, FloodSubstation } from "@/lib/api";
 
 interface Props {
   exposure: GeoFeatureCollection;
@@ -19,6 +19,7 @@ interface Props {
   batch: MappingBatch | null;
   currentStep?: number;
   totalSteps?: number;
+  substations?: FloodSubstation[];
 }
 
 const VOLTAGE_COLOR: Record<string, string> = {
@@ -42,7 +43,7 @@ function lineStatus(
 const STATUS_COLOR = { out: "#EF4444", high: "#F59E0B", active: "#10B981", unknown: "#9CA3AF" };
 const STATUS_LABEL = { out: "OUT", high: "HIGH LOAD", active: "ACTIVE", unknown: "—" };
 
-export default function RestorationNetworkDiagram({ exposure, snapshot, batch, currentStep, totalSteps }: Props) {
+export default function RestorationNetworkDiagram({ exposure, snapshot, batch, currentStep, totalSteps, substations = [] }: Props) {
   // Extract only the corridor lines from the current mapping
   const corridorLines = useMemo(() => {
     if (!batch?.mappings?.length) return [];
@@ -84,6 +85,11 @@ export default function RestorationNetworkDiagram({ exposure, snapshot, batch, c
 
   // Determine unique endpoints (from/to bus IDs)
   const allBuses = new Set(corridorLines.flatMap((l) => [l.fromBus, l.toBus].filter(Boolean)));
+
+  const sortedSubs = useMemo(
+    () => [...substations].sort((a, b) => (b.voltage_kv ?? 0) - (a.voltage_kv ?? 0)),
+    [substations],
+  );
 
   return (
     <div style={{ position: "relative" }}>
@@ -155,6 +161,35 @@ export default function RestorationNetworkDiagram({ exposure, snapshot, batch, c
           </g>
         ))}
       </svg>
+      {/* Flood-exposed substations panel */}
+      {sortedSubs.length > 0 && (
+        <div style={{ marginTop: 10 }}>
+          <div style={{ fontSize: 10, fontWeight: 700, color: "#DC2626", textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 5 }}>
+            ⚠ Flood-exposed Substations ({sortedSubs.length}) — require restoration
+          </div>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 5 }}>
+            {sortedSubs.map((sub) => {
+              const vkv = String(sub.voltage_kv ?? "");
+              const color = VOLTAGE_COLOR[vkv] ?? "#DC2626";
+              const isRestored = currentStep !== undefined && currentStep > 0;
+              return (
+                <div key={sub.asset_id} style={{
+                  background: isRestored ? "#F0FDF4" : "#FFF1F2",
+                  border: `1.5px solid ${color}44`,
+                  borderLeft: `3px solid ${isRestored ? "#10B981" : color}`,
+                  borderRadius: 5, padding: "4px 8px",
+                }}>
+                  <div style={{ fontSize: 10, fontWeight: 700, color: "var(--text, #111)" }}>{sub.name}</div>
+                  <div style={{ fontSize: 9, color }}>
+                    {vkv} kV · {sub.asset_role.replace(/_/g, " ")}
+                    {isRestored ? <span style={{ color: "#10B981", fontWeight: 700 }}> ✓</span> : <span style={{ color: "#EF4444" }}> ⚠ flooded</span>}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
     </div>
   );
 }
