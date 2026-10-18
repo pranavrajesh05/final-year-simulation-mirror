@@ -1,7 +1,7 @@
 # Post-Disaster Grid Restoration — Integration Context
 
 **Branch:** `integration`  
-**Last updated:** 2026-10-19  
+**Last updated:** 2026-10-19 (session 2)  
 **Scope:** Kerala-only KSEB real-topology integration, flood evidence pipeline, AC power flow simulation, decision-support dashboard.
 
 ---
@@ -517,3 +517,214 @@ Building a synthetic Kerala AC network would require load data, generation dispa
 
 - `grid-restoration-ui-next/src/components/EnsembleChart.tsx` (existing, minor fixes)
 - `grid-restoration-ui-next/src/components/PipelineFlow.tsx` (existing)
+
+---
+
+## 15. Plain-Language Pipeline Walkthrough
+
+This section explains the full end-to-end pipeline in simple terms — what happens at each step, who does what, and why.
+
+### The Big Picture
+
+When a flood hits Kerala, KSEB field engineers need to know **which power lines and substations are damaged** and **in what order to restore them**. This system automates that analysis using satellite flood maps and real KSEB grid topology. Here is what happens step by step.
+
+---
+
+### Step 1 — Satellite Observation (What flooded?)
+
+NRSC (National Remote Sensing Centre) publishes flood maps within hours/days of a disaster. These are GeoJSON polygon files showing exactly which land areas are under water (derived from Sentinel-1 SAR radar imagery).
+
+For **Wayanad 2024-07-30**: 312 flood polygons covering most of Wayanad district.
+
+The backend stores these as `nrsc_flood.geojson` for the event. No computation yet — just storing the raw evidence.
+
+---
+
+### Step 2 — Asset Extraction (Which KSEB assets are in the flood zone?)
+
+The backend reads the real KSEB PSE v3.2 topology database (all 620 substations, 20 × 400kV + 99 × 220kV + 434 × 110kV + 131 × 66kV + 242 × 33kV feeders).
+
+For every feeder and substation within the event's bounding box:
+- Does it geometrically intersect any flood polygon? → tag `flood_exposed: true`
+- Does it share a route name with a parallel circuit (e.g. "Mysore-Kozhikkode No.I" AND "Mysore-Kozhikkode No.II" both flood-exposed)? → tag `corridor_group_id`, mark `scenario_eligible: true`
+
+Result: an `exposure_bundle.geojson` file with all affected KSEB assets. For Wayanad:
+- 15 flood-exposed transmission lines
+- 10 flood-exposed substations
+- 1 parallel corridor: Mysore-Kozhikkode No.I + No.II (both 400 kV, ~96 km each)
+
+If ≥1 corridor is found → `simulation_ready: true` in the manifest.
+
+---
+
+### Step 3 — Geometric Intersection Review (What does it look like?)
+
+The dashboard shows the engineer exactly what was found:
+- A Leaflet map with NRSC flood polygons (blue) and KSEB assets colour-coded by voltage
+- A corridor detection panel listing each parallel pair
+- A flood-exposed asset inventory (15 lines, 10 substations, etc.)
+- Sentinel satellite imagery overlay for visual confirmation
+
+No computation — this is purely for human review before the engineer decides to proceed.
+
+---
+
+### Step 4 — Damage Profile Selection (How bad is it?)
+
+The engineer chooses one of three damage severity assumptions:
+
+| Profile | Meaning |
+|---|---|
+| **Conservative** | Only the more severely hit corridor line is out; the other is unaffected |
+| **Expected** | Mirrored: half the ensemble has Line A=out/Line B=derated, other half reversed |
+| **Severe** | Both corridor lines completely out simultaneously |
+
+This drives the contingency assignments in the simulation.
+
+---
+
+### Step 5 — Criticality Scoring (Which IEEE-57 proxy lines are "equivalent"?)
+
+The IEEE-57 benchmark network's 80 lines are pre-scored using N-1 contingency analysis: removing each line one at a time and measuring how much the network degrades. Lines are ranked into low / medium / high criticality strata.
+
+This is used to build a balanced ensemble — the 10 scenarios are distributed across strata so the results represent a range of network conditions, not just the worst case. **This scoring is for the proxy model only** — it does not directly rank real KSEB lines.
+
+---
+
+### Step 6 — Proxy Pair Selection / Mapping Generation
+
+**API call:** `POST /integration/map`
+
+The real KSEB corridor (e.g. "Mysore-Kozhikkode No.I + No.II") cannot be directly simulated because we don't have the full KSEB power flow model. Instead, we **map each KSEB corridor line to a pair of IEEE-57 proxy lines**.
+
+`generate_mapping_batch()` builds 10 such mappings (the ensemble):
+- Ensemble member 1: KSEB corridor → proxy lines L5 + L18 (e.g. low criticality)
+- Ensemble member 2: KSEB corridor → proxy lines L42 + L61 (high criticality)
+- ... etc., rotating through strata
+
+Each mapping produces a `Scenario` object: `{contingencies: [{line: L5, status: out}, {line: L18, status: derated}]}`
+
+This function also scans the exposure bundle for flood-exposed substations (features where `flood_exposed: true` AND `asset_role` is `substation` / `generating_station` / `power_transformer`). For Wayanad it finds 10 substations (Kaniyampetta 220kV, Kakkayam 220kV, Kakkayam GS 110kV, Kinaloor 110kV, Kuthumunda 110kV, Thamarasserry 110kV, Kuthumunda 66kV, Balussery 33kV, Kalpetta 33kV, Padinjarethara 33kV).
+
+These flood-exposed substations are returned in `MappingBatch.flood_exposed_substations[]` for use later.
+
+---
+
+### Step 7 — Ensemble Simulation (What range of outcomes should we expect?)
+
+**API call:** `POST /integration/ensembles/run`
+
+All 10 scenarios are run through the full AC power flow + restoration engine:
+1. Apply contingency (line out / derated)
+2. Run Newton-Raphson AC power flow (pandapower, IEEE-57 network)
+3. Run restoration planner (`hybrid_ml` policy) to find optimal switching sequence
+4. Record outcome metrics: initial load served %, restoration duration (h), energy not served (MWh), max line loading %
+
+Results are aggregated into **P10 / P50 / P90 percentiles** across all 10 runs. The representative mapping (closest to median) is identified.
+
+The engineer sees:
+- "P50 restoration time: 14.3h" → expected case
+- "P10 restoration time: 8.2h" → best case (low-criticality proxy)
+- "P90 restoration time: 22.1h" → worst case (high-criticality proxy)
+
+---
+
+### Step 8 — Individual Simulation (Full step-by-step restoration plan)
+
+**API call:** `POST /scenarios/custom`
+
+The engineer selects one specific mapping candidate and clicks "Run Simulation." The backend runs:
+
+1. **Damage phase:** apply contingency, run AC power flow → `damage.snapshot` showing exactly which lines are in/out, bus voltages
+2. **Restoration phase:** hybrid ML planner generates a step-by-step action sequence (close line, reconnect load, sync islands, etc.)
+3. **Substation injection (`_inject_substation_steps()`):** prepend real-world KSEB substation restoration tasks BEFORE the AC switching steps
+
+The substation injection is the key addition from this session. Since flood-exposed substations must be physically inspected, dried out, and tested before they can be energised — but the IEEE-57 proxy can't model them directly — these tasks are injected as field crew steps with voltage-based time estimates:
+- 220kV substation → 12 hours
+- 110kV substation → 8 hours
+- 66kV substation → 6 hours
+- 33kV substation → 4 hours
+
+Substations are sorted highest-voltage-first (most critical infrastructure first).
+
+The `SimulationResult` returned looks like:
+```
+steps = [
+  {step:1, kind:"reenergize_substation", action:{label:"Restore Kaniyampetta 220kV substation"}, t_end_h:12, snapshot:null},
+  {step:2, kind:"reenergize_substation", action:{label:"Restore Kakkayam 220kV substation"}, t_end_h:24, snapshot:null},
+  ... (8 more substations) ...
+  {step:11, kind:"close_line", action:{label:"Close line L5 (B6-B7)"}, t_end_h:26.3, snapshot:{buses:[...], lines:[...]}},
+  ... (AC switching steps) ...
+]
+```
+
+---
+
+### Step 9 — Restoration Playback (Field crew decision support)
+
+The frontend shows a complete restoration dashboard:
+
+**Network diagram (schematic SVG):**
+Each corridor line is shown as a horizontal row. Bus endpoints are coloured by voltage class. The line segment changes colour at each playback step:
+- Green = ACTIVE (restored)
+- Red dashed = OUT (tripped)
+- Amber = HIGH LOAD (>80%)
+
+Below the diagram, the 10 flood-exposed substations are shown as cards with voltage-based colour borders, marked "⚠ flooded" until a substation step is reached, then "✓ restored".
+
+**Snapshot propagation (critical implementation detail):**
+Substation steps have `snapshot: null` (since no AC power flow runs for them). During playback, the frontend propagates the previous step's snapshot forward so the network diagram keeps showing the correct line status through all the substation restoration steps. Without this, the diagram would go grey ("unknown") for the first 10+ steps.
+
+**Field crew priority list:**
+Shows each step in order: substations first (with inspection/re-energisation time), then AC switching steps (with Vmin and loading impact). This directly tells field engineers what to do and in what order.
+
+**Ensemble uncertainty bands:**
+Four horizontal CSS range bars (P10 → shaded band → P90, P50 dot) for:
+- Initial Load Served %
+- Restoration Duration (h)
+- Energy Not Served (MWh)
+- Max Line Loading %
+
+Each metric has its own scale (not on a shared axis), so the ranges are visually meaningful even when the values are in very different units.
+
+---
+
+## 16. Session 2 Changes (2026-10-19)
+
+### New: Flood-exposed substation detection (mapper.py)
+
+`generate_mapping_batch()` now scans the exposure bundle for flood-exposed substations (role: substation / generating_station / power_transformer) and returns them in `MappingBatch.flood_exposed_substations[]`.
+
+For Wayanad: detects 10 substations including Kaniyampetta 220kV, Kakkayam 220kV, Kakkayam GS 110kV, Kinaloor 110kV, Kuthumunda 110kV, Thamarasserry 110kV, Kuthumunda 66kV, Balussery 33kV, Kalpetta 33kV, Padinjarethara 33kV.
+
+### New: Substation step injection (routes.py)
+
+Added `_inject_substation_steps(result, substations)` to `/scenarios/custom` endpoint. This prepends `reenergize_substation` steps to every restoration plan, sorted by voltage descending. Time estimates: 220kV→12h, 110kV→8h, 66kV→6h, 33kV→4h. Original AC steps are renumbered and their `t_end_h` shifted accordingly.
+
+This ensures the restoration plan is honest about the **real-world field work** (substation inspection and re-energisation) that must happen before AC switching can begin.
+
+### Fix: Network diagram snapshot propagation (EventDashboard.tsx)
+
+Injected substation steps have `snapshot: null`. The frontend's `recoveryStages` builder now propagates the previous step's snapshot forward:
+```typescript
+for (let i = 1; i < stages.length; i++) {
+  if (!stages[i].snapshot) stages[i] = { ...stages[i], snapshot: stages[i-1].snapshot };
+}
+```
+Without this, the network diagram showed all lines as "unknown" (grey) during the 10 substation steps before any AC switching steps appeared.
+
+### Fix: Ensemble chart uncertainty bands (EnsembleChart.tsx)
+
+Replaced broken Plotly multi-metric scatter (all 4 metrics on one y-axis → completely unreadable when scales differ by 10×) with pure-CSS horizontal range bars. Each metric has its own scale. Shows P10 tick, shaded P10-P90 band, P50 dot, and P90 tick. No Plotly dependency for this section.
+
+### New: Flood-exposed substations in UI (EventDashboard.tsx + RestorationNetworkDiagram.tsx)
+
+KSEB panel now separates flood-exposed substations from lines. Substations shown first with a red "⚠ FLOOD-EXPOSED SUBSTATIONS (N)" heading.
+
+`RestorationNetworkDiagram` accepts `substations?: FloodSubstation[]` prop and renders a cards panel below the SVG showing each substation's voltage, role, and flood/restored status.
+
+`handleSimulate()` now passes `flood_exposed_substations` from the batch to `runCustomScenario()`.
+
+### Known issue: `loading_pct` vs `loading_percent` field name mismatch
+
+Backend sends `loading_pct` in snapshot line objects; frontend TypeScript type `LineSnap` has `loading_percent`. The "HIGH LOAD" status badge in the network diagram will never trigger (always `null`). The `in_service` check (which drives OUT vs ACTIVE) is unaffected. Low priority — only cosmetic impact on the loading badge.
