@@ -24,46 +24,61 @@ const STRATUM_COLOR: Record<string, string> = {
 };
 
 function UncertaintyBands({ ensemble }: { ensemble: EnsembleSummary }) {
-  const ref = useRef<HTMLDivElement>(null);
+  const { percentiles: p } = ensemble;
+  const metrics = [
+    { key: "initial_served_pct" as const, label: "Initial Load Served", unit: "%", color: "#3B82F6", goodHigh: true },
+    { key: "restoration_duration_h" as const, label: "Restoration Duration", unit: " h", color: "#F59E0B", goodHigh: false },
+    { key: "ens_mwh" as const, label: "Energy Not Served", unit: " MWh", color: "#EF4444", goodHigh: false },
+    { key: "maximum_loading_pct" as const, label: "Max Line Loading", unit: "%", color: "#8B5CF6", goodHigh: false },
+  ];
 
-  usePlotly((Plotly) => {
-    if (!ref.current) return;
-    const { percentiles: p } = ensemble;
-    const metrics = [
-      { key: "initial_served_pct", label: "Initial Load Served (%)" },
-      { key: "restoration_duration_h", label: "Restoration Duration (h)" },
-      { key: "ens_mwh", label: "Energy Not Served (MWh)" },
-      { key: "maximum_loading_pct", label: "Max Line Loading (%)" },
-    ] as const;
-
-    const traces = metrics.map((m) => {
-      const vals = p[m.key];
-      if (!vals) return null;
-      return {
-        type: "scatter" as const,
-        x: [m.label, m.label, m.label],
-        y: [vals.p10, vals.p50, vals.p90],
-        mode: "markers+lines" as const,
-        name: m.label,
-        marker: { size: [10, 14, 10], color: ["#6366F1", "#3B82F6", "#6366F1"] },
-        line: { color: "#D1D5DB", width: 2 },
-        hovertemplate: "<b>%{y:.2f}</b><extra>%{meta}</extra>",
-        meta: ["P10", "P50", "P90"],
-        showlegend: false,
-      };
-    }).filter(Boolean);
-
-    (Plotly as unknown as { newPlot: (el: HTMLElement, data: unknown[], layout: unknown, config: unknown) => void }).newPlot(ref.current!, traces, {
-      paper_bgcolor: "#FFFFFF", plot_bgcolor: "#F3F4F6",
-      font: { color: "#111827", family: "Outfit, sans-serif", size: 11 },
-      margin: { l: 40, r: 20, t: 10, b: 80 },
-      xaxis: { showgrid: false, tickfont: { size: 10 }, color: "#374151" },
-      yaxis: { gridcolor: "#E5E7EB", color: "#374151" },
-      height: 220,
-    }, { responsive: true, displayModeBar: false });
-  }, [ensemble]);
-
-  return <div ref={ref} />;
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+      {metrics.map(({ key, label, unit, color }) => {
+        const vals = p[key];
+        if (!vals) return null;
+        const { p10, p50, p90 } = vals;
+        const range = p90 - p10;
+        const pad = range * 0.15 || Math.abs(p50) * 0.1 || 1;
+        const lo = p10 - pad, hi = p90 + pad;
+        const toX = (v: number) => Math.max(0, Math.min(100, ((v - lo) / (hi - lo)) * 100));
+        const x10 = toX(p10), x50 = toX(p50), x90 = toX(p90);
+        return (
+          <div key={key}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 4 }}>
+              <span style={{ fontSize: 11, fontWeight: 700, color: "#374151" }}>{label}</span>
+              <span style={{ fontSize: 11, color: "#6B7280", fontFamily: "monospace" }}>
+                P10 {p10.toFixed(1)}{unit} · P50 {p50.toFixed(1)}{unit} · P90 {p90.toFixed(1)}{unit}
+              </span>
+            </div>
+            <div style={{ position: "relative", height: 28, background: "#F3F4F6", borderRadius: 6 }}>
+              {/* P10-P90 band */}
+              <div style={{
+                position: "absolute", top: "20%", height: "60%",
+                left: `${x10}%`, width: `${x90 - x10}%`,
+                background: `${color}33`, border: `1.5px solid ${color}66`, borderRadius: 4,
+              }} />
+              {/* P10 tick */}
+              <div style={{ position: "absolute", top: "10%", height: "80%", left: `${x10}%`, width: 2, background: color, borderRadius: 1 }} />
+              {/* P50 marker */}
+              <div style={{
+                position: "absolute", top: "50%", transform: "translate(-50%, -50%)",
+                left: `${x50}%`, width: 10, height: 10, borderRadius: "50%",
+                background: color, border: "2px solid white", boxShadow: `0 0 0 1px ${color}`,
+              }} />
+              {/* P90 tick */}
+              <div style={{ position: "absolute", top: "10%", height: "80%", left: `${x90}%`, width: 2, background: color, borderRadius: 1 }} />
+              {/* P50 label */}
+              <div style={{
+                position: "absolute", top: "50%", transform: "translateY(-50%)",
+                left: `${x50 + 2}%`, fontSize: 9, fontWeight: 800, color, whiteSpace: "nowrap",
+              }}>{p50.toFixed(1)}{unit}</div>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
 }
 
 function RunScatter({ ensemble }: { ensemble: EnsembleSummary }) {

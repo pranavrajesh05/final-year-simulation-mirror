@@ -102,7 +102,7 @@ export default function EventDashboard({ eventId, event, summary, network }: Pro
     if (!simResult) return [];
     const plan = simResult.plans?.hybrid_ml ?? Object.values(simResult.plans ?? {})[0];
     if (!plan) return [];
-    return [
+    const stages = [
       { label: "Damage state", time: 0, snapshot: simResult.damage?.snapshot, state: simResult.damage?.damaged_state },
       ...(plan.steps ?? []).map((step: RestoreStep) => ({
         label: step.action?.label ?? `Step ${step.step}`,
@@ -111,6 +111,12 @@ export default function EventDashboard({ eventId, event, summary, network }: Pro
         state: step.state,
       })),
     ];
+    // Propagate snapshot forward: injected substation steps have snapshot=null;
+    // carry the previous snapshot so the network diagram stays up-to-date.
+    for (let i = 1; i < stages.length; i++) {
+      if (!stages[i].snapshot) stages[i] = { ...stages[i], snapshot: stages[i - 1].snapshot };
+    }
+    return stages;
   }, [simResult]);
 
   const activeRecovery = recoveryStages[recoveryIdx] ?? null;
