@@ -258,9 +258,26 @@ export default function EventDashboard({ eventId, event, summary, network }: Pro
   const sentinelRows = event.manifest?.sentinel?.[sentinelCollection] ?? [];
   const currentSentinelUrl = sentinelRows.length ? sentinelImageUrl(eventId, sentinelIdx, sentinelCollection) : undefined;
 
+  // observationIdx 0 = union of every NRSC snapshot. Exposure flags in the bundle are
+  // computed against that union, so a single snapshot can omit an exposed asset's water.
   const displayFlood = useMemo(() => {
-    const obs = event.timeline?.[observationIdx];
-    return obs ? obs.geojson : (event.flood ?? { type: "FeatureCollection", features: [] });
+    const timeline = event.timeline ?? [];
+    if (observationIdx === 0 || timeline.length === 0) {
+      const all = timeline.flatMap((t) => t.geojson?.features ?? []);
+      if (all.length) return { type: "FeatureCollection" as const, features: all };
+      return event.flood ?? { type: "FeatureCollection" as const, features: [] };
+    }
+    return timeline[observationIdx - 1]?.geojson ?? event.flood ?? { type: "FeatureCollection" as const, features: [] };
+  }, [event, observationIdx]);
+
+  const observationLabel = useMemo(() => {
+    const timeline = event.timeline ?? [];
+    if (observationIdx === 0) {
+      const n = timeline.reduce((a, t) => a + (t.features ?? 0), 0) || (event.flood?.features?.length ?? 0);
+      return `All observations \u00b7 ${n} polygons`;
+    }
+    const t = timeline[observationIdx - 1];
+    return `${t?.timestamp?.slice(0, 10) ?? ""} \u00b7 ${t?.features ?? 0} polygons`;
   }, [event, observationIdx]);
 
   const bbox = summary?.bbox ?? event.manifest?.bbox ?? [76.25, 10.0, 76.39, 10.14];
@@ -322,11 +339,11 @@ export default function EventDashboard({ eventId, event, summary, network }: Pro
             {(event.timeline?.length ?? 0) > 0 && (
               <div style={{ marginBottom: 10, display: "flex", alignItems: "center", gap: 12 }}>
                 <span style={{ fontSize: 12, color: "var(--text-muted)", whiteSpace: "nowrap" }}>Observation</span>
-                <input type="range" min={0} max={(event.timeline?.length ?? 1) - 1} value={observationIdx}
+                <input type="range" min={0} max={event.timeline?.length ?? 0} value={observationIdx}
                   onChange={(e) => setObservationIdx(Number(e.target.value))}
                   style={{ flex: 1, accentColor: "var(--primary)" }} />
-                <span style={{ fontSize: 11, color: "var(--text-muted)", fontFamily: "monospace", whiteSpace: "nowrap" }}>
-                  {event.timeline?.[observationIdx]?.timestamp?.slice(0, 10)} - {event.timeline?.[observationIdx]?.features} polygons
+                <span style={{ fontSize: 11, color: observationIdx === 0 ? "var(--primary)" : "var(--text-muted)", fontWeight: observationIdx === 0 ? 700 : 400, fontFamily: "monospace", whiteSpace: "nowrap" }}>
+                  {observationLabel}
                 </span>
               </div>
             )}
@@ -606,7 +623,8 @@ export default function EventDashboard({ eventId, event, summary, network }: Pro
                       </div>
                     ))}
                   </div>
-                  <div style={{ marginTop: 4 }}>
+                  <div style={{ marginTop: 4, display: "grid", gridTemplateColumns: "minmax(0, 1fr) 320px", gap: 16, alignItems: "start" }}>
+                    <div>
                     <div style={{ fontSize: 11, color: "var(--text-faint)", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 8 }}>
                       Candidates ({batch.mappings.length})
                     </div>
@@ -632,6 +650,17 @@ export default function EventDashboard({ eventId, event, summary, network }: Pro
                           </div>
                         );
                       })}
+                    </div>
+                    </div>
+                    <div>
+                      <div style={{ fontSize: 11, color: "var(--text-faint)", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 8 }}>
+                        AC model — L{mapping?.proxy_line_ids.join(" + L")}
+                      </div>
+                      <ProxyNetworkMap
+                        proxyLineIds={mapping?.proxy_line_ids ?? []}
+                        lineStates={Object.fromEntries((mapping?.scenario?.contingencies ?? []).map((c) => [c.id, c.status === "out" ? "out" : "derated"]))}
+                        height={260}
+                      />
                     </div>
                   </div>
                 </>
@@ -677,6 +706,30 @@ export default function EventDashboard({ eventId, event, summary, network }: Pro
                   height={320}
                 />
               </div>
+              {(batch?.flood_exposed_substations?.length ?? 0) > 0 && (
+                <div style={{ gridColumn: "1 / -1" }}>
+                  <div style={{ fontSize: 11, fontWeight: 700, color: "var(--text-faint)", textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 8 }}>
+                    Substations {restoredAssetIds.length}/{batch?.flood_exposed_substations?.length}
+                  </div>
+                  <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(150px, 1fr))", gap: 6 }}>
+                    {(batch?.flood_exposed_substations ?? [])
+                      .slice()
+                      .sort((a, b) => (b.voltage_kv ?? 0) - (a.voltage_kv ?? 0))
+                      .map((sub) => {
+                        const done = restoredAssetIds.includes(sub.asset_id);
+                        return (
+                          <div key={sub.asset_id} onClick={() => setZoomAssetId(sub.asset_id)}
+                            style={{ background: done ? "#F0FDF4" : "#FFF1F2", border: `1px solid ${done ? "#10B981" : "#FCA5A5"}`, borderLeft: `4px solid ${done ? "#10B981" : "#EF4444"}`, borderRadius: 6, padding: "6px 9px", cursor: "pointer" }}>
+                            <div style={{ fontSize: 11, fontWeight: 700 }}>{sub.name}</div>
+                            <div style={{ fontSize: 9, color: done ? "#047857" : "#B91C1C", fontWeight: 600 }}>
+                              {sub.voltage_kv ?? "-"} kV · {done ? "restored" : "flooded"}
+                            </div>
+                          </div>
+                        );
+                      })}
+                  </div>
+                </div>
+              )}
             </div>
             <div style={{ background: "#F3F4F6", borderRadius: 8, padding: "12px 16px", marginBottom: 16, border: "1px solid var(--border)" }}>
               <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 12 }}>
@@ -741,11 +794,18 @@ export default function EventDashboard({ eventId, event, summary, network }: Pro
                       const loadPrev = prevState?.max_line_loading_pct as number | null;
                       const deltaV = vThis != null && vPrev != null ? vThis - vPrev : null;
                       const deltaLoad = loadThis != null && loadPrev != null ? loadThis - loadPrev : null;
-                      const isHighlight = idx === 0;
+                      // recoveryStages[0] is the damage state, so plan step idx maps to stage idx+1
+                      const isDone = recoveryIdx > idx;
+                      const isCurrent = recoveryIdx === idx + 1;
                       return (
-                        <div key={step.step} style={{ display: "flex", gap: 12, alignItems: "flex-start", background: isHighlight ? "#EFF6FF" : "#FFFFFF", border: `1.5px solid ${isHighlight ? "#2563EB" : "var(--border)"}`, borderRadius: 8, padding: "10px 14px" }}>
-                          <div style={{ minWidth: 28, height: 28, borderRadius: "50%", background: color, display: "flex", alignItems: "center", justifyContent: "center", color: "#FFFFFF", fontWeight: 800, fontSize: 13, flexShrink: 0 }}>
-                            {idx + 1}
+                        <div key={step.step} onClick={() => { setPlaying(false); setRecoveryIdx(idx + 1); }}
+                          style={{ display: "flex", gap: 12, alignItems: "flex-start", cursor: "pointer",
+                            background: isCurrent ? "#EFF6FF" : isDone ? "#F6FEF9" : "#FFFFFF",
+                            border: `1.5px solid ${isCurrent ? "#2563EB" : isDone ? "#A7F3D0" : "var(--border)"}`,
+                            borderRadius: 8, padding: "10px 14px",
+                            opacity: isDone || isCurrent ? 1 : 0.55 }}>
+                          <div style={{ minWidth: 28, height: 28, borderRadius: "50%", background: isDone ? "#10B981" : color, display: "flex", alignItems: "center", justifyContent: "center", color: "#FFFFFF", fontWeight: 800, fontSize: 13, flexShrink: 0 }}>
+                            {isDone ? "\u2713" : idx + 1}
                           </div>
                           <div style={{ flex: 1 }}>
                             <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
