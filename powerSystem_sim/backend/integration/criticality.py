@@ -90,6 +90,7 @@ def line_criticality(net, with_n1: bool = True) -> list[dict]:
             "to_bus": int(line.to_bus),
             "voltage_kv": float(net.bus.at[int(line.from_bus), "vn_kv"]),
             "rating_mva": float(line.rate_mva),
+            "x_pu": round(_line_x_pu(net, i), 8),
             "baseline_loading_pct": round(loading[idx], 6),
             "edge_betweenness": round(betweenness[idx], 8),
             "incident_load_mw": round(incident[idx], 6),
@@ -104,6 +105,15 @@ def line_criticality(net, with_n1: bool = True) -> list[dict]:
         row["criticality_rank"] = rank + 1
         row["criticality_stratum"] = "low" if rank < count / 3 else "medium" if rank < 2 * count / 3 else "high"
     return sorted(ordered, key=lambda row: row["id"])
+
+
+def _line_x_pu(net, idx) -> float:
+    """Series reactance of a line in per unit on the network's own MVA base."""
+    row = net.line.loc[idx]
+    x_ohm = float(row.x_ohm_per_km) * float(row.length_km)
+    vn_kv = float(net.bus.at[int(row.from_bus), "vn_kv"])
+    z_base = (vn_kv ** 2) / float(net.sn_mva)
+    return x_ohm / z_base if z_base else 0.0
 
 
 def line_pair_candidates(catalog: list[dict]) -> list[dict]:
@@ -131,6 +141,7 @@ def line_pair_candidates(catalog: list[dict]) -> list[dict]:
             "line_ids": [left, right],
             "relation": relation,
             "mean_criticality": score,
+            "mean_x_pu": round(sum(row.get("x_pu", 0.0) for row in rows) / 2, 8),
             "line_descriptors": rows,
         })
     ordered = sorted(output, key=lambda row: (row["mean_criticality"], row["line_ids"]))

@@ -12,6 +12,7 @@ from pathlib import Path
 from backend.integration.criticality import line_criticality, line_pair_candidates
 from backend.networks.pglib import load_network
 from backend.simulation.contingency import validate_scenario
+from backend.integration.kseb_electrical import corridor_target_x_pu, feeder_impedance
 
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
@@ -169,13 +170,31 @@ def generate_mapping_batch(
                     f"{p.get('name', p['asset_id'])} ({p.get('voltage_kv', '?')} kV)"
                 )
 
+    source_ids = [item["asset_id"] for item in corridor[:2]]
+
+    # Electrical target: per-circuit series reactance of the real KSEB corridor,
+    # from CEA standard line constants x the feeder's own length. This is the one
+    # physical quantity that crosses from the KSEB layer into proxy selection.
+    corridor_props = [
+        next((f["properties"] for f in bundle["features"]
+              if f["properties"].get("asset_id") == sid), {})
+        for sid in source_ids
+    ]
+    target_x_pu = corridor_target_x_pu(corridor_props)
+
     rng = random.Random(seed)
     shuffled: dict[str, list[dict]] = {}
     for name, rows in by_stratum.items():
-        shuffled[name] = list(rows)
-        rng.shuffle(shuffled[name])
-
-    source_ids = [item["asset_id"] for item in corridor[:2]]
+        pool = list(rows)
+        rng.shuffle(pool)
+        if target_x_pu is not None:
+            # Nearest-reactance first; the seeded shuffle only breaks ties.
+            # Relation is deliberately NOT promoted here: IEEE-57's single
+            # parallel pair sits at X = 1.21 pu, far from any Kerala corridor,
+            # so forcing it in would trade electrical magnitude for topology.
+            # Each mapping reports its own pair_relation instead.
+            pool.sort(key=lambda c: abs(c.get("mean_x_pu", 0.0) - target_x_pu))
+        shuffled[name] = pool
     mappings = []
     strata = ("low", "medium", "high")
     counters: dict[str, int] = defaultdict(int)
@@ -263,6 +282,18 @@ def generate_mapping_batch(
         "mappings": mappings,
     }
     if is_kseb:
+        # Audit trail for how the proxy pairs were chosen.
+        result["proxy_selection"] = {
+            "criterion": ("nearest per-unit series reactance to the KSEB corridor, "
+                          "within balanced criticality strata")
+            if target_x_pu is not None else "balanced criticality strata only",
+            "target_x_pu": round(target_x_pu, 6) if target_x_pu is not None else None,
+            "impedance_source": "CEA Manual on Transmission Planning Criteria 2023",
+            "feeder_impedances": [
+                {"asset_id": sid, **(feeder_impedance(cp.get("voltage_kv"), cp.get("length_km")) or {})}
+                for sid, cp in zip(source_ids, corridor_props)
+            ],
+        }
         # Surface the real KSEB feeder names prominently for the UI
         result["kseb_exposed_corridor"] = {
             aid: name for aid, name in kseb_corridor_names.items()
