@@ -125,8 +125,21 @@ export interface FeederImpedance {
   source?: string;
 }
 
+export interface NetworkAugmentation {
+  type: string;
+  split_line: number;
+  circuits: number[];
+}
+
 export interface ProxySelection {
   criterion: string;
+  candidate_family?: string;
+  augmentation?: {
+    type: string;
+    rule: string;
+    equivalence: string;
+    per_circuit_x_pu: string;
+  } | null;
   target_x_pu: number | null;
   impedance_source: string;
   feeder_impedances: FeederImpedance[];
@@ -153,6 +166,7 @@ export interface Mapping {
   mapping_index: number;
   criticality_stratum: "low" | "medium" | "high";
   pair_relation: string;
+  split_line_id?: number | null;
   proxy_mean_x_pu?: number | null;
   x_pu_abs_error?: number | null;
   source_asset_ids: string[];
@@ -178,6 +192,7 @@ export interface Scenario {
   id: string;
   name: string;
   contingencies: Contingency[];
+  network_augmentation?: NetworkAugmentation | null;
 }
 
 export interface Contingency {

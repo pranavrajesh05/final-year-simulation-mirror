@@ -673,6 +673,7 @@ export default function EventDashboard({ eventId, event, summary, network }: Pro
                         AC model — L{mapping?.proxy_line_ids.join(" + L")}
                       </div>
                       <ProxyNetworkMap
+                        splitLineId={mapping?.split_line_id ?? null}
                         proxyLineIds={mapping?.proxy_line_ids ?? []}
                         lineStates={Object.fromEntries((mapping?.scenario?.contingencies ?? []).map((c) => [c.id, c.status === "out" ? "out" : "derated"]))}
                         height={260}
@@ -717,6 +718,7 @@ export default function EventDashboard({ eventId, event, summary, network }: Pro
                   AC model — L{mapping?.proxy_line_ids.join(" + L") ?? "-"}
                 </div>
                 <ProxyNetworkMap
+                  splitLineId={mapping?.split_line_id ?? null}
                   proxyLineIds={mapping?.proxy_line_ids ?? []}
                   lineStates={Object.fromEntries(mappingLinks.map((l) => [l.proxyId, l.state]))}
                   height={320}

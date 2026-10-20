@@ -14,7 +14,10 @@ from backend.simulation.powerflow import run_ac
 
 def simulate_damage(scenario: dict) -> dict:
     t0 = time.perf_counter()
-    net = load_network()
+    # A scenario may carry an equivalence-preserving double-circuit split so the
+    # proxy corridor is a genuine parallel pair; rebuild it before damaging.
+    augmentation = scenario.get("network_augmentation") or {}
+    net = load_network(split_line=augmentation.get("split_line"))
     healthy = extract_state(net, run_ac(net))
 
     book = apply_contingencies(net, scenario)

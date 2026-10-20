@@ -830,11 +830,20 @@ KSEB feature properties
 Selection, as it runs in `mapper.py`:
 
 ```python
+_, pair_candidates, split_candidates = _mapping_basis()
+use_split  = target_x_pu is not None
+candidates = split_candidates if use_split else pair_candidates
+
 pool = list(rows)                 # candidates in ONE criticality stratum
 rng.shuffle(pool)                 # seeded, reproducible
 pool.sort(key=lambda c: abs(c["mean_x_pu"] - target_x_pu))
 candidate = pool[counters[stratum] % len(pool)]
 ```
+
+With a KSEB target present, each candidate is a **line to split** rather than a
+pair of existing lines, and `mean_x_pu` is the per-circuit reactance `2*X_k`
+(see 17.5). Without a target there is nothing to match, so the published
+network's own line pairs are used instead.
 
 Two inputs only: `criticality_stratum` (computed **entirely inside IEEE-57** —
 its own loading, betweenness, `incident_load_mw` and N-1 sweep; Kerala appears
@@ -867,19 +876,77 @@ Because Kerala MW never crosses the boundary, all MW/MWh/pu outputs are
 
 `ENS 13.18 MWh` ranks scenarios; it is **not** Kerala's energy-not-served.
 
-### 17.5 Known unresolved gap: pair topology
+### 17.5 Pair topology: solved by double-circuit augmentation
 
 The real failure mode is a **parallel double circuit** sharing a right-of-way.
-Of IEEE-57's 117 candidate pairs, **116 are `adjacent_shared_bus` and exactly 1
-is `parallel`** (L31+L32) — and that one sits at X = 1.206 pu, ~70x any Kerala
-400 kV corridor target. Promoting it was tried and reverted: mean \|ΔX\|
-regressed from 0.0301 to 0.1441 (improvement collapsed to 3%). Electrical
-magnitude and pair topology cannot both be satisfied in this benchmark.
+IEEE-57 as published contains 117 candidate pairs, of which **116 are
+`adjacent_shared_bus` and exactly 1 is `parallel`** (L31+L32) - and that one
+sits at X = 1.206 pu, ~70x any Kerala 400 kV corridor. Promoting it was tried
+and reverted: mean |dX| regressed from 0.0301 to 0.1441.
 
-Resolution: magnitude is matched, and `pair_relation` is reported per mapping
-(API, candidate cards and the impedance panel) so the mismatch stays visible
-rather than hidden. Matching X also does **not** match bus loads, backing
-generation or local redundancy, which drive ENS harder than reactance does.
+That constraint applies to *selecting among existing pairs*. It does not apply
+if the network may be **augmented**. For a branch of series impedance Z and
+total shunt susceptance B, two parallel circuits each carrying 2Z and B/2 have
+an identical pi-equivalent:
+
+```
+(2Z . 2Z) / (2Z + 2Z) = Z          B/2 + B/2 = B
+```
+
+So splitting line k into two parallel circuits leaves the base-case power flow
+**exactly** unchanged while producing a genuine parallel double circuit whose
+*per-circuit* reactance is 2*X_k. Selecting the line that minimises
+|2*X_k - X_corridor| satisfies topology and magnitude **together**.
+
+Implementation: `backend/networks/double_circuit.py`; applied via
+`load_network(split_line=k)`; carried on the scenario as `network_augmentation`
+so `simulate_damage` rebuilds the identical network before applying damage.
+Thermal rating is halved per circuit so corridor capacity is preserved; each
+circuit keeps the full repair MTTR, since a flood takes both.
+
+Measured match, by corridor:
+
+| Corridor | kV | Adjacent-pair selection | Double-circuit split |
+|---|---|---|---|
+| Madakkathara-Kozhikode | 400 | 107% | **76%** |
+| Mysore-Kozhikkode | 400 | - | **65%** |
+| Punnapra-Edathua | 110 | - | **7%** |
+| Thiruvalla-Mavelikkara | 66 | - | **0%** |
+
+Better on both axes: correct topology **and** closer reactance.
+
+**The equivalence is verified, not asserted.** Validation check V5 splits every
+one of the 65 lines in turn, re-solves, and compares against the base case:
+
+| Quantity | Worst case over all 65 splits |
+|---|---|
+| max \|dV\| | 8.44e-15 pu |
+| max \|d angle\| | 2.06e-13 deg |
+| max \|dP\| on untouched branches | 1.61e-12 MW |
+| circuit flows summing to the original | within 1e-9 MW |
+
+All at machine precision, 0 failures. This is what licenses running on the
+augmented network while still citing the published IEEE-57 results: the
+augmentation provably changes nothing electrically.
+
+**Physical consequence.** The damage profiles now mean distinct things, and
+severity escalates monotonically, which was not true of series-adjacent pairs:
+
+| Profile | Corridor state | Result (kerala_nrsc_aug_2026, N=6) |
+|---|---|---|
+| conservative | one circuit out | no load lost - correct, the parallel circuit carries it |
+| expected | one out, one derated 30% | no load lost |
+| severe | both circuits out | served p10 96.19%, ENS p50 5.32 / p90 200.9 MWh |
+
+Severe is the real flood case: both circuits on one right-of-way, both under
+water. That it is the only profile producing load loss is physically correct
+for a double circuit, and is a result the series-adjacent mapping could not
+produce.
+
+**What this still does not fix.** Matching per-circuit reactance does not match
+bus loads, backing generation or local redundancy, which drive ENS harder than
+reactance does. The corridor sits where IEEE-57's chosen line sits in *its*
+network, not where Madakkathara-Kozhikode sits in Kerala's.
 
 ### 17.6 The unlock
 
@@ -912,3 +979,31 @@ Validation re-run after the `x_pu` change — **all passed** (58.8 s):
 | V2 AC-OPF vs published PGLib baseline | rel err 9.02e-06 (37589.34 vs 37589.0) |
 | V3 N-1 sweep, 80 outages | 79/80 convergence agreement, max Δ\|V\| = 8.02e-08 pu |
 | V4 PFΔ (NeurIPS 2025) | n-1 299/300 and n-2 299/300 within 1e-3 pu |
+| V5 Double-circuit equivalence | 65/65 splits, max Δ\|V\| = 8.44e-15 pu, 0 failures |
+
+> V4's PFΔ archive is not committed (see `provenance.SOURCES`), so a run in a
+> fresh checkout reports it `available: false`. `run_all` now records
+> `unavailable` and `failed` separately, and `all_passed` requires both to be
+> empty - previously a check that could not run was silently counted as a pass.
+
+### 17.8 Session 3, part 2 (2026-10-21) — double-circuit augmentation
+
+| Change | Files |
+|---|---|
+| Equivalence-preserving double-circuit split | `networks/double_circuit.py` (new) |
+| `load_network(split_line=k)` | `networks/pglib.py` |
+| Split candidates (each line as a parallel corridor) | `integration/criticality.py` |
+| Candidate family switches on the KSEB target; scenario carries `network_augmentation` | `integration/mapper.py` |
+| Simulator rebuilds the augmentation before damaging | `simulation/damage.py` |
+| `NetworkAugmentation` on `ScenarioIn`, honoured when validating | `api/routes.py` |
+| V5 equivalence check over all 65 lines | `validation/crosscheck.py` |
+| `all_passed` no longer counts an unavailable check as a pass | `validation/crosscheck.py` |
+| Split corridor drawn as two bowed parallel circuits | `components/ProxyNetworkMap.tsx` |
+| `split_line_id`, `candidate_family`, `augmentation`, `network_augmentation` types | `lib/api.ts` |
+| §17.5 rewritten: the gap is solved, not merely documented | `INTEGRATION_CONTEXT.md` |
+
+**Correction to earlier revisions of this file.** §17.5 previously stated that
+"electrical magnitude and pair topology cannot both be satisfied in this
+benchmark." That was true only for selection among IEEE-57's existing pairs and
+is **false** once equivalence-preserving augmentation is allowed. V5 proves the
+augmentation is electrically inert; the split satisfies both.

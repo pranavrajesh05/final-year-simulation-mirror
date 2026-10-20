@@ -143,9 +143,18 @@ def _template():
     return net
 
 
-def load_network():
-    """Fresh copy of the healthy, OPF-dispatched IEEE-57 network."""
-    return copy.deepcopy(_template())
+def load_network(split_line: int | None = None):
+    """Fresh copy of the healthy, OPF-dispatched IEEE-57 network.
+
+    `split_line` applies the equivalence-preserving double-circuit augmentation
+    to that line, so a KSEB parallel corridor can map onto a genuine parallel
+    pair. The pi-equivalent is unchanged, so the base case is identical.
+    """
+    net = copy.deepcopy(_template())
+    if split_line is not None:
+        from backend.networks.double_circuit import split_line as _split
+        _split(net, split_line)
+    return net
 
 
 def element_catalog(net) -> dict:

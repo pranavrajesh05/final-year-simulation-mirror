@@ -1,12 +1,12 @@
 {
-  "generated": "2026-09-17 22:22:21",
+  "generated": "2026-10-21 01:12:14",
   "checks": {
     "V1": {
       "name": "Base case power flow: pandapower vs PYPOWER (PGLib case57)",
       "pypower_converged": true,
       "pandapower_converged": true,
-      "max_abs_dvm_pu": 2.4589219549397967e-12,
-      "max_abs_dva_deg": 1.3201884030422661e-10,
+      "max_abs_dvm_pu": 2.4465984793664575e-12,
+      "max_abs_dva_deg": 1.3176304491935298e-10,
       "threshold_dvm_pu": 0.0001,
       "passed": true
     },
@@ -14,9 +14,9 @@
       "name": "AC-OPF objective vs published PGLib-OPF baseline (PowerModels.jl, TYP)",
       "published_usd_per_h": 37589.0,
       "computed_usd_per_h": 37589.34,
-      "relative_error": 9.018234130376764e-06,
+      "relative_error": 9.018234131151028e-06,
       "threshold": 0.001,
-      "opf_vmin_pu": 0.9500277206826208,
+      "opf_vmin_pu": 0.9500277206826175,
       "opf_vmax_pu": 1.0599999630096064,
       "passed": 1.0
     },
@@ -25,8 +25,8 @@
       "cases": 80,
       "convergence_agreement": 79,
       "both_converged": 78,
-      "max_abs_dvm_pu": 8.018070707382918e-08,
-      "mean_abs_dvm_pu": 1.4086709562354791e-09,
+      "max_abs_dvm_pu": 8.018073427429329e-08,
+      "mean_abs_dvm_pu": 1.4086707128404312e-09,
       "convergence_disagreements": [
         {
           "branch": 45,
@@ -45,7 +45,7 @@
           "to": 2,
           "pypower_converged": true,
           "pandapower_converged": true,
-          "max_abs_dvm_pu": 1.0009992834625336e-11
+          "max_abs_dvm_pu": 1.0004552741804673e-11
         },
         {
           "branch": 2,
@@ -53,7 +53,7 @@
           "to": 3,
           "pypower_converged": true,
           "pandapower_converged": true,
-          "max_abs_dvm_pu": 1.0074496792356058e-11
+          "max_abs_dvm_pu": 1.007505190386837e-11
         },
         {
           "branch": 3,
@@ -61,7 +61,7 @@
           "to": 4,
           "pypower_converged": true,
           "pandapower_converged": true,
-          "max_abs_dvm_pu": 2.7371771516015997e-11
+          "max_abs_dvm_pu": 2.7370328226083984e-11
         },
         {
           "branch": 4,
@@ -69,7 +69,7 @@
           "to": 5,
           "pypower_converged": true,
           "pandapower_converged": true,
-          "max_abs_dvm_pu": 1.2024270468202758e-11
+          "max_abs_dvm_pu": 1.202438149050522e-11
         },
         {
           "branch": 5,
@@ -77,7 +77,7 @@
           "to": 6,
           "pypower_converged": true,
           "pandapower_converged": true,
-          "max_abs_dvm_pu": 1.552014072814245e-11
+          "max_abs_dvm_pu": 1.5523360374913864e-11
         },
         {
           "branch": 6,
@@ -85,7 +85,7 @@
           "to": 7,
           "pypower_converged": true,
           "pandapower_converged": true,
-          "max_abs_dvm_pu": 3.084721367230259e-11
+          "max_abs_dvm_pu": 3.085920408096854e-11
         },
         {
           "branch": 7,
@@ -93,7 +93,7 @@
           "to": 8,
           "pypower_converged": true,
           "pandapower_converged": true,
-          "max_abs_dvm_pu": 1.4773959833291883e-11
+          "max_abs_dvm_pu": 1.4764300892977644e-11
         },
         {
           "branch": 8,
@@ -101,7 +101,7 @@
           "to": 9,
           "pypower_converged": true,
           "pandapower_converged": true,
-          "max_abs_dvm_pu": 1.0925427229580009e-10
+          "max_abs_dvm_pu": 1.0925960136631829e-10
         },
         {
           "branch": 9,
@@ -109,7 +109,7 @@
           "to": 10,
           "pypower_converged": true,
           "pandapower_converged": true,
-          "max_abs_dvm_pu": 2.098243800929822e-11
+          "max_abs_dvm_pu": 2.098721196830411e-11
         },
         {
           "branch": 10,
@@ -117,7 +117,7 @@
           "to": 11,
           "pypower_converged": true,
           "pandapower_converged": true,
-          "max_abs_dvm_pu": 3.032474271691399e-11
+          "max_abs_dvm_pu": 3.032363249388936e-11
         },
         {
           "branch": 11,
@@ -125,7 +125,7 @@
           "to": 12,
           "pypower_converged": true,
           "pandapower_converged": true,
-          "max_abs_dvm_pu": 1.5466516956053056e-11
+          "max_abs_dvm_pu": 1.5460188684812692e-11
         },
         {
           "branch": 12,
@@ -133,7 +133,7 @@
           "to": 13,
           "pypower_converged": true,
           "pandapower_converged": true,
-          "max_abs_dvm_pu": 1.9202639478521633e-11
+          "max_abs_dvm_pu": 1.9198198586423132e-11
         },
         {
           "branch": 13,
@@ -141,7 +141,7 @@
           "to": 14,
           "pypower_converged": true,
           "pandapower_converged": true,
-          "max_abs_dvm_pu": 1.3181566949072021e-11
+          "max_abs_dvm_pu": 1.3182011038281871e-11
         },
         {
           "branch": 14,
@@ -149,7 +149,7 @@
           "to": 15,
           "pypower_converged": true,
           "pandapower_converged": true,
-          "max_abs_dvm_pu": 1.0270340133899936e-11
+          "max_abs_dvm_pu": 1.0268230710153148e-11
         },
         {
           "branch": 15,
@@ -157,7 +157,7 @@
           "to": 15,
           "pypower_converged": true,
           "pandapower_converged": true,
-          "max_abs_dvm_pu": 1.4172663043154898e-11
+          "max_abs_dvm_pu": 1.4173995310784449e-11
         },
         {
           "branch": 16,
@@ -165,7 +165,7 @@
           "to": 16,
           "pypower_converged": true,
           "pandapower_converged": true,
-          "max_abs_dvm_pu": 1.1676326572285234e-11
+          "max_abs_dvm_pu": 1.1676437594587696e-11
         },
         {
           "branch": 17,
@@ -173,7 +173,7 @@
           "to": 17,
           "pypower_converged": true,
           "pandapower_converged": true,
-          "max_abs_dvm_pu": 1.2336243138122427e-11
+          "max_abs_dvm_pu": 1.233768642805444e-11
         },
         {
           "branch": 18,
@@ -181,7 +181,7 @@
           "to": 15,
           "pypower_converged": true,
           "pandapower_converged": true,
-          "max_abs_dvm_pu": 2.749944716384789e-11
+          "max_abs_dvm_pu": 2.7500002275360202e-11
         },
         {
           "branch": 19,
@@ -189,7 +189,7 @@
           "to": 18,
           "pypower_converged": true,
           "pandapower_converged": true,
-          "max_abs_dvm_pu": 1.0578538045535879e-11
+          "max_abs_dvm_pu": 1.0580092357770354e-11
         },
         {
           "branch": 20,
@@ -197,7 +197,7 @@
           "to": 18,
           "pypower_converged": true,
           "pandapower_converged": true,
-          "max_abs_dvm_pu": 1.1271317212901977e-11
+          "max_abs_dvm_pu": 1.127320459204384e-11
         },
         {
           "branch": 21,
@@ -205,7 +205,7 @@
           "to": 6,
           "pypower_converged": true,
           "pandapower_converged": true,
-          "max_abs_dvm_pu": 1.3026246747926962e-11
+          "max_abs_dvm_pu": 1.3026690837136812e-11
         },
         {
           "branch": 22,
@@ -213,7 +213,7 @@
           "to": 8,
           "pypower_converged": true,
           "pandapower_converged": true,
-          "max_abs_dvm_pu": 3.181344077063386e-12
+          "max_abs_dvm_pu": 3.1753488727304102e-12
         },
         {
           "branch": 23,
@@ -221,7 +221,7 @@
           "to": 12,
           "pypower_converged": true,
           "pandapower_converged": true,
-          "max_abs_dvm_pu": 1.3656187292099276e-11
+          "max_abs_dvm_pu": 1.3657075470518976e-11
         },
         {
           "branch": 24,
@@ -229,7 +229,7 @@
           "to": 13,
           "pypower_converged": true,
           "pandapower_converged": true,
-          "max_abs_dvm_pu": 1.3273604437813447e-11
+          "max_abs_dvm_pu": 1.3281598043590748e-11
         },
         {
           "branch": 25,
@@ -237,7 +237,7 @@
           "to": 13,
           "pypower_converged": true,
           "pandapower_converged": true,
-          "max_abs_dvm_pu": 1.2915002400859521e-11
+          "max_abs_dvm_pu": 1.2918111025328471e-11
         },
         {
           "branch": 26,
@@ -245,7 +245,7 @@
           "to": 16,
           "pypower_converged": true,
           "pandapower_converged": true,
-          "max_abs_dvm_pu": 1.0388578886022515e-11
+          "max_abs_dvm_pu": 1.0392464666608703e-11
         },
         {
           "branch": 27,
@@ -253,7 +253,7 @@
           "to": 17,
           "pypower_converged": true,
           "pandapower_converged": true,
-          "max_abs_dvm_pu": 1.0783152148974295e-11
+          "max_abs_dvm_pu": 1.0780931702925045e-11
         },
         {
           "branch": 28,
@@ -261,7 +261,7 @@
           "to": 15,
           "pypower_converged": true,
           "pandapower_converged": true,
-          "max_abs_dvm_pu": 1.579458785982979e-11
+          "max_abs_dvm_pu": 1.5787371410169726e-11
         },
         {
           "branch": 29,
@@ -269,7 +269,7 @@
           "to": 19,
           "pypower_converged": true,
           "pandapower_converged": true,
-          "max_abs_dvm_pu": 1.4389600622166654e-11
+          "max_abs_dvm_pu": 1.4388934488351879e-11
         },
         {
           "branch": 30,
@@ -277,7 +277,7 @@
           "to": 20,
           "pypower_converged": true,
           "pandapower_converged": true,
-          "max_abs_dvm_pu": 1.199829124942653e-11
+          "max_abs_dvm_pu": 1.1991629911278778e-11
         },
         {
           "branch": 31,
@@ -285,7 +285,7 @@
           "to": 20,
           "pypower_converged": true,
           "pandapower_converged": true,
-          "max_abs_dvm_pu": 1.0537348771322286e-11
+          "max_abs_dvm_pu": 1.0538681038951836e-11
         },
         {
           "branch": 32,
@@ -293,7 +293,7 @@
           "to": 22,
           "pypower_converged": true,
           "pandapower_converged": true,
-          "max_abs_dvm_pu": 1.0531908678501622e-11
+          "max_abs_dvm_pu": 1.0537459793624748e-11
         },
         {
           "branch": 33,
@@ -301,7 +301,7 @@
           "to": 23,
           "pypower_converged": true,
           "pandapower_converged": true,
-          "max_abs_dvm_pu": 2.704978463441421e-10
+          "max_abs_dvm_pu": 2.705019541693332e-10
         },
         {
           "branch": 34,
@@ -309,7 +309,7 @@
           "to": 24,
           "pypower_converged": true,
           "pandapower_converged": true,
-          "max_abs_dvm_pu": 1.8155499326155677e-10
+          "max_abs_dvm_pu": 1.8155799086372326e-10
         },
         {
           "branch": 35,
@@ -317,7 +317,7 @@
           "to": 25,
           "pypower_converged": true,
           "pandapower_converged": true,
-          "max_abs_dvm_pu": 6.791278650553068e-11
+          "max_abs_dvm_pu": 6.791400775085776e-11
         },
         {
           "branch": 36,
@@ -325,7 +325,7 @@
           "to": 25,
           "pypower_converged": true,
           "pandapower_converged": true,
-          "max_abs_dvm_pu": 5.753253429219285e-11
+          "max_abs_dvm_pu": 5.7523430463390923e-11
         },
         {
           "branch": 37,
@@ -333,7 +333,7 @@
           "to": 26,
           "pypower_converged": true,
           "pandapower_converged": true,
-          "max_abs_dvm_pu": 1.1872836047643887e-11
+          "max_abs_dvm_pu": 1.1874390359878362e-11
         },
         {
           "branch": 38,
@@ -341,7 +341,7 @@
           "to": 27,
           "pypower_converged": true,
           "pandapower_converged": true,
-          "max_abs_dvm_pu": 6.222877768635726e-11
+          "max_abs_dvm_pu": 6.222644621800555e-11
         },
         {
           "branch": 39,
@@ -349,7 +349,7 @@
           "to": 28,
           "pypower_converged": true,
           "pandapower_converged": true,
-          "max_abs_dvm_pu": 3.973791296019158e-10
+          "max_abs_dvm_pu": 3.973720241745582e-10
         },
         {
           "branch": 40,
@@ -357,7 +357,7 @@
           "to": 29,
           "pypower_converged": true,
           "pandapower_converged": true,
-          "max_abs_dvm_pu": 3.44062534018974e-09
+          "max_abs_dvm_pu": 3.440621676453759e-09
         },
         {
           "branch": 41,
@@ -365,7 +365,7 @@
           "to": 29,
           "pypower_converged": true,
           "pandapower_converged": true,
-          "max_abs_dvm_pu": 6.412537167932442e-12
+          "max_abs_dvm_pu": 6.4112049003028915e-12
         },
         {
           "branch": 42,
@@ -373,7 +373,7 @@
           "to": 30,
           "pypower_converged": true,
           "pandapower_converged": true,
-          "max_abs_dvm_pu": 8.018070707382918e-08
+          "max_abs_dvm_pu": 8.018073427429329e-08
         },
         {
           "branch": 43,
@@ -381,7 +381,7 @@
           "to": 31,
           "pypower_converged": true,
           "pandapower_converged": true,
-          "max_abs_dvm_pu": 3.0226227076823875e-09
+          "max_abs_dvm_pu": 3.02263003515435e-09
         },
         {
           "branch": 44,
@@ -389,7 +389,7 @@
           "to": 32,
           "pypower_converged": true,
           "pandapower_converged": true,
-          "max_abs_dvm_pu": 4.856448576617822e-11
+          "max_abs_dvm_pu": 4.856715030143732e-11
         },
         {
           "branch": 45,
@@ -405,7 +405,7 @@
           "to": 32,
           "pypower_converged": true,
           "pandapower_converged": true,
-          "max_abs_dvm_pu": 3.1755520435439166e-10
+          "max_abs_dvm_pu": 3.175524287968301e-10
         },
         {
           "branch": 47,
@@ -413,7 +413,7 @@
           "to": 35,
           "pypower_converged": true,
           "pandapower_converged": true,
-          "max_abs_dvm_pu": 3.4989777741856187e-10
+          "max_abs_dvm_pu": 3.499008860430308e-10
         },
         {
           "branch": 48,
@@ -429,7 +429,7 @@
           "to": 37,
           "pypower_converged": true,
           "pandapower_converged": true,
-          "max_abs_dvm_pu": 1.0221656854270122e-09
+          "max_abs_dvm_pu": 1.0221626878248458e-09
         },
         {
           "branch": 50,
@@ -437,7 +437,7 @@
           "to": 38,
           "pypower_converged": true,
           "pandapower_converged": true,
-          "max_abs_dvm_pu": 1.9126040418093737e-08
+          "max_abs_dvm_pu": 1.912601399478575e-08
         },
         {
           "branch": 51,
@@ -445,7 +445,7 @@
           "to": 39,
           "pypower_converged": true,
           "pandapower_converged": true,
-          "max_abs_dvm_pu": 9.279021995212133e-12
+          "max_abs_dvm_pu": 9.278244839094896e-12
         },
         {
           "branch": 52,
@@ -453,7 +453,7 @@
           "to": 40,
           "pypower_converged": true,
           "pandapower_converged": true,
-          "max_abs_dvm_pu": 8.854139643688086e-12
+          "max_abs_dvm_pu": 8.859912803416137e-12
         },
         {
           "branch": 53,
@@ -461,7 +461,7 @@
           "to": 38,
           "pypower_converged": true,
           "pandapower_converged": true,
-          "max_abs_dvm_pu": 1.0086886881310875e-10
+          "max_abs_dvm_pu": 1.0086698143396688e-10
         },
         {
           "branch": 54,
@@ -469,7 +469,7 @@
           "to": 41,
           "pypower_converged": true,
           "pandapower_converged": true,
-          "max_abs_dvm_pu": 1.2826295581191971e-11
+          "max_abs_dvm_pu": 1.282407513514272e-11
         },
         {
           "branch": 55,
@@ -477,7 +477,7 @@
           "to": 42,
           "pypower_converged": true,
           "pandapower_converged": true,
-          "max_abs_dvm_pu": 1.741162769519633e-11
+          "max_abs_dvm_pu": 1.741207178440618e-11
         },
         {
           "branch": 56,
@@ -485,7 +485,7 @@
           "to": 43,
           "pypower_converged": true,
           "pandapower_converged": true,
-          "max_abs_dvm_pu": 1.5680456932898323e-11
+          "max_abs_dvm_pu": 1.5681900222830336e-11
         },
         {
           "branch": 57,
@@ -493,7 +493,7 @@
           "to": 44,
           "pypower_converged": true,
           "pandapower_converged": true,
-          "max_abs_dvm_pu": 2.3684831873538315e-11
+          "max_abs_dvm_pu": 2.3683943695118614e-11
         },
         {
           "branch": 58,
@@ -501,7 +501,7 @@
           "to": 45,
           "pypower_converged": true,
           "pandapower_converged": true,
-          "max_abs_dvm_pu": 3.5840774792461616e-11
+          "max_abs_dvm_pu": 3.583600083345573e-11
         },
         {
           "branch": 59,
@@ -509,7 +509,7 @@
           "to": 46,
           "pypower_converged": true,
           "pandapower_converged": true,
-          "max_abs_dvm_pu": 4.717459756164999e-11
+          "max_abs_dvm_pu": 4.717415347244014e-11
         },
         {
           "branch": 60,
@@ -517,7 +517,7 @@
           "to": 47,
           "pypower_converged": true,
           "pandapower_converged": true,
-          "max_abs_dvm_pu": 6.365552529530305e-11
+          "max_abs_dvm_pu": 6.365852289746954e-11
         },
         {
           "branch": 61,
@@ -525,7 +525,7 @@
           "to": 48,
           "pypower_converged": true,
           "pandapower_converged": true,
-          "max_abs_dvm_pu": 1.699362872642496e-11
+          "max_abs_dvm_pu": 1.6989520901233846e-11
         },
         {
           "branch": 62,
@@ -533,7 +533,7 @@
           "to": 49,
           "pypower_converged": true,
           "pandapower_converged": true,
-          "max_abs_dvm_pu": 1.0523026894304621e-11
+          "max_abs_dvm_pu": 1.0522915872002159e-11
         },
         {
           "branch": 63,
@@ -541,7 +541,7 @@
           "to": 50,
           "pypower_converged": true,
           "pandapower_converged": true,
-          "max_abs_dvm_pu": 9.279355062119521e-12
+          "max_abs_dvm_pu": 9.273359857786545e-12
         },
         {
           "branch": 64,
@@ -549,7 +549,7 @@
           "to": 51,
           "pypower_converged": true,
           "pandapower_converged": true,
-          "max_abs_dvm_pu": 1.5100476424834142e-11
+          "max_abs_dvm_pu": 1.5101031536346454e-11
         },
         {
           "branch": 65,
@@ -557,7 +557,7 @@
           "to": 51,
           "pypower_converged": true,
           "pandapower_converged": true,
-          "max_abs_dvm_pu": 3.615963084513396e-11
+          "max_abs_dvm_pu": 3.615641119836255e-11
         },
         {
           "branch": 66,
@@ -565,7 +565,7 @@
           "to": 49,
           "pypower_converged": true,
           "pandapower_converged": true,
-          "max_abs_dvm_pu": 3.230948841803638e-11
+          "max_abs_dvm_pu": 3.230782308349944e-11
         },
         {
           "branch": 67,
@@ -573,7 +573,7 @@
           "to": 52,
           "pypower_converged": true,
           "pandapower_converged": true,
-          "max_abs_dvm_pu": 1.9072965429245414e-11
+          "max_abs_dvm_pu": 1.907629609831929e-11
         },
         {
           "branch": 68,
@@ -581,7 +581,7 @@
           "to": 53,
           "pypower_converged": true,
           "pandapower_converged": true,
-          "max_abs_dvm_pu": 1.2560619211399171e-11
+          "max_abs_dvm_pu": 1.2561618412121334e-11
         },
         {
           "branch": 69,
@@ -589,7 +589,7 @@
           "to": 54,
           "pypower_converged": true,
           "pandapower_converged": true,
-          "max_abs_dvm_pu": 1.1387668585882693e-11
+          "max_abs_dvm_pu": 1.138045213622263e-11
         },
         {
           "branch": 70,
@@ -597,7 +597,7 @@
           "to": 55,
           "pypower_converged": true,
           "pandapower_converged": true,
-          "max_abs_dvm_pu": 1.1748602091188332e-11
+          "max_abs_dvm_pu": 1.1745493466719381e-11
         },
         {
           "branch": 71,
@@ -605,7 +605,7 @@
           "to": 43,
           "pypower_converged": true,
           "pandapower_converged": true,
-          "max_abs_dvm_pu": 1.7379320205179738e-11
+          "max_abs_dvm_pu": 1.7379209182877275e-11
         },
         {
           "branch": 72,
@@ -613,7 +613,7 @@
           "to": 45,
           "pypower_converged": true,
           "pandapower_converged": true,
-          "max_abs_dvm_pu": 3.696587480561675e-11
+          "max_abs_dvm_pu": 3.696531969410444e-11
         },
         {
           "branch": 73,
@@ -621,7 +621,7 @@
           "to": 56,
           "pypower_converged": true,
           "pandapower_converged": true,
-          "max_abs_dvm_pu": 8.787304217605652e-12
+          "max_abs_dvm_pu": 8.79341044424109e-12
         },
         {
           "branch": 74,
@@ -629,7 +629,7 @@
           "to": 41,
           "pypower_converged": true,
           "pandapower_converged": true,
-          "max_abs_dvm_pu": 1.2276735184002519e-11
+          "max_abs_dvm_pu": 1.2278511540841919e-11
         },
         {
           "branch": 75,
@@ -637,7 +637,7 @@
           "to": 42,
           "pypower_converged": true,
           "pandapower_converged": true,
-          "max_abs_dvm_pu": 1.0585754495195943e-11
+          "max_abs_dvm_pu": 1.0589751298084593e-11
         },
         {
           "branch": 76,
@@ -645,7 +645,7 @@
           "to": 57,
           "pypower_converged": true,
           "pandapower_converged": true,
-          "max_abs_dvm_pu": 9.264367051287081e-12
+          "max_abs_dvm_pu": 9.264145006682156e-12
         },
         {
           "branch": 77,
@@ -653,7 +653,7 @@
           "to": 56,
           "pypower_converged": true,
           "pandapower_converged": true,
-          "max_abs_dvm_pu": 1.1304956970548119e-11
+          "max_abs_dvm_pu": 1.1304845948245656e-11
         },
         {
           "branch": 78,
@@ -661,7 +661,7 @@
           "to": 49,
           "pypower_converged": true,
           "pandapower_converged": true,
-          "max_abs_dvm_pu": 1.2445600106048005e-11
+          "max_abs_dvm_pu": 1.2438383656387941e-11
         },
         {
           "branch": 79,
@@ -669,7 +669,7 @@
           "to": 48,
           "pypower_converged": true,
           "pandapower_converged": true,
-          "max_abs_dvm_pu": 2.3849477948090225e-11
+          "max_abs_dvm_pu": 2.3849922037300075e-11
         },
         {
           "branch": 80,
@@ -677,7 +677,7 @@
           "to": 55,
           "pypower_converged": true,
           "pandapower_converged": true,
-          "max_abs_dvm_pu": 9.21787091101578e-11
+          "max_abs_dvm_pu": 9.217882013246026e-11
         }
       ]
     },
@@ -731,8 +731,22 @@
         }
       },
       "passed": true
+    },
+    "V5": {
+      "name": "Double-circuit split preserves the base case (pi-equivalent augmentation)",
+      "lines_checked": 65,
+      "max_abs_dvm_pu": 8.43769498715119e-15,
+      "max_abs_dva_deg": 2.0605739337042905e-13,
+      "max_abs_dp_mw_other_branches": 1.6120438317557273e-12,
+      "worst_line": 38,
+      "tolerance": 1e-09,
+      "failures": [],
+      "passed": true
     }
   },
-  "runtime_s": 58.8,
-  "all_passed": true
+  "runtime_s": 66.9,
+  "all_passed": true,
+  "v4_note": "V4 retained from the committed report; PFdelta archive is not present in this checkout (see provenance SOURCES: archive not committed).",
+  "unavailable": [],
+  "failed": []
 }

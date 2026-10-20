@@ -9,6 +9,8 @@ export type ProxyLineState = "out" | "derated" | "restored" | "selected" | null;
 interface Props {
   proxyLineIds: number[];
   lineStates?: Record<number, ProxyLineState>;
+  /** Line split into two parallel circuits; the 2nd circuit is not in /network. */
+  splitLineId?: number | null;
   height?: number;
 }
 
@@ -20,7 +22,7 @@ const BUS = "#94A3B8";
 
 const STATE_COLOR: Record<string, string> = { out: OUT, derated: DERATED, restored: RESTORED, selected: "#3B82F6" };
 
-export default function ProxyNetworkMap({ proxyLineIds, lineStates = {}, height = 320 }: Props) {
+export default function ProxyNetworkMap({ proxyLineIds, lineStates = {}, splitLineId = null, height = 320 }: Props) {
   const [net, setNet] = useState<NetworkInfo | null>(null);
 
   useEffect(() => {
@@ -63,7 +65,7 @@ export default function ProxyNetworkMap({ proxyLineIds, lineStates = {}, height 
   };
 
   const selectedBuses = new Set<number>();
-  for (const l of lines) if (selected.has(l.id)) { selectedBuses.add(l.from_bus); selectedBuses.add(l.to_bus); }
+  for (const l of lines) if (selected.has(l.id) || l.id === splitLineId) { selectedBuses.add(l.from_bus); selectedBuses.add(l.to_bus); }
 
   return (
     <div>
@@ -74,6 +76,35 @@ export default function ProxyNetworkMap({ proxyLineIds, lineStates = {}, height 
           const st = statusOf(l.id);
           if (st === "context") {
             return <line key={l.id} x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={IDLE} strokeWidth={1} />;
+          }
+          if (splitLineId != null && l.id === splitLineId) {
+            // Double-circuit split: both circuits share these buses, so bow them
+            // apart to show two physically distinct circuits on one corridor.
+            const [idA, idB] = proxyLineIds;
+            const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+            const dx = b.x - a.x, dy = b.y - a.y;
+            const len = Math.hypot(dx, dy) || 1;
+            const nx = (-dy / len) * 9, ny = (dx / len) * 9;
+            return (
+              <g key={`split-${l.id}`}>
+                {[{ id: idA, sx: nx, sy: ny }, { id: idB, sx: -nx, sy: -ny }].map(({ id, sx, sy }) => {
+                  const cst = lineStates[id] ?? "out";
+                  const color = STATE_COLOR[cst] ?? OUT;
+                  const d = `M ${a.x} ${a.y} Q ${mx + sx} ${my + sy} ${b.x} ${b.y}`;
+                  return (
+                    <g key={id}>
+                      <path d={d} fill="none" stroke={color} strokeWidth={9} opacity={0.2} strokeLinecap="round" />
+                      <path d={d} fill="none" stroke={color} strokeWidth={3.5} strokeLinecap="round"
+                        strokeDasharray={cst === "out" ? "9 5" : cst === "derated" ? "3 3" : undefined} />
+                      <text x={mx + sx * 2.1} y={my + sy * 2.1} textAnchor="middle" fontSize={12} fontWeight={800}
+                        fill={color} stroke="#F8FAFC" strokeWidth={3.5} paintOrder="stroke">
+                        L{id}
+                      </text>
+                    </g>
+                  );
+                })}
+              </g>
+            );
           }
           const color = STATE_COLOR[st] ?? OUT;
           return (
@@ -109,7 +140,7 @@ export default function ProxyNetworkMap({ proxyLineIds, lineStates = {}, height 
           { c: DERATED, label: "Derated", dash: "3 3" },
           { c: RESTORED, label: "Restored", dash: "" },
           { c: IDLE, label: "Healthy", dash: "" },
-        ].map(({ c, label, dash }) => (
+        ].concat(splitLineId != null ? [{ c: "#64748B", label: "2 parallel circuits, 1 corridor", dash: "" }] : []).map(({ c, label, dash }) => (
           <span key={label} style={{ display: "flex", alignItems: "center", gap: 5 }}>
             <svg width={18} height={4}><line x1={0} y1={2} x2={18} y2={2} stroke={c} strokeWidth={3} strokeDasharray={dash || undefined} /></svg>
             {label}

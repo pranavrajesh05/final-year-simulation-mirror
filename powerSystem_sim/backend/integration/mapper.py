@@ -9,7 +9,11 @@ from collections import defaultdict
 from functools import lru_cache
 from pathlib import Path
 
-from backend.integration.criticality import line_criticality, line_pair_candidates
+from backend.integration.criticality import (
+    line_criticality,
+    line_pair_candidates,
+    line_split_candidates,
+)
 from backend.networks.pglib import load_network
 from backend.simulation.contingency import validate_scenario
 from backend.integration.kseb_electrical import corridor_target_x_pu, feeder_impedance
@@ -100,10 +104,10 @@ def _profile_contingencies(
 
 
 @lru_cache(maxsize=1)
-def _mapping_basis() -> tuple[list[dict], list[dict]]:
+def _mapping_basis() -> tuple[list[dict], list[dict], list[dict]]:
     net = load_network()
     catalog = line_criticality(net)
-    return catalog, line_pair_candidates(catalog)
+    return catalog, line_pair_candidates(catalog), line_split_candidates(catalog, len(net.line))
 
 
 def generate_mapping_batch(
@@ -143,13 +147,6 @@ def generate_mapping_batch(
         corridor_id = best_gid
 
     net = load_network()
-    _, candidates = _mapping_basis()
-    by_stratum = {
-        name: [row for row in candidates if row["criticality_stratum"] == name]
-        for name in ("low", "medium", "high")
-    }
-    if any(not values for values in by_stratum.values()):
-        raise RuntimeError("Unable to construct line-pair candidates in every criticality stratum")
 
     resolved_event_id = bundle["metadata"]["event_id"]
     bundle_path = _event_bundle_path(resolved_event_id)
@@ -182,17 +179,32 @@ def generate_mapping_batch(
     ]
     target_x_pu = corridor_target_x_pu(corridor_props)
 
+    # Candidate family. With a KSEB reactance target, each candidate is a line
+    # to split into two parallel circuits (networks/double_circuit.py): the
+    # pi-equivalent is unchanged, so the base case is identical, but the proxy
+    # becomes a genuine parallel double circuit - the real failure mode - whose
+    # per-circuit reactance is 2*X_k and can be matched to the corridor.
+    # Without a target there is nothing to match, so fall back to the published
+    # network's own line pairs, which are almost all series-adjacent.
+    _, pair_candidates, split_candidates = _mapping_basis()
+    use_split = target_x_pu is not None
+    candidates = split_candidates if use_split else pair_candidates
+    by_stratum = {
+        name: [row for row in candidates if row["criticality_stratum"] == name]
+        for name in ("low", "medium", "high")
+    }
+    if any(not values for values in by_stratum.values()):
+        raise RuntimeError("Unable to construct line candidates in every criticality stratum")
+
     rng = random.Random(seed)
     shuffled: dict[str, list[dict]] = {}
     for name, rows in by_stratum.items():
         pool = list(rows)
         rng.shuffle(pool)
         if target_x_pu is not None:
-            # Nearest-reactance first; the seeded shuffle only breaks ties.
-            # Relation is deliberately NOT promoted here: IEEE-57's single
-            # parallel pair sits at X = 1.21 pu, far from any Kerala corridor,
-            # so forcing it in would trade electrical magnitude for topology.
-            # Each mapping reports its own pair_relation instead.
+            # Nearest per-circuit reactance first; the seeded shuffle only
+            # breaks ties. Every split candidate is already a parallel pair, so
+            # topology and magnitude are satisfied together.
             pool.sort(key=lambda c: abs(c.get("mean_x_pu", 0.0) - target_x_pu))
         shuffled[name] = pool
     mappings = []
@@ -208,6 +220,9 @@ def generate_mapping_batch(
         candidate = pool[counters[stratum] % len(pool)]
         counters[stratum] += 1
         proxy_ids = list(candidate["line_ids"])
+        split_line_id = candidate.get("split_line_id")
+        # Validate against the network the simulator will actually build.
+        scenario_net = load_network(split_line=split_line_id) if split_line_id is not None else net
 
         # Mirrored assignment: variant B swaps the out/derated assignment
         assignment_variant = "A"
@@ -230,7 +245,8 @@ def generate_mapping_batch(
             "exposure_evidence": "EXACT_GEOMETRY",
             "damage_rule_id": f"PARALLEL_CORRIDOR_{profile.upper()}_V1",
             "mapping_batch_id": batch_id,
-            "mapping_method": "balanced-criticality-strata/corridor-pair",
+            "mapping_method": ("balanced-criticality-strata/double-circuit-split"
+                               if use_split else "balanced-criticality-strata/corridor-pair"),
             "mapping_seed": seed,
             "proxy_criticality_stratum": stratum,
             "assumption_ids": assumption_ids,
@@ -247,13 +263,21 @@ def generate_mapping_batch(
             "source": "flood_pipeline",
             "contingencies": contingencies,
         }
-        errors = validate_scenario(net, scenario)
+        if split_line_id is not None:
+            # The simulator rebuilds this augmentation before applying damage.
+            scenario["network_augmentation"] = {
+                "type": "double_circuit_split",
+                "split_line": split_line_id,
+                "circuits": proxy_ids,
+            }
+        errors = validate_scenario(scenario_net, scenario)
         if errors:
             raise RuntimeError("Generated invalid scenario: " + "; ".join(errors))
         mappings.append({
             "mapping_index": index + 1,
             "criticality_stratum": stratum,
             "pair_relation": candidate["relation"],
+            "split_line_id": split_line_id,
             "proxy_mean_x_pu": candidate.get("mean_x_pu"),
             "x_pu_abs_error": (round(abs(candidate.get("mean_x_pu", 0.0) - target_x_pu), 8)
                                if target_x_pu is not None else None),
@@ -287,9 +311,18 @@ def generate_mapping_batch(
     if is_kseb:
         # Audit trail for how the proxy pairs were chosen.
         result["proxy_selection"] = {
-            "criterion": ("nearest per-unit series reactance to the KSEB corridor, "
-                          "within balanced criticality strata")
-            if target_x_pu is not None else "balanced criticality strata only",
+            "criterion": ("nearest per-circuit series reactance to the KSEB corridor, "
+                          "within balanced criticality strata; each candidate is an "
+                          "equivalence-preserving double-circuit split, so the proxy is "
+                          "a genuine parallel pair")
+            if use_split else "balanced criticality strata only",
+            "candidate_family": "double_circuit_split" if use_split else "published_line_pairs",
+            "augmentation": ({
+                "type": "double_circuit_split",
+                "rule": "line k -> two parallel circuits, each 2Z and B/2",
+                "equivalence": "pi-equivalent unchanged; base-case power flow identical",
+                "per_circuit_x_pu": "2 * X_k",
+            } if use_split else None),
             "target_x_pu": round(target_x_pu, 6) if target_x_pu is not None else None,
             "impedance_source": "CEA Manual on Transmission Planning Criteria 2023",
             "feeder_impedances": [

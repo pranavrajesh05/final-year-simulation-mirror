@@ -71,6 +71,13 @@ ASSUMPTIONS = [
     {"parameter": "CRANKING_CURTAIL_MAX_MW", "value": config.CRANKING_CURTAIL_MAX_MW, "meaning": "max temporary load curtailment to energize a cranking path"},
     {"parameter": "SCORE_WEIGHTS", "value": config.SCORE_WEIGHTS, "meaning": "hand-set baseline weights of S(a)"},
     {"parameter": "Kerala mapping", "value": "illustrative", "meaning": "IEEE-57 is a benchmark abstraction, not the KSEB network"},
+    {"parameter": "KSEB feeder impedance", "value": "CEA Manual on Transmission Planning Criteria 2023",
+     "meaning": "X_pu = x_pu_per_km[voltage class] * length_km, at 100 MVA base; the one physical "
+                "quantity crossing from KSEB into proxy selection. Classes CEA does not tabulate "
+                "(110, 33, 320 kV) are rescaled by (kV_published / kV_target)^2 and flagged cea_derived"},
+    {"parameter": "double_circuit_split", "value": "line k -> two parallel circuits, each 2Z and B/2",
+     "meaning": "equivalence-preserving augmentation so a KSEB parallel corridor maps onto a genuine "
+                "parallel pair; pi-equivalent unchanged, verified by validation check V5 over all 65 lines"},
 ]
 
 

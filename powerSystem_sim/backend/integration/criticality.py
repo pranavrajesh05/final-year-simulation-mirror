@@ -149,3 +149,35 @@ def line_pair_candidates(catalog: list[dict]) -> list[dict]:
     for rank, row in enumerate(ordered):
         row["criticality_stratum"] = "low" if rank < count / 3 else "medium" if rank < 2 * count / 3 else "high"
     return ordered
+
+
+def line_split_candidates(catalog: list[dict], base_line_count: int) -> list[dict]:
+    """Double-circuit split candidates: each line, viewed as a parallel corridor.
+
+    Splitting line k produces two parallel circuits of per-circuit reactance
+    2*X_k with an unchanged pi-equivalent (see networks/double_circuit.py), so
+    each line in the catalog is one candidate parallel corridor. The second
+    circuit is appended to the line table, hence index `base_line_count`.
+    """
+    output = []
+    for row in catalog:
+        output.append({
+            "line_ids": [int(row["id"]), int(base_line_count)],
+            "split_line_id": int(row["id"]),
+            "relation": "parallel",
+            "mean_criticality": row["criticality_score"],
+            "mean_x_pu": round(2.0 * row.get("x_pu", 0.0), 8),
+            "criticality_stratum": row["criticality_stratum"],
+            # One descriptor per circuit. Each carries half the corridor's
+            # thermal rating and double its reactance, matching the split.
+            "line_descriptors": [
+                {**row,
+                 "id": int(cid),
+                 "name": f"{row['name']}_C{n}",
+                 "rating_mva": round(float(row.get("rating_mva") or 0.0) / 2.0, 1),
+                 "x_pu": round(2.0 * row.get("x_pu", 0.0), 8),
+                 "circuit": n}
+                for n, cid in enumerate((row["id"], base_line_count), start=1)
+            ],
+        })
+    return sorted(output, key=lambda r: (r["mean_criticality"], r["line_ids"]))

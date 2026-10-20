@@ -68,12 +68,20 @@ class SubstationMeta(BaseModel):
     feeder_code: str | None = None
 
 
+class NetworkAugmentation(BaseModel):
+    """Equivalence-preserving double-circuit split carried by a mapped scenario."""
+    type: str = "double_circuit_split"
+    split_line: int = Field(ge=0)
+    circuits: list[int] = Field(default_factory=list)
+
+
 class ScenarioIn(BaseModel):
     id: str = Field(default="CUSTOM", pattern=r"^[A-Za-z0-9_-]{1,40}$")
     name: str = "Custom scenario"
     description: str = ""
     source: str = "flood_pipeline"
     contingencies: list[Contingency]
+    network_augmentation: NetworkAugmentation | None = None
     flood_substations: list[SubstationMeta] = Field(default_factory=list)
 
 
@@ -453,7 +461,8 @@ def _inject_substation_steps(result: dict, substations: list[dict]) -> dict:
 def custom(body: ScenarioIn):
     flood_substations = [s.model_dump(exclude_none=True) for s in body.flood_substations]
     scenario = body.model_dump(exclude_none=True, exclude={"flood_substations"})
-    errors = validate_scenario(load_network(), scenario)
+    aug = scenario.get("network_augmentation") or {}
+    errors = validate_scenario(load_network(split_line=aug.get("split_line")), scenario)
     if errors:
         raise HTTPException(422, "; ".join(errors))
     _custom[scenario["id"]] = scenario

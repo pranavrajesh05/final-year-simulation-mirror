@@ -1,0 +1,536 @@
+{
+  "batch_id": "kerala_nrsc_aug_2026_conservative_N6_S7_kerala_nrsc_aug_2026_KSE",
+  "event_id": "kerala_nrsc_aug_2026",
+  "profile": "conservative",
+  "ensemble_size": 6,
+  "seed": 7,
+  "exposure_sha256": "7d8818637637bbdaa1599d3f57392dc60678eab9d14c22d8ce53818700c65884",
+  "topology_source": "kseb_pse_v3.2",
+  "mirrored_assignment": false,
+  "mirrored_assignment_note": null,
+  "claim": "Scenario anchored on real KSEB feeder topology (pse.kseb.in v3.2). IEEE-57 used as power-flow proxy; restoration ordering reflects actual feeder hierarchy.",
+  "criticality_use": "Stratification only; flood exposure does not imply electrical criticality.",
+  "mappings": [
+    {
+      "mapping_index": 1,
+      "criticality_stratum": "low",
+      "pair_relation": "parallel",
+      "split_line_id": 51,
+      "proxy_mean_x_pu": 0.0466,
+      "x_pu_abs_error": 0.02929704,
+      "source_asset_ids": [
+        "kseb_400kv_4MDKZ_I",
+        "kseb_400kv_4MDKZ_II"
+      ],
+      "proxy_line_ids": [
+        51,
+        65
+      ],
+      "proxy_descriptors": [
+        {
+          "id": 51,
+          "name": "L51",
+          "from_bus": 47,
+          "to_bus": 48,
+          "voltage_kv": 1.0,
+          "rating_mva": 992.9999999999999,
+          "x_pu": 0.0233,
+          "baseline_loading_pct": 1.744855,
+          "edge_betweenness": 0.03650794,
+          "incident_load_mw": 29.7,
+          "bridge": false,
+          "n1_impact": 0.15,
+          "criticality_score": 0.0736891,
+          "criticality_rank": 7,
+          "criticality_stratum": "low"
+        }
+      ],
+      "assignment_variant": null,
+      "scenario": {
+        "id": "GEO_CONS_001",
+        "name": "kerala_nrsc_aug_2026 conservative proxy 1",
+        "description": "Real flood exposure transferred to an IEEE-57 benchmark proxy.",
+        "source": "flood_pipeline",
+        "contingencies": [
+          {
+            "component_type": "line",
+            "id": 51,
+            "status": "out",
+            "risk": "high",
+            "source_asset_ids": [
+              "kseb_400kv_4MDKZ_I"
+            ],
+            "source_event_id": "kerala_nrsc_aug_2026",
+            "exposure_evidence": "EXACT_GEOMETRY",
+            "damage_rule_id": "PARALLEL_CORRIDOR_CONSERVATIVE_V1",
+            "mapping_batch_id": "kerala_nrsc_aug_2026_conservative_N6_S7_kerala_nrsc_aug_2026_KSE",
+            "mapping_method": "balanced-criticality-strata/double-circuit-split",
+            "mapping_seed": 7,
+            "proxy_criticality_stratum": "low",
+            "assumption_ids": [
+              "DAMAGE_PROFILE_CONSERVATIVE",
+              "IEEE57_BENCHMARK_PROXY",
+              "KSEB_REAL_TOPOLOGY"
+            ],
+            "note": "Real KSEB corridor: Madakkathara - Kozhikode I (400 kV) & Madakkathara - Kozhikode II (400 kV). IEEE-57 used as power-flow proxy; restoration priority reflects real feeder hierarchy."
+          }
+        ],
+        "network_augmentation": {
+          "type": "double_circuit_split",
+          "split_line": 51,
+          "circuits": [
+            51,
+            65
+          ]
+        }
+      }
+    },
+    {
+      "mapping_index": 2,
+      "criticality_stratum": "medium",
+      "pair_relation": "parallel",
+      "split_line_id": 29,
+      "proxy_mean_x_pu": 0.0304,
+      "x_pu_abs_error": 0.01309704,
+      "source_asset_ids": [
+        "kseb_400kv_4MDKZ_I",
+        "kseb_400kv_4MDKZ_II"
+      ],
+      "proxy_line_ids": [
+        29,
+        65
+      ],
+      "proxy_descriptors": [
+        {
+          "id": 29,
+          "name": "L29",
+          "from_bus": 22,
+          "to_bus": 23,
+          "voltage_kv": 1.0,
+          "rating_mva": 1617.0,
+          "x_pu": 0.0152,
+          "baseline_loading_pct": 0.729996,
+          "edge_betweenness": 0.13790428,
+          "incident_load_mw": 6.3,
+          "bridge": false,
+          "n1_impact": 0.1597,
+          "criticality_score": 0.23085917,
+          "criticality_rank": 41,
+          "criticality_stratum": "medium"
+        }
+      ],
+      "assignment_variant": null,
+      "scenario": {
+        "id": "GEO_CONS_002",
+        "name": "kerala_nrsc_aug_2026 conservative proxy 2",
+        "description": "Real flood exposure transferred to an IEEE-57 benchmark proxy.",
+        "source": "flood_pipeline",
+        "contingencies": [
+          {
+            "component_type": "line",
+            "id": 29,
+            "status": "out",
+            "risk": "high",
+            "source_asset_ids": [
+              "kseb_400kv_4MDKZ_I"
+            ],
+            "source_event_id": "kerala_nrsc_aug_2026",
+            "exposure_evidence": "EXACT_GEOMETRY",
+            "damage_rule_id": "PARALLEL_CORRIDOR_CONSERVATIVE_V1",
+            "mapping_batch_id": "kerala_nrsc_aug_2026_conservative_N6_S7_kerala_nrsc_aug_2026_KSE",
+            "mapping_method": "balanced-criticality-strata/double-circuit-split",
+            "mapping_seed": 7,
+            "proxy_criticality_stratum": "medium",
+            "assumption_ids": [
+              "DAMAGE_PROFILE_CONSERVATIVE",
+              "IEEE57_BENCHMARK_PROXY",
+              "KSEB_REAL_TOPOLOGY"
+            ],
+            "note": "Real KSEB corridor: Madakkathara - Kozhikode I (400 kV) & Madakkathara - Kozhikode II (400 kV). IEEE-57 used as power-flow proxy; restoration priority reflects real feeder hierarchy."
+          }
+        ],
+        "network_augmentation": {
+          "type": "double_circuit_split",
+          "split_line": 29,
+          "circuits": [
+            29,
+            65
+          ]
+        }
+      }
+    },
+    {
+      "mapping_index": 3,
+      "criticality_stratum": "high",
+      "pair_relation": "parallel",
+      "split_line_id": 46,
+      "proxy_mean_x_pu": 0.059,
+      "x_pu_abs_error": 0.04169704,
+      "source_asset_ids": [
+        "kseb_400kv_4MDKZ_I",
+        "kseb_400kv_4MDKZ_II"
+      ],
+      "proxy_line_ids": [
+        46,
+        65
+      ],
+      "proxy_descriptors": [
+        {
+          "id": 46,
+          "name": "L46",
+          "from_bus": 22,
+          "to_bus": 38,
+          "voltage_kv": 1.0,
+          "rating_mva": 834.0,
+          "x_pu": 0.0295,
+          "baseline_loading_pct": 1.396807,
+          "edge_betweenness": 0.18536669,
+          "incident_load_mw": 14.0,
+          "bridge": false,
+          "n1_impact": 0.1169,
+          "criticality_score": 0.31515632,
+          "criticality_rank": 56,
+          "criticality_stratum": "high"
+        }
+      ],
+      "assignment_variant": null,
+      "scenario": {
+        "id": "GEO_CONS_003",
+        "name": "kerala_nrsc_aug_2026 conservative proxy 3",
+        "description": "Real flood exposure transferred to an IEEE-57 benchmark proxy.",
+        "source": "flood_pipeline",
+        "contingencies": [
+          {
+            "component_type": "line",
+            "id": 46,
+            "status": "out",
+            "risk": "high",
+            "source_asset_ids": [
+              "kseb_400kv_4MDKZ_I"
+            ],
+            "source_event_id": "kerala_nrsc_aug_2026",
+            "exposure_evidence": "EXACT_GEOMETRY",
+            "damage_rule_id": "PARALLEL_CORRIDOR_CONSERVATIVE_V1",
+            "mapping_batch_id": "kerala_nrsc_aug_2026_conservative_N6_S7_kerala_nrsc_aug_2026_KSE",
+            "mapping_method": "balanced-criticality-strata/double-circuit-split",
+            "mapping_seed": 7,
+            "proxy_criticality_stratum": "high",
+            "assumption_ids": [
+              "DAMAGE_PROFILE_CONSERVATIVE",
+              "IEEE57_BENCHMARK_PROXY",
+              "KSEB_REAL_TOPOLOGY"
+            ],
+            "note": "Real KSEB corridor: Madakkathara - Kozhikode I (400 kV) & Madakkathara - Kozhikode II (400 kV). IEEE-57 used as power-flow proxy; restoration priority reflects real feeder hierarchy."
+          }
+        ],
+        "network_augmentation": {
+          "type": "double_circuit_split",
+          "split_line": 46,
+          "circuits": [
+            46,
+            65
+          ]
+        }
+      }
+    },
+    {
+      "mapping_index": 4,
+      "criticality_stratum": "low",
+      "pair_relation": "parallel",
+      "split_line_id": 0,
+      "proxy_mean_x_pu": 0.056,
+      "x_pu_abs_error": 0.03869704,
+      "source_asset_ids": [
+        "kseb_400kv_4MDKZ_I",
+        "kseb_400kv_4MDKZ_II"
+      ],
+      "proxy_line_ids": [
+        0,
+        65
+      ],
+      "proxy_descriptors": [
+        {
+          "id": 0,
+          "name": "L0",
+          "from_bus": 1,
+          "to_bus": 2,
+          "voltage_kv": 1.0,
+          "rating_mva": 1005.0,
+          "x_pu": 0.028,
+          "baseline_loading_pct": 4.001336,
+          "edge_betweenness": 0.02137114,
+          "incident_load_mw": 58.0,
+          "bridge": false,
+          "n1_impact": 0.0885,
+          "criticality_score": 0.06738014,
+          "criticality_rank": 5,
+          "criticality_stratum": "low"
+        }
+      ],
+      "assignment_variant": null,
+      "scenario": {
+        "id": "GEO_CONS_004",
+        "name": "kerala_nrsc_aug_2026 conservative proxy 4",
+        "description": "Real flood exposure transferred to an IEEE-57 benchmark proxy.",
+        "source": "flood_pipeline",
+        "contingencies": [
+          {
+            "component_type": "line",
+            "id": 0,
+            "status": "out",
+            "risk": "high",
+            "source_asset_ids": [
+              "kseb_400kv_4MDKZ_I"
+            ],
+            "source_event_id": "kerala_nrsc_aug_2026",
+            "exposure_evidence": "EXACT_GEOMETRY",
+            "damage_rule_id": "PARALLEL_CORRIDOR_CONSERVATIVE_V1",
+            "mapping_batch_id": "kerala_nrsc_aug_2026_conservative_N6_S7_kerala_nrsc_aug_2026_KSE",
+            "mapping_method": "balanced-criticality-strata/double-circuit-split",
+            "mapping_seed": 7,
+            "proxy_criticality_stratum": "low",
+            "assumption_ids": [
+              "DAMAGE_PROFILE_CONSERVATIVE",
+              "IEEE57_BENCHMARK_PROXY",
+              "KSEB_REAL_TOPOLOGY"
+            ],
+            "note": "Real KSEB corridor: Madakkathara - Kozhikode I (400 kV) & Madakkathara - Kozhikode II (400 kV). IEEE-57 used as power-flow proxy; restoration priority reflects real feeder hierarchy."
+          }
+        ],
+        "network_augmentation": {
+          "type": "double_circuit_split",
+          "split_line": 0,
+          "circuits": [
+            0,
+            65
+          ]
+        }
+      }
+    },
+    {
+      "mapping_index": 5,
+      "criticality_stratum": "medium",
+      "pair_relation": "parallel",
+      "split_line_id": 2,
+      "proxy_mean_x_pu": 0.0732,
+      "x_pu_abs_error": 0.05589704,
+      "source_asset_ids": [
+        "kseb_400kv_4MDKZ_I",
+        "kseb_400kv_4MDKZ_II"
+      ],
+      "proxy_line_ids": [
+        2,
+        65
+      ],
+      "proxy_descriptors": [
+        {
+          "id": 2,
+          "name": "L2",
+          "from_bus": 3,
+          "to_bus": 4,
+          "voltage_kv": 1.0,
+          "rating_mva": 767.0,
+          "x_pu": 0.0366,
+          "baseline_loading_pct": 6.611688,
+          "edge_betweenness": 0.06952799,
+          "incident_load_mw": 41.0,
+          "bridge": false,
+          "n1_impact": 0.1231,
+          "criticality_score": 0.1555468,
+          "criticality_rank": 28,
+          "criticality_stratum": "medium"
+        }
+      ],
+      "assignment_variant": null,
+      "scenario": {
+        "id": "GEO_CONS_005",
+        "name": "kerala_nrsc_aug_2026 conservative proxy 5",
+        "description": "Real flood exposure transferred to an IEEE-57 benchmark proxy.",
+        "source": "flood_pipeline",
+        "contingencies": [
+          {
+            "component_type": "line",
+            "id": 2,
+            "status": "out",
+            "risk": "high",
+            "source_asset_ids": [
+              "kseb_400kv_4MDKZ_I"
+            ],
+            "source_event_id": "kerala_nrsc_aug_2026",
+            "exposure_evidence": "EXACT_GEOMETRY",
+            "damage_rule_id": "PARALLEL_CORRIDOR_CONSERVATIVE_V1",
+            "mapping_batch_id": "kerala_nrsc_aug_2026_conservative_N6_S7_kerala_nrsc_aug_2026_KSE",
+            "mapping_method": "balanced-criticality-strata/double-circuit-split",
+            "mapping_seed": 7,
+            "proxy_criticality_stratum": "medium",
+            "assumption_ids": [
+              "DAMAGE_PROFILE_CONSERVATIVE",
+              "IEEE57_BENCHMARK_PROXY",
+              "KSEB_REAL_TOPOLOGY"
+            ],
+            "note": "Real KSEB corridor: Madakkathara - Kozhikode I (400 kV) & Madakkathara - Kozhikode II (400 kV). IEEE-57 used as power-flow proxy; restoration priority reflects real feeder hierarchy."
+          }
+        ],
+        "network_augmentation": {
+          "type": "double_circuit_split",
+          "split_line": 2,
+          "circuits": [
+            2,
+            65
+          ]
+        }
+      }
+    },
+    {
+      "mapping_index": 6,
+      "criticality_stratum": "high",
+      "pair_relation": "parallel",
+      "split_line_id": 42,
+      "proxy_mean_x_pu": 0.0732,
+      "x_pu_abs_error": 0.05589704,
+      "source_asset_ids": [
+        "kseb_400kv_4MDKZ_I",
+        "kseb_400kv_4MDKZ_II"
+      ],
+      "proxy_line_ids": [
+        42,
+        65
+      ],
+      "proxy_descriptors": [
+        {
+          "id": 42,
+          "name": "L42",
+          "from_bus": 36,
+          "to_bus": 37,
+          "voltage_kv": 1.0,
+          "rating_mva": 629.0,
+          "x_pu": 0.0366,
+          "baseline_loading_pct": 2.871674,
+          "edge_betweenness": 0.1271169,
+          "incident_load_mw": 0.0,
+          "bridge": false,
+          "n1_impact": 1.5531,
+          "criticality_score": 0.28292487,
+          "criticality_rank": 50,
+          "criticality_stratum": "high"
+        }
+      ],
+      "assignment_variant": null,
+      "scenario": {
+        "id": "GEO_CONS_006",
+        "name": "kerala_nrsc_aug_2026 conservative proxy 6",
+        "description": "Real flood exposure transferred to an IEEE-57 benchmark proxy.",
+        "source": "flood_pipeline",
+        "contingencies": [
+          {
+            "component_type": "line",
+            "id": 42,
+            "status": "out",
+            "risk": "high",
+            "source_asset_ids": [
+              "kseb_400kv_4MDKZ_I"
+            ],
+            "source_event_id": "kerala_nrsc_aug_2026",
+            "exposure_evidence": "EXACT_GEOMETRY",
+            "damage_rule_id": "PARALLEL_CORRIDOR_CONSERVATIVE_V1",
+            "mapping_batch_id": "kerala_nrsc_aug_2026_conservative_N6_S7_kerala_nrsc_aug_2026_KSE",
+            "mapping_method": "balanced-criticality-strata/double-circuit-split",
+            "mapping_seed": 7,
+            "proxy_criticality_stratum": "high",
+            "assumption_ids": [
+              "DAMAGE_PROFILE_CONSERVATIVE",
+              "IEEE57_BENCHMARK_PROXY",
+              "KSEB_REAL_TOPOLOGY"
+            ],
+            "note": "Real KSEB corridor: Madakkathara - Kozhikode I (400 kV) & Madakkathara - Kozhikode II (400 kV). IEEE-57 used as power-flow proxy; restoration priority reflects real feeder hierarchy."
+          }
+        ],
+        "network_augmentation": {
+          "type": "double_circuit_split",
+          "split_line": 42,
+          "circuits": [
+            42,
+            65
+          ]
+        }
+      }
+    }
+  ],
+  "proxy_selection": {
+    "criterion": "nearest per-circuit series reactance to the KSEB corridor, within balanced criticality strata; each candidate is an equivalence-preserving double-circuit split, so the proxy is a genuine parallel pair",
+    "candidate_family": "double_circuit_split",
+    "augmentation": {
+      "type": "double_circuit_split",
+      "rule": "line k -> two parallel circuits, each 2Z and B/2",
+      "equivalence": "pi-equivalent unchanged; base-case power flow identical",
+      "per_circuit_x_pu": "2 * X_k"
+    },
+    "target_x_pu": 0.017303,
+    "impedance_source": "CEA Manual on Transmission Planning Criteria 2023",
+    "feeder_impedances": [
+      {
+        "asset_id": "kseb_400kv_4MDKZ_I",
+        "voltage_kv": 400,
+        "length_km": 90.001,
+        "r_pu": 0.0016200180000000002,
+        "x_pu": 0.017307192300000003,
+        "b_pu": 0.54180602,
+        "conductor": "Twin ACSR Moose",
+        "circuit": "D/C",
+        "cea_derived": false,
+        "source": "CEA Manual on Transmission Planning Criteria 2023"
+      },
+      {
+        "asset_id": "kseb_400kv_4MDKZ_II",
+        "voltage_kv": 400,
+        "length_km": 89.957,
+        "r_pu": 0.0016192259999999999,
+        "x_pu": 0.0172987311,
+        "b_pu": 0.54154114,
+        "conductor": "Twin ACSR Moose",
+        "circuit": "D/C",
+        "cea_derived": false,
+        "source": "CEA Manual on Transmission Planning Criteria 2023"
+      }
+    ]
+  },
+  "kseb_exposed_corridor": {
+    "kseb_400kv_4MDKZ_I": "Madakkathara - Kozhikode I (400 kV)",
+    "kseb_400kv_4MDKZ_II": "Madakkathara - Kozhikode II (400 kV)"
+  },
+  "kseb_source_feeders": [
+    {
+      "asset_id": "kseb_400kv_4MDKZ_I",
+      "asset_role": "transmission_line",
+      "source": "kseb_pse",
+      "feeder_code": "4MDKZ I",
+      "name": "Madakkathara - Kozhikode I",
+      "voltage_kv": 400,
+      "length_km": 90.001,
+      "owner": "Other",
+      "status": "In service",
+      "scenario_eligible": true,
+      "flood_exposed": true,
+      "corridor_group_id": "kerala_nrsc_aug_2026_KSEB_CORRIDOR_1",
+      "exclusion_reason": null,
+      "corridor_base": "Madakkathara - Kozhikode"
+    },
+    {
+      "asset_id": "kseb_400kv_4MDKZ_II",
+      "asset_role": "transmission_line",
+      "source": "kseb_pse",
+      "feeder_code": "4MDKZ II",
+      "name": "Madakkathara - Kozhikode II",
+      "voltage_kv": 400,
+      "length_km": 89.957,
+      "owner": "Other",
+      "status": "In service",
+      "scenario_eligible": true,
+      "flood_exposed": true,
+      "corridor_group_id": "kerala_nrsc_aug_2026_KSEB_CORRIDOR_1",
+      "exclusion_reason": null,
+      "corridor_base": "Madakkathara - Kozhikode"
+    }
+  ],
+  "flood_exposed_substations": []
+}

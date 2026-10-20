@@ -1,5 +1,5 @@
 {
-  "generated": "2026-09-18 01:21:07",
+  "generated": "2026-10-21 01:22:13",
   "sources": [
     {
       "id": "pglib_case57",
@@ -54,7 +54,7 @@
       "citation": "PF\u0394: A Benchmark Dataset for Power Flow..., NeurIPS 2025 Datasets & Benchmarks, arXiv:2510.22048",
       "local": "data/external/pfdelta/case57 (sample extracted; archive not committed)",
       "sha256": null,
-      "present": true
+      "present": false
     },
     {
       "id": "ieee_pes_tr135",
@@ -93,6 +93,16 @@
       "parameter": "SUBSTATION_RESTORE_H",
       "value": 72.0,
       "meaning": "flooded substation dewatering + inspection"
+    },
+    {
+      "parameter": "SUBSTATION_RESTORE_KV_FRACTION",
+      "value": {
+        "220": 1.0,
+        "110": 0.5,
+        "66": 0.333,
+        "33": 0.167
+      },
+      "meaning": "fraction of SUBSTATION_RESTORE_H by KSEB voltage class (smaller switchyard, fewer bays to test)"
     },
     {
       "parameter": "BLACK_START_FUELS",
@@ -149,6 +159,16 @@
       "parameter": "Kerala mapping",
       "value": "illustrative",
       "meaning": "IEEE-57 is a benchmark abstraction, not the KSEB network"
+    },
+    {
+      "parameter": "KSEB feeder impedance",
+      "value": "CEA Manual on Transmission Planning Criteria 2023",
+      "meaning": "X_pu = x_pu_per_km[voltage class] * length_km, at 100 MVA base; the one physical quantity crossing from KSEB into proxy selection. Classes CEA does not tabulate (110, 33, 320 kV) are rescaled by (kV_published / kV_target)^2 and flagged cea_derived"
+    },
+    {
+      "parameter": "double_circuit_split",
+      "value": "line k -> two parallel circuits, each 2Z and B/2",
+      "meaning": "equivalence-preserving augmentation so a KSEB parallel corridor maps onto a genuine parallel pair; pi-equivalent unchanged, verified by validation check V5 over all 65 lines"
     }
   ]
 }

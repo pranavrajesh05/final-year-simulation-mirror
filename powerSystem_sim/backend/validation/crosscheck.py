@@ -254,13 +254,76 @@ def v4_pfdelta(max_per_type: int = 100) -> dict:
     return out
 
 
+def v5_double_circuit_equivalence(tol: float = 1e-9) -> dict:
+    """Every double-circuit split leaves the base-case power flow unchanged.
+
+    Splitting line k into two parallel circuits of 2Z and B/2 preserves the
+    branch pi-equivalent exactly, so bus voltages, angles and all other branch
+    flows must be identical. This is what licenses using the augmented network
+    while still citing the published IEEE-57 results.
+    """
+    import numpy as np
+
+    from backend.networks.pglib import load_network
+    from backend.simulation.powerflow import run_ac
+
+    base = load_network()
+    if not run_ac(base):
+        return {"name": "Double-circuit split preserves the base case", "passed": False,
+                "error": "base case did not converge"}
+
+    worst = {"dvm_pu": 0.0, "dva_deg": 0.0, "dp_mw": 0.0}
+    worst_line = None
+    checked = 0
+    failures = []
+
+    for line_id in list(base.line.index):
+        aug = load_network(split_line=int(line_id))
+        if not run_ac(aug):
+            failures.append({"line": int(line_id), "reason": "augmented case did not converge"})
+            continue
+        checked += 1
+        dvm = float(np.abs(base.res_bus.vm_pu.values - aug.res_bus.vm_pu.values).max())
+        dva = float(np.abs(base.res_bus.va_degree.values - aug.res_bus.va_degree.values).max())
+        others = [i for i in base.line.index if i != line_id]
+        dp = float(np.abs(base.res_line.p_from_mw[others].values
+                          - aug.res_line.p_from_mw[others].values).max())
+        # The two circuits must also split the original flow evenly and sum to it.
+        orig = float(base.res_line.p_from_mw[line_id])
+        pair = float(aug.res_line.p_from_mw[line_id]) + float(aug.res_line.p_from_mw[len(base.line)])
+        dsum = abs(orig - pair)
+        if max(dvm, dva, dp, dsum) > tol:
+            failures.append({"line": int(line_id), "dvm_pu": dvm, "dva_deg": dva,
+                             "dp_mw": dp, "dflow_sum_mw": dsum})
+        if dvm > worst["dvm_pu"]:
+            worst = {"dvm_pu": dvm, "dva_deg": dva, "dp_mw": dp}
+            worst_line = int(line_id)
+
+    return {
+        "name": "Double-circuit split preserves the base case (pi-equivalent augmentation)",
+        "lines_checked": checked,
+        "max_abs_dvm_pu": worst["dvm_pu"],
+        "max_abs_dva_deg": worst["dva_deg"],
+        "max_abs_dp_mw_other_branches": worst["dp_mw"],
+        "worst_line": worst_line,
+        "tolerance": tol,
+        "failures": failures,
+        "passed": not failures and checked > 0,
+    }
+
+
 def run_all(pfdelta_samples: int = 100) -> dict:
     t = time.time()
     report = {"generated": time.strftime("%Y-%m-%d %H:%M:%S"),
               "checks": {"V1": v1_base_case(), "V2": v2_opf_objective(), "V3": v3_n1_sweep(),
-                         "V4": v4_pfdelta(pfdelta_samples)}}
+                         "V4": v4_pfdelta(pfdelta_samples),
+                         "V5": v5_double_circuit_equivalence()}}
     report["runtime_s"] = round(time.time() - t, 1)
-    report["all_passed"] = all(c.get("passed") is not False for c in report["checks"].values())
+    # A check with passed=None did not run (missing data). It is not a failure,
+    # but it must not be reported as a pass either.
+    report["unavailable"] = [k for k, c in report["checks"].items() if c.get("passed") is None]
+    report["failed"] = [k for k, c in report["checks"].items() if c.get("passed") is False]
+    report["all_passed"] = not report["failed"] and not report["unavailable"]
     config.VALIDATION_DIR.mkdir(parents=True, exist_ok=True)
     (config.VALIDATION_DIR / "validation_report.json").write_text(json.dumps(report, indent=2, default=float))
     return report
