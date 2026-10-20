@@ -473,6 +473,54 @@ def validation():
     return json.loads(f.read_text())
 
 
+@app.get("/cea/line-constants")
+def cea_line_constants():
+    """CEA standard line constants used to recover KSEB feeder impedance."""
+    from backend.integration.kseb_electrical import CEA_BASE_MVA, LINE_PARAMS
+
+    rows = []
+    for kv in sorted(LINE_PARAMS, reverse=True):
+        p = LINE_PARAMS[kv]
+        rows.append({
+            "voltage_kv": kv,
+            "r_pu_per_km": p["r"],
+            "x_pu_per_km": p["x"],
+            "b_pu_per_km": p["b"],
+            "conductor": p["conductor"],
+            "circuit": p["circuit"],
+            "derived": p["derived"],
+            "derived_from_kv": p.get("derived_from_kv"),
+        })
+
+    ieee = load_network()
+    xs = sorted(
+        (float(r.x_ohm_per_km) * float(r.length_km))
+        / ((float(ieee.bus.at[int(r.from_bus), "vn_kv"]) ** 2) / float(ieee.sn_mva))
+        for _, r in ieee.line.iterrows()
+    )
+    n = len(xs)
+
+    return {
+        "base_mva": CEA_BASE_MVA,
+        "source": "CEA, Manual on Transmission Planning Criteria 2023 - "
+                  "Data for Transmission Planning Studies (line parameters, "
+                  "per unit / km / circuit, at 100 MVA base)",
+        "formula": "X_pu = x_pu_per_km[voltage_class] * length_km",
+        "derivation_rule": "Classes CEA does not tabulate are rescaled from the "
+                           "nearest published conductor by (kV_published / kV_target)^2.",
+        "rows": rows,
+        "ieee57_x_pu_range": {
+            "lines": n,
+            "min": round(xs[0], 6),
+            "median": round(xs[n // 2], 6),
+            "max": round(xs[-1], 6),
+        },
+        "limitation": "Line impedance is recoverable from these constants and KSEB "
+                      "feeder lengths. Per-bus demand and generation dispatch are not "
+                      "published, so a power flow on the KSEB topology is not solvable.",
+    }
+
+
 @app.get("/ml/metrics")
 def ml_metrics():
     f = config.MODEL_DIR / "metrics.json"

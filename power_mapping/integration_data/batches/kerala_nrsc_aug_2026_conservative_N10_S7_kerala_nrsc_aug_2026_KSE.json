@@ -16,8 +16,8 @@
       "criticality_stratum": "low",
       "pair_relation": "adjacent_shared_bus",
       "source_asset_ids": [
-        "kseb_400kv_4MYKO_I",
-        "kseb_400kv_4MYKO_II"
+        "kseb_110kv_1PUEH_I",
+        "kseb_110kv_1PUEH_II"
       ],
       "proxy_line_ids": [
         47,
@@ -70,7 +70,7 @@
             "status": "out",
             "risk": "high",
             "source_asset_ids": [
-              "kseb_400kv_4MYKO_I"
+              "kseb_110kv_1PUEH_I"
             ],
             "source_event_id": "kerala_nrsc_aug_2026",
             "exposure_evidence": "EXACT_GEOMETRY",
@@ -84,7 +84,7 @@
               "IEEE57_BENCHMARK_PROXY",
               "KSEB_REAL_TOPOLOGY"
             ],
-            "note": "Real KSEB corridor: Mysore-Kozhikkode No. I (400 kV) & Mysore-Kozhikkode No. II (400 kV). IEEE-57 used as power-flow proxy; restoration priority reflects real feeder hierarchy."
+            "note": "Real KSEB corridor: Punnapra -Edathua I (110 kV) & Punnapra -Edathua II (110 kV). IEEE-57 used as power-flow proxy; restoration priority reflects real feeder hierarchy."
           }
         ]
       }
@@ -94,8 +94,8 @@
       "criticality_stratum": "medium",
       "pair_relation": "adjacent_shared_bus",
       "source_asset_ids": [
-        "kseb_400kv_4MYKO_I",
-        "kseb_400kv_4MYKO_II"
+        "kseb_110kv_1PUEH_I",
+        "kseb_110kv_1PUEH_II"
       ],
       "proxy_line_ids": [
         42,
@@ -148,7 +148,7 @@
             "status": "out",
             "risk": "high",
             "source_asset_ids": [
-              "kseb_400kv_4MYKO_I"
+              "kseb_110kv_1PUEH_I"
             ],
             "source_event_id": "kerala_nrsc_aug_2026",
             "exposure_evidence": "EXACT_GEOMETRY",
@@ -162,7 +162,7 @@
               "IEEE57_BENCHMARK_PROXY",
               "KSEB_REAL_TOPOLOGY"
             ],
-            "note": "Real KSEB corridor: Mysore-Kozhikkode No. I (400 kV) & Mysore-Kozhikkode No. II (400 kV). IEEE-57 used as power-flow proxy; restoration priority reflects real feeder hierarchy."
+            "note": "Real KSEB corridor: Punnapra -Edathua I (110 kV) & Punnapra -Edathua II (110 kV). IEEE-57 used as power-flow proxy; restoration priority reflects real feeder hierarchy."
           }
         ]
       }
@@ -172,8 +172,8 @@
       "criticality_stratum": "high",
       "pair_relation": "adjacent_shared_bus",
       "source_asset_ids": [
-        "kseb_400kv_4MYKO_I",
-        "kseb_400kv_4MYKO_II"
+        "kseb_110kv_1PUEH_I",
+        "kseb_110kv_1PUEH_II"
       ],
       "proxy_line_ids": [
         7,
@@ -226,7 +226,7 @@
             "status": "out",
             "risk": "high",
             "source_asset_ids": [
-              "kseb_400kv_4MYKO_I"
+              "kseb_110kv_1PUEH_I"
             ],
             "source_event_id": "kerala_nrsc_aug_2026",
             "exposure_evidence": "EXACT_GEOMETRY",
@@ -240,7 +240,7 @@
               "IEEE57_BENCHMARK_PROXY",
               "KSEB_REAL_TOPOLOGY"
             ],
-            "note": "Real KSEB corridor: Mysore-Kozhikkode No. I (400 kV) & Mysore-Kozhikkode No. II (400 kV). IEEE-57 used as power-flow proxy; restoration priority reflects real feeder hierarchy."
+            "note": "Real KSEB corridor: Punnapra -Edathua I (110 kV) & Punnapra -Edathua II (110 kV). IEEE-57 used as power-flow proxy; restoration priority reflects real feeder hierarchy."
           }
         ]
       }
@@ -250,8 +250,8 @@
       "criticality_stratum": "low",
       "pair_relation": "adjacent_shared_bus",
       "source_asset_ids": [
-        "kseb_400kv_4MYKO_I",
-        "kseb_400kv_4MYKO_II"
+        "kseb_110kv_1PUEH_I",
+        "kseb_110kv_1PUEH_II"
       ],
       "proxy_line_ids": [
         5,
@@ -304,7 +304,7 @@
             "status": "out",
             "risk": "high",
             "source_asset_ids": [
-              "kseb_400kv_4MYKO_I"
+              "kseb_110kv_1PUEH_I"
             ],
             "source_event_id": "kerala_nrsc_aug_2026",
             "exposure_evidence": "EXACT_GEOMETRY",
@@ -318,7 +318,7 @@
               "IEEE57_BENCHMARK_PROXY",
               "KSEB_REAL_TOPOLOGY"
             ],
-            "note": "Real KSEB corridor: Mysore-Kozhikkode No. I (400 kV) & Mysore-Kozhikkode No. II (400 kV). IEEE-57 used as power-flow proxy; restoration priority reflects real feeder hierarchy."
+            "note": "Real KSEB corridor: Punnapra -Edathua I (110 kV) & Punnapra -Edathua II (110 kV). IEEE-57 used as power-flow proxy; restoration priority reflects real feeder hierarchy."
           }
         ]
       }
@@ -328,8 +328,8 @@
       "criticality_stratum": "medium",
       "pair_relation": "adjacent_shared_bus",
       "source_asset_ids": [
-        "kseb_400kv_4MYKO_I",
-        "kseb_400kv_4MYKO_II"
+        "kseb_110kv_1PUEH_I",
+        "kseb_110kv_1PUEH_II"
       ],
       "proxy_line_ids": [
         53,
@@ -382,7 +382,7 @@
             "status": "out",
             "risk": "high",
             "source_asset_ids": [
-              "kseb_400kv_4MYKO_I"
+              "kseb_110kv_1PUEH_I"
             ],
             "source_event_id": "kerala_nrsc_aug_2026",
             "exposure_evidence": "EXACT_GEOMETRY",
@@ -396,7 +396,7 @@
               "IEEE57_BENCHMARK_PROXY",
               "KSEB_REAL_TOPOLOGY"
             ],
-            "note": "Real KSEB corridor: Mysore-Kozhikkode No. I (400 kV) & Mysore-Kozhikkode No. II (400 kV). IEEE-57 used as power-flow proxy; restoration priority reflects real feeder hierarchy."
+            "note": "Real KSEB corridor: Punnapra -Edathua I (110 kV) & Punnapra -Edathua II (110 kV). IEEE-57 used as power-flow proxy; restoration priority reflects real feeder hierarchy."
           }
         ]
       }
@@ -406,8 +406,8 @@
       "criticality_stratum": "high",
       "pair_relation": "adjacent_shared_bus",
       "source_asset_ids": [
-        "kseb_400kv_4MYKO_I",
-        "kseb_400kv_4MYKO_II"
+        "kseb_110kv_1PUEH_I",
+        "kseb_110kv_1PUEH_II"
       ],
       "proxy_line_ids": [
         5,
@@ -460,7 +460,7 @@
             "status": "out",
             "risk": "high",
             "source_asset_ids": [
-              "kseb_400kv_4MYKO_I"
+              "kseb_110kv_1PUEH_I"
             ],
             "source_event_id": "kerala_nrsc_aug_2026",
             "exposure_evidence": "EXACT_GEOMETRY",
@@ -474,7 +474,7 @@
               "IEEE57_BENCHMARK_PROXY",
               "KSEB_REAL_TOPOLOGY"
             ],
-            "note": "Real KSEB corridor: Mysore-Kozhikkode No. I (400 kV) & Mysore-Kozhikkode No. II (400 kV). IEEE-57 used as power-flow proxy; restoration priority reflects real feeder hierarchy."
+            "note": "Real KSEB corridor: Punnapra -Edathua I (110 kV) & Punnapra -Edathua II (110 kV). IEEE-57 used as power-flow proxy; restoration priority reflects real feeder hierarchy."
           }
         ]
       }
@@ -484,8 +484,8 @@
       "criticality_stratum": "low",
       "pair_relation": "adjacent_shared_bus",
       "source_asset_ids": [
-        "kseb_400kv_4MYKO_I",
-        "kseb_400kv_4MYKO_II"
+        "kseb_110kv_1PUEH_I",
+        "kseb_110kv_1PUEH_II"
       ],
       "proxy_line_ids": [
         49,
@@ -538,7 +538,7 @@
             "status": "out",
             "risk": "high",
             "source_asset_ids": [
-              "kseb_400kv_4MYKO_I"
+              "kseb_110kv_1PUEH_I"
             ],
             "source_event_id": "kerala_nrsc_aug_2026",
             "exposure_evidence": "EXACT_GEOMETRY",
@@ -552,7 +552,7 @@
               "IEEE57_BENCHMARK_PROXY",
               "KSEB_REAL_TOPOLOGY"
             ],
-            "note": "Real KSEB corridor: Mysore-Kozhikkode No. I (400 kV) & Mysore-Kozhikkode No. II (400 kV). IEEE-57 used as power-flow proxy; restoration priority reflects real feeder hierarchy."
+            "note": "Real KSEB corridor: Punnapra -Edathua I (110 kV) & Punnapra -Edathua II (110 kV). IEEE-57 used as power-flow proxy; restoration priority reflects real feeder hierarchy."
           }
         ]
       }
@@ -562,8 +562,8 @@
       "criticality_stratum": "medium",
       "pair_relation": "adjacent_shared_bus",
       "source_asset_ids": [
-        "kseb_400kv_4MYKO_I",
-        "kseb_400kv_4MYKO_II"
+        "kseb_110kv_1PUEH_I",
+        "kseb_110kv_1PUEH_II"
       ],
       "proxy_line_ids": [
         11,
@@ -616,7 +616,7 @@
             "status": "out",
             "risk": "high",
             "source_asset_ids": [
-              "kseb_400kv_4MYKO_I"
+              "kseb_110kv_1PUEH_I"
             ],
             "source_event_id": "kerala_nrsc_aug_2026",
             "exposure_evidence": "EXACT_GEOMETRY",
@@ -630,7 +630,7 @@
               "IEEE57_BENCHMARK_PROXY",
               "KSEB_REAL_TOPOLOGY"
             ],
-            "note": "Real KSEB corridor: Mysore-Kozhikkode No. I (400 kV) & Mysore-Kozhikkode No. II (400 kV). IEEE-57 used as power-flow proxy; restoration priority reflects real feeder hierarchy."
+            "note": "Real KSEB corridor: Punnapra -Edathua I (110 kV) & Punnapra -Edathua II (110 kV). IEEE-57 used as power-flow proxy; restoration priority reflects real feeder hierarchy."
           }
         ]
       }
@@ -640,8 +640,8 @@
       "criticality_stratum": "high",
       "pair_relation": "adjacent_shared_bus",
       "source_asset_ids": [
-        "kseb_400kv_4MYKO_I",
-        "kseb_400kv_4MYKO_II"
+        "kseb_110kv_1PUEH_I",
+        "kseb_110kv_1PUEH_II"
       ],
       "proxy_line_ids": [
         5,
@@ -694,7 +694,7 @@
             "status": "out",
             "risk": "high",
             "source_asset_ids": [
-              "kseb_400kv_4MYKO_I"
+              "kseb_110kv_1PUEH_I"
             ],
             "source_event_id": "kerala_nrsc_aug_2026",
             "exposure_evidence": "EXACT_GEOMETRY",
@@ -708,7 +708,7 @@
               "IEEE57_BENCHMARK_PROXY",
               "KSEB_REAL_TOPOLOGY"
             ],
-            "note": "Real KSEB corridor: Mysore-Kozhikkode No. I (400 kV) & Mysore-Kozhikkode No. II (400 kV). IEEE-57 used as power-flow proxy; restoration priority reflects real feeder hierarchy."
+            "note": "Real KSEB corridor: Punnapra -Edathua I (110 kV) & Punnapra -Edathua II (110 kV). IEEE-57 used as power-flow proxy; restoration priority reflects real feeder hierarchy."
           }
         ]
       }
@@ -718,8 +718,8 @@
       "criticality_stratum": "low",
       "pair_relation": "adjacent_shared_bus",
       "source_asset_ids": [
-        "kseb_400kv_4MYKO_I",
-        "kseb_400kv_4MYKO_II"
+        "kseb_110kv_1PUEH_I",
+        "kseb_110kv_1PUEH_II"
       ],
       "proxy_line_ids": [
         2,
@@ -772,7 +772,7 @@
             "status": "out",
             "risk": "high",
             "source_asset_ids": [
-              "kseb_400kv_4MYKO_I"
+              "kseb_110kv_1PUEH_I"
             ],
             "source_event_id": "kerala_nrsc_aug_2026",
             "exposure_evidence": "EXACT_GEOMETRY",
@@ -786,48 +786,48 @@
               "IEEE57_BENCHMARK_PROXY",
               "KSEB_REAL_TOPOLOGY"
             ],
-            "note": "Real KSEB corridor: Mysore-Kozhikkode No. I (400 kV) & Mysore-Kozhikkode No. II (400 kV). IEEE-57 used as power-flow proxy; restoration priority reflects real feeder hierarchy."
+            "note": "Real KSEB corridor: Punnapra -Edathua I (110 kV) & Punnapra -Edathua II (110 kV). IEEE-57 used as power-flow proxy; restoration priority reflects real feeder hierarchy."
           }
         ]
       }
     }
   ],
   "kseb_exposed_corridor": {
-    "kseb_400kv_4MYKO_I": "Mysore-Kozhikkode No. I (400 kV)",
-    "kseb_400kv_4MYKO_II": "Mysore-Kozhikkode No. II (400 kV)"
+    "kseb_110kv_1PUEH_I": "Punnapra -Edathua I (110 kV)",
+    "kseb_110kv_1PUEH_II": "Punnapra -Edathua II (110 kV)"
   },
   "kseb_source_feeders": [
     {
-      "asset_id": "kseb_400kv_4MYKO_I",
+      "asset_id": "kseb_110kv_1PUEH_I",
       "asset_role": "transmission_line",
       "source": "kseb_pse",
-      "feeder_code": "4MYKO I",
-      "name": "Mysore-Kozhikkode No. I",
-      "voltage_kv": 400,
-      "length_km": 95.894,
-      "owner": "Other",
+      "feeder_code": "1PUEH I",
+      "name": "Punnapra -Edathua I",
+      "voltage_kv": 110,
+      "length_km": 15.723,
+      "owner": "KSEBL",
       "status": "In service",
       "scenario_eligible": true,
       "flood_exposed": true,
-      "corridor_group_id": "kerala_nrsc_aug_2026_KSEB_CORRIDOR_2",
+      "corridor_group_id": "kerala_nrsc_aug_2026_KSEB_CORRIDOR_3",
       "exclusion_reason": null,
-      "corridor_base": "Mysore-Kozhikkode No."
+      "corridor_base": "Punnapra -Edathua"
     },
     {
-      "asset_id": "kseb_400kv_4MYKO_II",
+      "asset_id": "kseb_110kv_1PUEH_II",
       "asset_role": "transmission_line",
       "source": "kseb_pse",
-      "feeder_code": "4MYKO II",
-      "name": "Mysore-Kozhikkode No. II",
-      "voltage_kv": 400,
-      "length_km": 95.989,
-      "owner": "Other",
+      "feeder_code": "1PUEH II",
+      "name": "Punnapra -Edathua II",
+      "voltage_kv": 110,
+      "length_km": 15.571,
+      "owner": "KSEBL",
       "status": "In service",
       "scenario_eligible": true,
       "flood_exposed": true,
-      "corridor_group_id": "kerala_nrsc_aug_2026_KSEB_CORRIDOR_2",
+      "corridor_group_id": "kerala_nrsc_aug_2026_KSEB_CORRIDOR_3",
       "exclusion_reason": null,
-      "corridor_base": "Mysore-Kozhikkode No."
+      "corridor_base": "Punnapra -Edathua"
     }
   ]
 }

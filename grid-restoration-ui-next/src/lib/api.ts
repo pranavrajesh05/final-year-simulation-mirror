@@ -112,6 +112,26 @@ export interface FloodSubstation {
   feeder_code?: string;
 }
 
+export interface FeederImpedance {
+  asset_id: string;
+  voltage_kv?: number;
+  length_km?: number;
+  r_pu?: number;
+  x_pu?: number;
+  b_pu?: number;
+  conductor?: string;
+  circuit?: string;
+  cea_derived?: boolean;
+  source?: string;
+}
+
+export interface ProxySelection {
+  criterion: string;
+  target_x_pu: number | null;
+  impedance_source: string;
+  feeder_impedances: FeederImpedance[];
+}
+
 export interface MappingBatch {
   batch_id: string;
   event_id: string;
@@ -125,6 +145,7 @@ export interface MappingBatch {
   kseb_source_feeders?: KsebFeederMeta[];
   kseb_exposed_corridor?: Record<string, string>;
   flood_exposed_substations?: FloodSubstation[];
+  proxy_selection?: ProxySelection;
   mappings: Mapping[];
 }
 
@@ -132,6 +153,8 @@ export interface Mapping {
   mapping_index: number;
   criticality_stratum: "low" | "medium" | "high";
   pair_relation: string;
+  proxy_mean_x_pu?: number | null;
+  x_pu_abs_error?: number | null;
   source_asset_ids: string[];
   proxy_line_ids: number[];
   proxy_descriptors: LineDescriptor[];
@@ -358,3 +381,26 @@ export const extractKsebAssets = (eventId: string) =>
 
 export const sentinelImageUrl = (eventId: string, index: number, collection: string) =>
   `${BASE}/integration/events/${eventId}/timeline/${index}/image?collection=${collection}`;
+
+export interface CeaRow {
+  voltage_kv: number;
+  r_pu_per_km: number;
+  x_pu_per_km: number;
+  b_pu_per_km: number;
+  conductor: string;
+  circuit: string;
+  derived: boolean;
+  derived_from_kv: number | null;
+}
+
+export interface CeaLineConstants {
+  base_mva: number;
+  source: string;
+  formula: string;
+  derivation_rule: string;
+  rows: CeaRow[];
+  ieee57_x_pu_range: { lines: number; min: number; median: number; max: number };
+  limitation: string;
+}
+
+export const getCeaLineConstants = () => get<CeaLineConstants>("/cea/line-constants");

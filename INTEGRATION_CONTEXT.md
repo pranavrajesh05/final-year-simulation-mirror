@@ -85,13 +85,20 @@ The GeoJSON files were scraped from the portal's WFS/tile endpoints. They contai
 | feeders_110kv.geojson | 434 | same |
 | feeders_66kv.geojson | 131 | same |
 | feeders_33kv.geojson | 242 | same |
-| generating_stations.geojson | 132 | name, capacity_mw |
+| generating_stations.geojson | 132 | Class, Code, Group, Location, Owner, Status, Type |
 
 **Naming convention for parallel circuits:**  
 `"Feeder Name I"` and `"Feeder Name II"` (Roman numeral suffix) — this is the corridor detection key.  
 **Feeder codes:** `4MDKZ_I` = 400 kV Madakkathara-Kozhikode Circuit I. Prefix digit = voltage class (4=400kV, 2=220kV, 1=110kV, 6=66kV, 3=33kV).
 
 **Kerala bounding box used for filtering:** `(74.8°E, 8.2°N, 77.4°E, 12.8°N)`
+
+> **CORRECTION (2026-10-21).** An earlier revision of this table claimed
+> `generating_stations.geojson` carries `capacity_mw`. It does not. The file has
+> no MW field and no `name` field; the station label is in `Location`/`Code`.
+> **No file in the KSEB PSE layer carries any MW quantity** — not generation
+> capacity, not substation demand, not feeder rating. This is the reason the
+> IEEE-57 proxy cannot be retired; see §17.
 
 ---
 
@@ -728,3 +735,180 @@ KSEB panel now separates flood-exposed substations from lines. Substations shown
 ### Known issue: `loading_pct` vs `loading_percent` field name mismatch
 
 Backend sends `loading_pct` in snapshot line objects; frontend TypeScript type `LineSnap` has `loading_percent`. The "HIGH LOAD" status badge in the network diagram will never trigger (always `null`). The `in_service` check (which drives OUT vs ACTIVE) is unaffected. Low priority — only cosmetic impact on the loading badge.
+
+---
+
+## 17. The KSEB → IEEE-57 Boundary, and the Impedance Channel
+
+### 17.1 Why a proxy is still required
+
+A power flow needs three classes of input before it is solvable:
+
+| Input | Physical meaning | Public for KSEB? |
+|---|---|---|
+| `G`, `B` (admittance matrix) | network connectivity and electrical stiffness | **yes** — derivable, see §17.2 |
+| `P_i`, `Q_i` at load buses | demand drawn at each bus | **no** |
+| `P_i`, `V_i` at generator buses | dispatch of each online unit | **no** |
+
+Per-bus demand and unit dispatch are operational SCADA data held by KSEB's PSE
+wing (`pse.kseb.in` runs load-flow and short-circuit studies, behind a login).
+Without them the Newton-Raphson system has no right-hand side and is unsolvable
+at any accuracy. Fabricating loads (e.g. spreading the ~4,500 MW state peak over
+620 substations by population) would make every MW figure a project-authored
+guess wearing the appearance of measured output — strictly worse than citing a
+published benchmark. IEEE-57 therefore supplies the solvable electrical core.
+
+The defensible claim is **not** "no KSEB data exists". It is:
+
+> The geometric and electrical layers of the KSEB network are publicly
+> recoverable, and are recovered here. Per-bus demand and generation dispatch
+> are not published, so the power flow runs on IEEE-57.
+
+Data layer status:
+
+```
+Topology (620 substations, 926 feeders)  public     KSEB PSE v3.2
+Geometry (lengths, coordinates)          public     KSEB PSE v3.2
+Line R / X / B                           DERIVABLE  CEA 2023 x length  <- §17.2
+Substation internals                     ~54%       SLD PDFs (drawings, not data)
+Per-bus demand                           NOT PUBLIC <- blocker
+Generation dispatch                      NOT PUBLIC <- blocker
+```
+
+### 17.2 The impedance channel (`backend/integration/kseb_electrical.py`)
+
+CEA's *Manual on Transmission Planning Criteria 2023* publishes standard line
+constants **per unit, per km, per circuit, at 100 MVA base** — the same base the
+IEEE-57 PGLib case uses, so no rebasing is needed:
+
+```
+X_pu = x_pu_per_km[voltage_class] x Length_km
+```
+
+| kV | Conductor | R pu/km | X pu/km | B pu/km | CEA row |
+|---|---|---|---|---|---|
+| 400 | Twin ACSR Moose | 1.800e-05 | 1.923e-04 | 6.020e-03 | published |
+| 320 | Twin ACSR Moose | 1.800e-05 | 1.923e-04 | 6.020e-03 | rescaled from 400 |
+| 220 | ACSR Zebra | 1.416e-04 | 8.227e-04 | 1.407e-03 | published |
+| 132 | ACSR Panther | 7.823e-04 | 2.323e-03 | 4.950e-04 | published |
+| 110 | ACSR Panther | 1.127e-03 | 3.345e-03 | 3.438e-04 | rescaled from 132 |
+| 66 | ACSR Dog | 6.299e-03 | 1.024e-02 | 1.242e-04 | published |
+| 33 | ACSR Dog | 2.520e-02 | 4.096e-02 | 3.105e-05 | rescaled from 66 |
+
+Classes CEA does not tabulate are rescaled from the nearest published conductor
+by `(kV_published / kV_target)^2`, which is the per-unit base change for the same
+conductor at a different base voltage. Rescaled rows are flagged
+`cea_derived: true` everywhere they surface — API, UI panel and exhibit page.
+
+Worked examples (verified):
+
+| Feeder | kV | km | X (pu) |
+|---|---|---|---|
+| Madakkathara-Kozhikode I | 400 | 90.0 | 0.017307 |
+| Madakkathara-Kozhikode II | 400 | 90.0 | 0.017299 |
+| Mysore-Kozhikkode I | 400 | 95.9 | 0.018442 |
+| Thirunelveli-Kottayam II | 400 | 126.3 | 0.024287 |
+| Punnapra-Edathua | 110 | 15.7 | 0.052518 *(rescaled)* |
+| Thiruvalla-Mavelikkara | 66 | 19.8 | 0.202752 |
+
+All fall inside IEEE-57's own reactance range (65 lines: min 0.0152, median
+0.1080, max 1.2300 pu), so a comparable proxy pair always exists.
+
+### 17.3 What crosses the boundary, and what does not
+
+This is the **entire** KSEB → IEEE-57 bandwidth: two fields in, one number out.
+
+```
+KSEB feature properties
+  voltage_kv  --+
+  length_km   --+--> CEA table --> target_x_pu --> candidate sort key
+  name, Code    |
+  geometry      +--> labels, map, crew list only (never reach the solver)
+  corridor_group_id
+```
+
+Selection, as it runs in `mapper.py`:
+
+```python
+pool = list(rows)                 # candidates in ONE criticality stratum
+rng.shuffle(pool)                 # seeded, reproducible
+pool.sort(key=lambda c: abs(c["mean_x_pu"] - target_x_pu))
+candidate = pool[counters[stratum] % len(pool)]
+```
+
+Two inputs only: `criticality_stratum` (computed **entirely inside IEEE-57** —
+its own loading, betweenness, `incident_load_mw` and N-1 sweep; Kerala appears
+nowhere in the score) and `target_x_pu` (the one Kerala quantity). The stratum
+rotation `strata[index % 3]` still forces the ensemble across low/medium/high so
+the P10/P50/P90 spread is preserved.
+
+**Measured effect** (Madakkathara-Kozhikode, target X = 0.017303 pu):
+
+| | mean \|ΔX\| | median |
+|---|---|---|
+| Random draw over all 117 pairs | 0.1487 | 0.0919 |
+| Impedance-matched selection | **0.0301** | 0.0300 |
+
+**80% closer.** Before commit `bc69db0` the selection was `index % 3` plus
+round-robin — **no KSEB attribute entered proxy selection at all**, and the
+`feeder -> L47` arrow was a caption with no physical content.
+
+### 17.4 Consequence for every MW figure on the dashboard
+
+Because Kerala MW never crosses the boundary, all MW/MWh/pu outputs are
+**IEEE-57's own**. What transfers to Kerala is ordinal, not absolute:
+
+| Reads across to Kerala | Does **not** read across |
+|---|---|
+| which corridor is worse than which | how many MW Kerala loses |
+| restoration step ordering | ENS in Kerala MWh |
+| whether a voltage violation appears | Kerala bus voltages |
+| relative severity ranking | absolute customer-hours |
+
+`ENS 13.18 MWh` ranks scenarios; it is **not** Kerala's energy-not-served.
+
+### 17.5 Known unresolved gap: pair topology
+
+The real failure mode is a **parallel double circuit** sharing a right-of-way.
+Of IEEE-57's 117 candidate pairs, **116 are `adjacent_shared_bus` and exactly 1
+is `parallel`** (L31+L32) — and that one sits at X = 1.206 pu, ~70x any Kerala
+400 kV corridor target. Promoting it was tried and reverted: mean \|ΔX\|
+regressed from 0.0301 to 0.1441 (improvement collapsed to 3%). Electrical
+magnitude and pair topology cannot both be satisfied in this benchmark.
+
+Resolution: magnitude is matched, and `pair_relation` is reported per mapping
+(API, candidate cards and the impedance panel) so the mismatch stays visible
+rather than hidden. Matching X also does **not** match bus loads, backing
+generation or local redundancy, which drive ENS harder than reactance does.
+
+### 17.6 The unlock
+
+A single data-sharing agreement for **per-substation peak demand** would make
+the KSEB topology solvable and allow IEEE-57 to be retired entirely. Line
+impedances are already in hand; dispatch could be approximated from SLDC
+state-level generation mix. Demand is the one irreplaceable missing input.
+
+### 17.7 Session 3 changes (2026-10-21)
+
+| Change | Files |
+|---|---|
+| Impedance-matched proxy selection (80% closer) | `integration/kseb_electrical.py` (new), `integration/criticality.py`, `integration/mapper.py` |
+| `x_pu` on catalog rows, `mean_x_pu` on pair candidates | `integration/criticality.py` |
+| `proxy_selection` audit block on the batch | `integration/mapper.py` |
+| `proxy_mean_x_pu`, `x_pu_abs_error` per mapping | `integration/mapper.py` |
+| `GET /cea/line-constants` endpoint | `api/routes.py` |
+| Substation restore hours derived from one documented constant (was hardcoded 12/8/6/4) | `config.py`, `api/routes.py`, `provenance.py` |
+| Impedance match panel (target X, proxy X, ΔX, pair relation, per-feeder CEA rows) | `components/ImpedanceMatchPanel.tsx` (new), `EventDashboard.tsx` |
+| ΔX on candidate cards | `EventDashboard.tsx` |
+| CEA constants exhibit page with worked derivation | `app/exhibit/cea/page.tsx` (new) |
+| `ProxySelection` / `CeaLineConstants` types, `getCeaLineConstants` | `lib/api.ts` |
+| `capacity_mw` correction | `INTEGRATION_CONTEXT.md` §3 |
+
+Validation re-run after the `x_pu` change — **all passed** (58.8 s):
+
+| Check | Result |
+|---|---|
+| V1 pandapower vs PYPOWER | max Δ\|V\| = 2.46e-12 pu |
+| V2 AC-OPF vs published PGLib baseline | rel err 9.02e-06 (37589.34 vs 37589.0) |
+| V3 N-1 sweep, 80 outages | 79/80 convergence agreement, max Δ\|V\| = 8.02e-08 pu |
+| V4 PFΔ (NeurIPS 2025) | n-1 299/300 and n-2 299/300 within 1e-3 pu |

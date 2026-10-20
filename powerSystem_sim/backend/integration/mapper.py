@@ -254,6 +254,9 @@ def generate_mapping_batch(
             "mapping_index": index + 1,
             "criticality_stratum": stratum,
             "pair_relation": candidate["relation"],
+            "proxy_mean_x_pu": candidate.get("mean_x_pu"),
+            "x_pu_abs_error": (round(abs(candidate.get("mean_x_pu", 0.0) - target_x_pu), 8)
+                               if target_x_pu is not None else None),
             "source_asset_ids": source_ids,
             "proxy_line_ids": proxy_ids,
             "proxy_descriptors": candidate["line_descriptors"],

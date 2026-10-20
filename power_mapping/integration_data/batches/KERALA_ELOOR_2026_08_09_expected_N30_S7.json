@@ -5,6 +5,9 @@
   "ensemble_size": 30,
   "seed": 7,
   "exposure_sha256": "cfa29a773db35af29cbadf4d902ddbf68f1ea84c4cfd7fcf62ceff15106759d6",
+  "topology_source": "osm_overpass",
+  "mirrored_assignment": true,
+  "mirrored_assignment_note": "Expected profile: variants A (first=out,second=derated) and B (first=derated,second=out) are both represented. Report ensemble percentiles; do not single out one variant.",
   "claim": "Scenario transfer to IEEE-57; not a geographic or physical KSEB mapping.",
   "criticality_use": "Stratification only; flood exposure does not imply electrical criticality.",
   "mappings": [
@@ -54,10 +57,11 @@
           "criticality_stratum": "low"
         }
       ],
+      "assignment_variant": "A",
       "scenario": {
         "id": "GEO_EXPE_001",
-        "name": "Eloor expected proxy 1",
-        "description": "Real Kerala flood exposure transferred to an IEEE-57 benchmark proxy.",
+        "name": "KERALA_ELOOR_2026_08_09 expected proxy 1",
+        "description": "Real flood exposure transferred to an IEEE-57 benchmark proxy.",
         "source": "flood_pipeline",
         "contingencies": [
           {
@@ -79,7 +83,8 @@
               "DAMAGE_PROFILE_EXPECTED",
               "IEEE57_BENCHMARK_PROXY"
             ],
-            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity"
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
+            "assignment_variant": "A"
           },
           {
             "component_type": "line",
@@ -100,6 +105,7 @@
               "IEEE57_BENCHMARK_PROXY"
             ],
             "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
+            "assignment_variant": "A",
             "status": "derated",
             "derate_pct": 30.0
           }
@@ -152,10 +158,11 @@
           "criticality_stratum": "low"
         }
       ],
+      "assignment_variant": "A",
       "scenario": {
         "id": "GEO_EXPE_002",
-        "name": "Eloor expected proxy 2",
-        "description": "Real Kerala flood exposure transferred to an IEEE-57 benchmark proxy.",
+        "name": "KERALA_ELOOR_2026_08_09 expected proxy 2",
+        "description": "Real flood exposure transferred to an IEEE-57 benchmark proxy.",
         "source": "flood_pipeline",
         "contingencies": [
           {
@@ -177,7 +184,8 @@
               "DAMAGE_PROFILE_EXPECTED",
               "IEEE57_BENCHMARK_PROXY"
             ],
-            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity"
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
+            "assignment_variant": "A"
           },
           {
             "component_type": "line",
@@ -198,6 +206,7 @@
               "IEEE57_BENCHMARK_PROXY"
             ],
             "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
+            "assignment_variant": "A",
             "status": "derated",
             "derate_pct": 30.0
           }
@@ -250,10 +259,11 @@
           "criticality_stratum": "high"
         }
       ],
+      "assignment_variant": "A",
       "scenario": {
         "id": "GEO_EXPE_003",
-        "name": "Eloor expected proxy 3",
-        "description": "Real Kerala flood exposure transferred to an IEEE-57 benchmark proxy.",
+        "name": "KERALA_ELOOR_2026_08_09 expected proxy 3",
+        "description": "Real flood exposure transferred to an IEEE-57 benchmark proxy.",
         "source": "flood_pipeline",
         "contingencies": [
           {
@@ -275,7 +285,8 @@
               "DAMAGE_PROFILE_EXPECTED",
               "IEEE57_BENCHMARK_PROXY"
             ],
-            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity"
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
+            "assignment_variant": "A"
           },
           {
             "component_type": "line",
@@ -296,6 +307,7 @@
               "IEEE57_BENCHMARK_PROXY"
             ],
             "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
+            "assignment_variant": "A",
             "status": "derated",
             "derate_pct": 30.0
           }
@@ -348,10 +360,11 @@
           "criticality_stratum": "low"
         }
       ],
+      "assignment_variant": "A",
       "scenario": {
         "id": "GEO_EXPE_004",
-        "name": "Eloor expected proxy 4",
-        "description": "Real Kerala flood exposure transferred to an IEEE-57 benchmark proxy.",
+        "name": "KERALA_ELOOR_2026_08_09 expected proxy 4",
+        "description": "Real flood exposure transferred to an IEEE-57 benchmark proxy.",
         "source": "flood_pipeline",
         "contingencies": [
           {
@@ -373,7 +386,8 @@
               "DAMAGE_PROFILE_EXPECTED",
               "IEEE57_BENCHMARK_PROXY"
             ],
-            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity"
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
+            "assignment_variant": "A"
           },
           {
             "component_type": "line",
@@ -394,6 +408,7 @@
               "IEEE57_BENCHMARK_PROXY"
             ],
             "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
+            "assignment_variant": "A",
             "status": "derated",
             "derate_pct": 30.0
           }
@@ -446,10 +461,11 @@
           "criticality_stratum": "high"
         }
       ],
+      "assignment_variant": "A",
       "scenario": {
         "id": "GEO_EXPE_005",
-        "name": "Eloor expected proxy 5",
-        "description": "Real Kerala flood exposure transferred to an IEEE-57 benchmark proxy.",
+        "name": "KERALA_ELOOR_2026_08_09 expected proxy 5",
+        "description": "Real flood exposure transferred to an IEEE-57 benchmark proxy.",
         "source": "flood_pipeline",
         "contingencies": [
           {
@@ -471,7 +487,8 @@
               "DAMAGE_PROFILE_EXPECTED",
               "IEEE57_BENCHMARK_PROXY"
             ],
-            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity"
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
+            "assignment_variant": "A"
           },
           {
             "component_type": "line",
@@ -492,6 +509,7 @@
               "IEEE57_BENCHMARK_PROXY"
             ],
             "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
+            "assignment_variant": "A",
             "status": "derated",
             "derate_pct": 30.0
           }
@@ -544,10 +562,11 @@
           "criticality_stratum": "high"
         }
       ],
+      "assignment_variant": "A",
       "scenario": {
         "id": "GEO_EXPE_006",
-        "name": "Eloor expected proxy 6",
-        "description": "Real Kerala flood exposure transferred to an IEEE-57 benchmark proxy.",
+        "name": "KERALA_ELOOR_2026_08_09 expected proxy 6",
+        "description": "Real flood exposure transferred to an IEEE-57 benchmark proxy.",
         "source": "flood_pipeline",
         "contingencies": [
           {
@@ -569,7 +588,8 @@
               "DAMAGE_PROFILE_EXPECTED",
               "IEEE57_BENCHMARK_PROXY"
             ],
-            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity"
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
+            "assignment_variant": "A"
           },
           {
             "component_type": "line",
@@ -590,6 +610,7 @@
               "IEEE57_BENCHMARK_PROXY"
             ],
             "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
+            "assignment_variant": "A",
             "status": "derated",
             "derate_pct": 30.0
           }
@@ -642,10 +663,11 @@
           "criticality_stratum": "low"
         }
       ],
+      "assignment_variant": "A",
       "scenario": {
         "id": "GEO_EXPE_007",
-        "name": "Eloor expected proxy 7",
-        "description": "Real Kerala flood exposure transferred to an IEEE-57 benchmark proxy.",
+        "name": "KERALA_ELOOR_2026_08_09 expected proxy 7",
+        "description": "Real flood exposure transferred to an IEEE-57 benchmark proxy.",
         "source": "flood_pipeline",
         "contingencies": [
           {
@@ -667,7 +689,8 @@
               "DAMAGE_PROFILE_EXPECTED",
               "IEEE57_BENCHMARK_PROXY"
             ],
-            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity"
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
+            "assignment_variant": "A"
           },
           {
             "component_type": "line",
@@ -688,6 +711,7 @@
               "IEEE57_BENCHMARK_PROXY"
             ],
             "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
+            "assignment_variant": "A",
             "status": "derated",
             "derate_pct": 30.0
           }
@@ -740,10 +764,11 @@
           "criticality_stratum": "low"
         }
       ],
+      "assignment_variant": "A",
       "scenario": {
         "id": "GEO_EXPE_008",
-        "name": "Eloor expected proxy 8",
-        "description": "Real Kerala flood exposure transferred to an IEEE-57 benchmark proxy.",
+        "name": "KERALA_ELOOR_2026_08_09 expected proxy 8",
+        "description": "Real flood exposure transferred to an IEEE-57 benchmark proxy.",
         "source": "flood_pipeline",
         "contingencies": [
           {
@@ -765,7 +790,8 @@
               "DAMAGE_PROFILE_EXPECTED",
               "IEEE57_BENCHMARK_PROXY"
             ],
-            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity"
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
+            "assignment_variant": "A"
           },
           {
             "component_type": "line",
@@ -786,6 +812,7 @@
               "IEEE57_BENCHMARK_PROXY"
             ],
             "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
+            "assignment_variant": "A",
             "status": "derated",
             "derate_pct": 30.0
           }
@@ -838,10 +865,11 @@
           "criticality_stratum": "high"
         }
       ],
+      "assignment_variant": "A",
       "scenario": {
         "id": "GEO_EXPE_009",
-        "name": "Eloor expected proxy 9",
-        "description": "Real Kerala flood exposure transferred to an IEEE-57 benchmark proxy.",
+        "name": "KERALA_ELOOR_2026_08_09 expected proxy 9",
+        "description": "Real flood exposure transferred to an IEEE-57 benchmark proxy.",
         "source": "flood_pipeline",
         "contingencies": [
           {
@@ -863,7 +891,8 @@
               "DAMAGE_PROFILE_EXPECTED",
               "IEEE57_BENCHMARK_PROXY"
             ],
-            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity"
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
+            "assignment_variant": "A"
           },
           {
             "component_type": "line",
@@ -884,6 +913,7 @@
               "IEEE57_BENCHMARK_PROXY"
             ],
             "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
+            "assignment_variant": "A",
             "status": "derated",
             "derate_pct": 30.0
           }
@@ -936,10 +966,11 @@
           "criticality_stratum": "low"
         }
       ],
+      "assignment_variant": "A",
       "scenario": {
         "id": "GEO_EXPE_010",
-        "name": "Eloor expected proxy 10",
-        "description": "Real Kerala flood exposure transferred to an IEEE-57 benchmark proxy.",
+        "name": "KERALA_ELOOR_2026_08_09 expected proxy 10",
+        "description": "Real flood exposure transferred to an IEEE-57 benchmark proxy.",
         "source": "flood_pipeline",
         "contingencies": [
           {
@@ -961,7 +992,8 @@
               "DAMAGE_PROFILE_EXPECTED",
               "IEEE57_BENCHMARK_PROXY"
             ],
-            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity"
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
+            "assignment_variant": "A"
           },
           {
             "component_type": "line",
@@ -982,6 +1014,7 @@
               "IEEE57_BENCHMARK_PROXY"
             ],
             "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
+            "assignment_variant": "A",
             "status": "derated",
             "derate_pct": 30.0
           }
@@ -1034,10 +1067,11 @@
           "criticality_stratum": "low"
         }
       ],
+      "assignment_variant": "A",
       "scenario": {
         "id": "GEO_EXPE_011",
-        "name": "Eloor expected proxy 11",
-        "description": "Real Kerala flood exposure transferred to an IEEE-57 benchmark proxy.",
+        "name": "KERALA_ELOOR_2026_08_09 expected proxy 11",
+        "description": "Real flood exposure transferred to an IEEE-57 benchmark proxy.",
         "source": "flood_pipeline",
         "contingencies": [
           {
@@ -1059,7 +1093,8 @@
               "DAMAGE_PROFILE_EXPECTED",
               "IEEE57_BENCHMARK_PROXY"
             ],
-            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity"
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
+            "assignment_variant": "A"
           },
           {
             "component_type": "line",
@@ -1080,6 +1115,7 @@
               "IEEE57_BENCHMARK_PROXY"
             ],
             "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
+            "assignment_variant": "A",
             "status": "derated",
             "derate_pct": 30.0
           }
@@ -1132,10 +1168,11 @@
           "criticality_stratum": "medium"
         }
       ],
+      "assignment_variant": "A",
       "scenario": {
         "id": "GEO_EXPE_012",
-        "name": "Eloor expected proxy 12",
-        "description": "Real Kerala flood exposure transferred to an IEEE-57 benchmark proxy.",
+        "name": "KERALA_ELOOR_2026_08_09 expected proxy 12",
+        "description": "Real flood exposure transferred to an IEEE-57 benchmark proxy.",
         "source": "flood_pipeline",
         "contingencies": [
           {
@@ -1157,7 +1194,8 @@
               "DAMAGE_PROFILE_EXPECTED",
               "IEEE57_BENCHMARK_PROXY"
             ],
-            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity"
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
+            "assignment_variant": "A"
           },
           {
             "component_type": "line",
@@ -1178,6 +1216,7 @@
               "IEEE57_BENCHMARK_PROXY"
             ],
             "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
+            "assignment_variant": "A",
             "status": "derated",
             "derate_pct": 30.0
           }
@@ -1230,10 +1269,11 @@
           "criticality_stratum": "medium"
         }
       ],
+      "assignment_variant": "A",
       "scenario": {
         "id": "GEO_EXPE_013",
-        "name": "Eloor expected proxy 13",
-        "description": "Real Kerala flood exposure transferred to an IEEE-57 benchmark proxy.",
+        "name": "KERALA_ELOOR_2026_08_09 expected proxy 13",
+        "description": "Real flood exposure transferred to an IEEE-57 benchmark proxy.",
         "source": "flood_pipeline",
         "contingencies": [
           {
@@ -1255,7 +1295,8 @@
               "DAMAGE_PROFILE_EXPECTED",
               "IEEE57_BENCHMARK_PROXY"
             ],
-            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity"
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
+            "assignment_variant": "A"
           },
           {
             "component_type": "line",
@@ -1276,6 +1317,7 @@
               "IEEE57_BENCHMARK_PROXY"
             ],
             "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
+            "assignment_variant": "A",
             "status": "derated",
             "derate_pct": 30.0
           }
@@ -1328,10 +1370,11 @@
           "criticality_stratum": "medium"
         }
       ],
+      "assignment_variant": "A",
       "scenario": {
         "id": "GEO_EXPE_014",
-        "name": "Eloor expected proxy 14",
-        "description": "Real Kerala flood exposure transferred to an IEEE-57 benchmark proxy.",
+        "name": "KERALA_ELOOR_2026_08_09 expected proxy 14",
+        "description": "Real flood exposure transferred to an IEEE-57 benchmark proxy.",
         "source": "flood_pipeline",
         "contingencies": [
           {
@@ -1353,7 +1396,8 @@
               "DAMAGE_PROFILE_EXPECTED",
               "IEEE57_BENCHMARK_PROXY"
             ],
-            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity"
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
+            "assignment_variant": "A"
           },
           {
             "component_type": "line",
@@ -1374,6 +1418,7 @@
               "IEEE57_BENCHMARK_PROXY"
             ],
             "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
+            "assignment_variant": "A",
             "status": "derated",
             "derate_pct": 30.0
           }
@@ -1426,10 +1471,11 @@
           "criticality_stratum": "high"
         }
       ],
+      "assignment_variant": "A",
       "scenario": {
         "id": "GEO_EXPE_015",
-        "name": "Eloor expected proxy 15",
-        "description": "Real Kerala flood exposure transferred to an IEEE-57 benchmark proxy.",
+        "name": "KERALA_ELOOR_2026_08_09 expected proxy 15",
+        "description": "Real flood exposure transferred to an IEEE-57 benchmark proxy.",
         "source": "flood_pipeline",
         "contingencies": [
           {
@@ -1451,7 +1497,8 @@
               "DAMAGE_PROFILE_EXPECTED",
               "IEEE57_BENCHMARK_PROXY"
             ],
-            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity"
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
+            "assignment_variant": "A"
           },
           {
             "component_type": "line",
@@ -1472,6 +1519,7 @@
               "IEEE57_BENCHMARK_PROXY"
             ],
             "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
+            "assignment_variant": "A",
             "status": "derated",
             "derate_pct": 30.0
           }
@@ -1524,16 +1572,18 @@
           "criticality_stratum": "low"
         }
       ],
+      "assignment_variant": "B",
       "scenario": {
         "id": "GEO_EXPE_016",
-        "name": "Eloor expected proxy 16",
-        "description": "Real Kerala flood exposure transferred to an IEEE-57 benchmark proxy.",
+        "name": "KERALA_ELOOR_2026_08_09 expected proxy 16",
+        "description": "Real flood exposure transferred to an IEEE-57 benchmark proxy.",
         "source": "flood_pipeline",
         "contingencies": [
           {
             "component_type": "line",
             "id": 50,
-            "status": "out",
+            "status": "derated",
+            "derate_pct": 30.0,
             "risk": "high",
             "source_asset_ids": [
               "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15030"
@@ -1549,11 +1599,13 @@
               "DAMAGE_PROFILE_EXPECTED",
               "IEEE57_BENCHMARK_PROXY"
             ],
-            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity"
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
+            "assignment_variant": "B"
           },
           {
             "component_type": "line",
             "id": 51,
+            "status": "out",
             "risk": "high",
             "source_asset_ids": [
               "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15033"
@@ -1570,8 +1622,7 @@
               "IEEE57_BENCHMARK_PROXY"
             ],
             "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
-            "status": "derated",
-            "derate_pct": 30.0
+            "assignment_variant": "B"
           }
         ]
       }
@@ -1622,16 +1673,18 @@
           "criticality_stratum": "medium"
         }
       ],
+      "assignment_variant": "B",
       "scenario": {
         "id": "GEO_EXPE_017",
-        "name": "Eloor expected proxy 17",
-        "description": "Real Kerala flood exposure transferred to an IEEE-57 benchmark proxy.",
+        "name": "KERALA_ELOOR_2026_08_09 expected proxy 17",
+        "description": "Real flood exposure transferred to an IEEE-57 benchmark proxy.",
         "source": "flood_pipeline",
         "contingencies": [
           {
             "component_type": "line",
             "id": 14,
-            "status": "out",
+            "status": "derated",
+            "derate_pct": 30.0,
             "risk": "high",
             "source_asset_ids": [
               "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15030"
@@ -1647,11 +1700,13 @@
               "DAMAGE_PROFILE_EXPECTED",
               "IEEE57_BENCHMARK_PROXY"
             ],
-            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity"
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
+            "assignment_variant": "B"
           },
           {
             "component_type": "line",
             "id": 16,
+            "status": "out",
             "risk": "high",
             "source_asset_ids": [
               "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15033"
@@ -1668,8 +1723,7 @@
               "IEEE57_BENCHMARK_PROXY"
             ],
             "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
-            "status": "derated",
-            "derate_pct": 30.0
+            "assignment_variant": "B"
           }
         ]
       }
@@ -1720,16 +1774,18 @@
           "criticality_stratum": "high"
         }
       ],
+      "assignment_variant": "B",
       "scenario": {
         "id": "GEO_EXPE_018",
-        "name": "Eloor expected proxy 18",
-        "description": "Real Kerala flood exposure transferred to an IEEE-57 benchmark proxy.",
+        "name": "KERALA_ELOOR_2026_08_09 expected proxy 18",
+        "description": "Real flood exposure transferred to an IEEE-57 benchmark proxy.",
         "source": "flood_pipeline",
         "contingencies": [
           {
             "component_type": "line",
             "id": 31,
-            "status": "out",
+            "status": "derated",
+            "derate_pct": 30.0,
             "risk": "high",
             "source_asset_ids": [
               "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15030"
@@ -1745,11 +1801,13 @@
               "DAMAGE_PROFILE_EXPECTED",
               "IEEE57_BENCHMARK_PROXY"
             ],
-            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity"
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
+            "assignment_variant": "B"
           },
           {
             "component_type": "line",
             "id": 32,
+            "status": "out",
             "risk": "high",
             "source_asset_ids": [
               "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15033"
@@ -1766,8 +1824,7 @@
               "IEEE57_BENCHMARK_PROXY"
             ],
             "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
-            "status": "derated",
-            "derate_pct": 30.0
+            "assignment_variant": "B"
           }
         ]
       }
@@ -1818,16 +1875,18 @@
           "criticality_stratum": "low"
         }
       ],
+      "assignment_variant": "B",
       "scenario": {
         "id": "GEO_EXPE_019",
-        "name": "Eloor expected proxy 19",
-        "description": "Real Kerala flood exposure transferred to an IEEE-57 benchmark proxy.",
+        "name": "KERALA_ELOOR_2026_08_09 expected proxy 19",
+        "description": "Real flood exposure transferred to an IEEE-57 benchmark proxy.",
         "source": "flood_pipeline",
         "contingencies": [
           {
             "component_type": "line",
             "id": 60,
-            "status": "out",
+            "status": "derated",
+            "derate_pct": 30.0,
             "risk": "high",
             "source_asset_ids": [
               "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15030"
@@ -1843,11 +1902,13 @@
               "DAMAGE_PROFILE_EXPECTED",
               "IEEE57_BENCHMARK_PROXY"
             ],
-            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity"
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
+            "assignment_variant": "B"
           },
           {
             "component_type": "line",
             "id": 62,
+            "status": "out",
             "risk": "high",
             "source_asset_ids": [
               "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15033"
@@ -1864,8 +1925,7 @@
               "IEEE57_BENCHMARK_PROXY"
             ],
             "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
-            "status": "derated",
-            "derate_pct": 30.0
+            "assignment_variant": "B"
           }
         ]
       }
@@ -1916,16 +1976,18 @@
           "criticality_stratum": "medium"
         }
       ],
+      "assignment_variant": "B",
       "scenario": {
         "id": "GEO_EXPE_020",
-        "name": "Eloor expected proxy 20",
-        "description": "Real Kerala flood exposure transferred to an IEEE-57 benchmark proxy.",
+        "name": "KERALA_ELOOR_2026_08_09 expected proxy 20",
+        "description": "Real flood exposure transferred to an IEEE-57 benchmark proxy.",
         "source": "flood_pipeline",
         "contingencies": [
           {
             "component_type": "line",
             "id": 9,
-            "status": "out",
+            "status": "derated",
+            "derate_pct": 30.0,
             "risk": "high",
             "source_asset_ids": [
               "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15030"
@@ -1941,11 +2003,13 @@
               "DAMAGE_PROFILE_EXPECTED",
               "IEEE57_BENCHMARK_PROXY"
             ],
-            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity"
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
+            "assignment_variant": "B"
           },
           {
             "component_type": "line",
             "id": 21,
+            "status": "out",
             "risk": "high",
             "source_asset_ids": [
               "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15033"
@@ -1962,8 +2026,7 @@
               "IEEE57_BENCHMARK_PROXY"
             ],
             "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
-            "status": "derated",
-            "derate_pct": 30.0
+            "assignment_variant": "B"
           }
         ]
       }
@@ -2014,16 +2077,18 @@
           "criticality_stratum": "high"
         }
       ],
+      "assignment_variant": "B",
       "scenario": {
         "id": "GEO_EXPE_021",
-        "name": "Eloor expected proxy 21",
-        "description": "Real Kerala flood exposure transferred to an IEEE-57 benchmark proxy.",
+        "name": "KERALA_ELOOR_2026_08_09 expected proxy 21",
+        "description": "Real flood exposure transferred to an IEEE-57 benchmark proxy.",
         "source": "flood_pipeline",
         "contingencies": [
           {
             "component_type": "line",
             "id": 30,
-            "status": "out",
+            "status": "derated",
+            "derate_pct": 30.0,
             "risk": "high",
             "source_asset_ids": [
               "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15030"
@@ -2039,11 +2104,13 @@
               "DAMAGE_PROFILE_EXPECTED",
               "IEEE57_BENCHMARK_PROXY"
             ],
-            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity"
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
+            "assignment_variant": "B"
           },
           {
             "component_type": "line",
             "id": 32,
+            "status": "out",
             "risk": "high",
             "source_asset_ids": [
               "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15033"
@@ -2060,8 +2127,7 @@
               "IEEE57_BENCHMARK_PROXY"
             ],
             "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
-            "status": "derated",
-            "derate_pct": 30.0
+            "assignment_variant": "B"
           }
         ]
       }
@@ -2112,16 +2178,18 @@
           "criticality_stratum": "low"
         }
       ],
+      "assignment_variant": "B",
       "scenario": {
         "id": "GEO_EXPE_022",
-        "name": "Eloor expected proxy 22",
-        "description": "Real Kerala flood exposure transferred to an IEEE-57 benchmark proxy.",
+        "name": "KERALA_ELOOR_2026_08_09 expected proxy 22",
+        "description": "Real flood exposure transferred to an IEEE-57 benchmark proxy.",
         "source": "flood_pipeline",
         "contingencies": [
           {
             "component_type": "line",
             "id": 60,
-            "status": "out",
+            "status": "derated",
+            "derate_pct": 30.0,
             "risk": "high",
             "source_asset_ids": [
               "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15030"
@@ -2137,11 +2205,13 @@
               "DAMAGE_PROFILE_EXPECTED",
               "IEEE57_BENCHMARK_PROXY"
             ],
-            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity"
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
+            "assignment_variant": "B"
           },
           {
             "component_type": "line",
             "id": 61,
+            "status": "out",
             "risk": "high",
             "source_asset_ids": [
               "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15033"
@@ -2158,8 +2228,7 @@
               "IEEE57_BENCHMARK_PROXY"
             ],
             "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
-            "status": "derated",
-            "derate_pct": 30.0
+            "assignment_variant": "B"
           }
         ]
       }
@@ -2210,16 +2279,18 @@
           "criticality_stratum": "high"
         }
       ],
+      "assignment_variant": "B",
       "scenario": {
         "id": "GEO_EXPE_023",
-        "name": "Eloor expected proxy 23",
-        "description": "Real Kerala flood exposure transferred to an IEEE-57 benchmark proxy.",
+        "name": "KERALA_ELOOR_2026_08_09 expected proxy 23",
+        "description": "Real flood exposure transferred to an IEEE-57 benchmark proxy.",
         "source": "flood_pipeline",
         "contingencies": [
           {
             "component_type": "line",
             "id": 20,
-            "status": "out",
+            "status": "derated",
+            "derate_pct": 30.0,
             "risk": "high",
             "source_asset_ids": [
               "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15030"
@@ -2235,11 +2306,13 @@
               "DAMAGE_PROFILE_EXPECTED",
               "IEEE57_BENCHMARK_PROXY"
             ],
-            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity"
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
+            "assignment_variant": "B"
           },
           {
             "component_type": "line",
             "id": 24,
+            "status": "out",
             "risk": "high",
             "source_asset_ids": [
               "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15033"
@@ -2256,8 +2329,7 @@
               "IEEE57_BENCHMARK_PROXY"
             ],
             "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
-            "status": "derated",
-            "derate_pct": 30.0
+            "assignment_variant": "B"
           }
         ]
       }
@@ -2308,16 +2380,18 @@
           "criticality_stratum": "high"
         }
       ],
+      "assignment_variant": "B",
       "scenario": {
         "id": "GEO_EXPE_024",
-        "name": "Eloor expected proxy 24",
-        "description": "Real Kerala flood exposure transferred to an IEEE-57 benchmark proxy.",
+        "name": "KERALA_ELOOR_2026_08_09 expected proxy 24",
+        "description": "Real flood exposure transferred to an IEEE-57 benchmark proxy.",
         "source": "flood_pipeline",
         "contingencies": [
           {
             "component_type": "line",
             "id": 8,
-            "status": "out",
+            "status": "derated",
+            "derate_pct": 30.0,
             "risk": "high",
             "source_asset_ids": [
               "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15030"
@@ -2333,11 +2407,13 @@
               "DAMAGE_PROFILE_EXPECTED",
               "IEEE57_BENCHMARK_PROXY"
             ],
-            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity"
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
+            "assignment_variant": "B"
           },
           {
             "component_type": "line",
             "id": 10,
+            "status": "out",
             "risk": "high",
             "source_asset_ids": [
               "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15033"
@@ -2354,8 +2430,7 @@
               "IEEE57_BENCHMARK_PROXY"
             ],
             "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
-            "status": "derated",
-            "derate_pct": 30.0
+            "assignment_variant": "B"
           }
         ]
       }
@@ -2406,16 +2481,18 @@
           "criticality_stratum": "low"
         }
       ],
+      "assignment_variant": "B",
       "scenario": {
         "id": "GEO_EXPE_025",
-        "name": "Eloor expected proxy 25",
-        "description": "Real Kerala flood exposure transferred to an IEEE-57 benchmark proxy.",
+        "name": "KERALA_ELOOR_2026_08_09 expected proxy 25",
+        "description": "Real flood exposure transferred to an IEEE-57 benchmark proxy.",
         "source": "flood_pipeline",
         "contingencies": [
           {
             "component_type": "line",
             "id": 12,
-            "status": "out",
+            "status": "derated",
+            "derate_pct": 30.0,
             "risk": "high",
             "source_asset_ids": [
               "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15030"
@@ -2431,11 +2508,13 @@
               "DAMAGE_PROFILE_EXPECTED",
               "IEEE57_BENCHMARK_PROXY"
             ],
-            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity"
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
+            "assignment_variant": "B"
           },
           {
             "component_type": "line",
             "id": 25,
+            "status": "out",
             "risk": "high",
             "source_asset_ids": [
               "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15033"
@@ -2452,8 +2531,7 @@
               "IEEE57_BENCHMARK_PROXY"
             ],
             "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
-            "status": "derated",
-            "derate_pct": 30.0
+            "assignment_variant": "B"
           }
         ]
       }
@@ -2504,16 +2582,18 @@
           "criticality_stratum": "high"
         }
       ],
+      "assignment_variant": "B",
       "scenario": {
         "id": "GEO_EXPE_026",
-        "name": "Eloor expected proxy 26",
-        "description": "Real Kerala flood exposure transferred to an IEEE-57 benchmark proxy.",
+        "name": "KERALA_ELOOR_2026_08_09 expected proxy 26",
+        "description": "Real flood exposure transferred to an IEEE-57 benchmark proxy.",
         "source": "flood_pipeline",
         "contingencies": [
           {
             "component_type": "line",
             "id": 40,
-            "status": "out",
+            "status": "derated",
+            "derate_pct": 30.0,
             "risk": "high",
             "source_asset_ids": [
               "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15030"
@@ -2529,11 +2609,13 @@
               "DAMAGE_PROFILE_EXPECTED",
               "IEEE57_BENCHMARK_PROXY"
             ],
-            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity"
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
+            "assignment_variant": "B"
           },
           {
             "component_type": "line",
             "id": 41,
+            "status": "out",
             "risk": "high",
             "source_asset_ids": [
               "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15033"
@@ -2550,8 +2632,7 @@
               "IEEE57_BENCHMARK_PROXY"
             ],
             "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
-            "status": "derated",
-            "derate_pct": 30.0
+            "assignment_variant": "B"
           }
         ]
       }
@@ -2602,16 +2683,18 @@
           "criticality_stratum": "high"
         }
       ],
+      "assignment_variant": "B",
       "scenario": {
         "id": "GEO_EXPE_027",
-        "name": "Eloor expected proxy 27",
-        "description": "Real Kerala flood exposure transferred to an IEEE-57 benchmark proxy.",
+        "name": "KERALA_ELOOR_2026_08_09 expected proxy 27",
+        "description": "Real flood exposure transferred to an IEEE-57 benchmark proxy.",
         "source": "flood_pipeline",
         "contingencies": [
           {
             "component_type": "line",
             "id": 7,
-            "status": "out",
+            "status": "derated",
+            "derate_pct": 30.0,
             "risk": "high",
             "source_asset_ids": [
               "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15030"
@@ -2627,11 +2710,13 @@
               "DAMAGE_PROFILE_EXPECTED",
               "IEEE57_BENCHMARK_PROXY"
             ],
-            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity"
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
+            "assignment_variant": "B"
           },
           {
             "component_type": "line",
             "id": 9,
+            "status": "out",
             "risk": "high",
             "source_asset_ids": [
               "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15033"
@@ -2648,8 +2733,7 @@
               "IEEE57_BENCHMARK_PROXY"
             ],
             "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
-            "status": "derated",
-            "derate_pct": 30.0
+            "assignment_variant": "B"
           }
         ]
       }
@@ -2700,16 +2784,18 @@
           "criticality_stratum": "low"
         }
       ],
+      "assignment_variant": "B",
       "scenario": {
         "id": "GEO_EXPE_028",
-        "name": "Eloor expected proxy 28",
-        "description": "Real Kerala flood exposure transferred to an IEEE-57 benchmark proxy.",
+        "name": "KERALA_ELOOR_2026_08_09 expected proxy 28",
+        "description": "Real flood exposure transferred to an IEEE-57 benchmark proxy.",
         "source": "flood_pipeline",
         "contingencies": [
           {
             "component_type": "line",
             "id": 3,
-            "status": "out",
+            "status": "derated",
+            "derate_pct": 30.0,
             "risk": "high",
             "source_asset_ids": [
               "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15030"
@@ -2725,11 +2811,13 @@
               "DAMAGE_PROFILE_EXPECTED",
               "IEEE57_BENCHMARK_PROXY"
             ],
-            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity"
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
+            "assignment_variant": "B"
           },
           {
             "component_type": "line",
             "id": 18,
+            "status": "out",
             "risk": "high",
             "source_asset_ids": [
               "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15033"
@@ -2746,8 +2834,7 @@
               "IEEE57_BENCHMARK_PROXY"
             ],
             "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
-            "status": "derated",
-            "derate_pct": 30.0
+            "assignment_variant": "B"
           }
         ]
       }
@@ -2798,16 +2885,18 @@
           "criticality_stratum": "medium"
         }
       ],
+      "assignment_variant": "B",
       "scenario": {
         "id": "GEO_EXPE_029",
-        "name": "Eloor expected proxy 29",
-        "description": "Real Kerala flood exposure transferred to an IEEE-57 benchmark proxy.",
+        "name": "KERALA_ELOOR_2026_08_09 expected proxy 29",
+        "description": "Real flood exposure transferred to an IEEE-57 benchmark proxy.",
         "source": "flood_pipeline",
         "contingencies": [
           {
             "component_type": "line",
             "id": 35,
-            "status": "out",
+            "status": "derated",
+            "derate_pct": 30.0,
             "risk": "high",
             "source_asset_ids": [
               "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15030"
@@ -2823,11 +2912,13 @@
               "DAMAGE_PROFILE_EXPECTED",
               "IEEE57_BENCHMARK_PROXY"
             ],
-            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity"
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
+            "assignment_variant": "B"
           },
           {
             "component_type": "line",
             "id": 55,
+            "status": "out",
             "risk": "high",
             "source_asset_ids": [
               "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15033"
@@ -2844,8 +2935,7 @@
               "IEEE57_BENCHMARK_PROXY"
             ],
             "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
-            "status": "derated",
-            "derate_pct": 30.0
+            "assignment_variant": "B"
           }
         ]
       }
@@ -2896,16 +2986,18 @@
           "criticality_stratum": "high"
         }
       ],
+      "assignment_variant": "B",
       "scenario": {
         "id": "GEO_EXPE_030",
-        "name": "Eloor expected proxy 30",
-        "description": "Real Kerala flood exposure transferred to an IEEE-57 benchmark proxy.",
+        "name": "KERALA_ELOOR_2026_08_09 expected proxy 30",
+        "description": "Real flood exposure transferred to an IEEE-57 benchmark proxy.",
         "source": "flood_pipeline",
         "contingencies": [
           {
             "component_type": "line",
             "id": 6,
-            "status": "out",
+            "status": "derated",
+            "derate_pct": 30.0,
             "risk": "high",
             "source_asset_ids": [
               "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15030"
@@ -2921,11 +3013,13 @@
               "DAMAGE_PROFILE_EXPECTED",
               "IEEE57_BENCHMARK_PROXY"
             ],
-            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity"
+            "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
+            "assignment_variant": "B"
           },
           {
             "component_type": "line",
             "id": 7,
+            "status": "out",
             "risk": "high",
             "source_asset_ids": [
               "Vedas_Power_Transmission_Lines.geojsonl:gstk_india_44_transmissionline.15033"
@@ -2942,8 +3036,7 @@
               "IEEE57_BENCHMARK_PROXY"
             ],
             "note": "IEEE-57 benchmark proxy; not a physical KSEB component identity",
-            "status": "derated",
-            "derate_pct": 30.0
+            "assignment_variant": "B"
           }
         ]
       }

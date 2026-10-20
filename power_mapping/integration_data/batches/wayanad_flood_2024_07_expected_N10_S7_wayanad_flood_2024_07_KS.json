@@ -1,0 +1,1155 @@
+{
+  "batch_id": "wayanad_flood_2024_07_expected_N10_S7_wayanad_flood_2024_07_KS",
+  "event_id": "wayanad_flood_2024_07",
+  "profile": "expected",
+  "ensemble_size": 10,
+  "seed": 7,
+  "exposure_sha256": "86bed7f5f6af6fb7974ca09a09c276047e3d41cae4e55256b725723b3c66a807",
+  "topology_source": "kseb_pse_v3.2",
+  "mirrored_assignment": true,
+  "mirrored_assignment_note": "Expected profile: variants A (first=out,second=derated) and B (first=derated,second=out) are both represented. Report ensemble percentiles; do not single out one variant.",
+  "claim": "Scenario anchored on real KSEB feeder topology (pse.kseb.in v3.2). IEEE-57 used as power-flow proxy; restoration ordering reflects actual feeder hierarchy.",
+  "criticality_use": "Stratification only; flood exposure does not imply electrical criticality.",
+  "mappings": [
+    {
+      "mapping_index": 1,
+      "criticality_stratum": "low",
+      "pair_relation": "adjacent_shared_bus",
+      "source_asset_ids": [
+        "kseb_400kv_4MYKO_I",
+        "kseb_400kv_4MYKO_II"
+      ],
+      "proxy_line_ids": [
+        47,
+        61
+      ],
+      "proxy_descriptors": [
+        {
+          "id": 47,
+          "name": "L47",
+          "from_bus": 41,
+          "to_bus": 42,
+          "voltage_kv": 1.0,
+          "rating_mva": 72.0,
+          "baseline_loading_pct": 14.811625,
+          "edge_betweenness": 0.02396617,
+          "incident_load_mw": 13.4,
+          "bridge": false,
+          "n1_impact": 0.508,
+          "criticality_score": 0.1235341,
+          "criticality_rank": 25,
+          "criticality_stratum": "medium"
+        },
+        {
+          "id": 61,
+          "name": "L61",
+          "from_bus": 56,
+          "to_bus": 42,
+          "voltage_kv": 1.0,
+          "rating_mva": 72.0,
+          "baseline_loading_pct": 4.73049,
+          "edge_betweenness": 0.01112155,
+          "incident_load_mw": 14.7,
+          "bridge": false,
+          "n1_impact": 0.011,
+          "criticality_score": 0.03265445,
+          "criticality_rank": 1,
+          "criticality_stratum": "low"
+        }
+      ],
+      "assignment_variant": "A",
+      "scenario": {
+        "id": "GEO_EXPE_001",
+        "name": "wayanad_flood_2024_07 expected proxy 1",
+        "description": "Real flood exposure transferred to an IEEE-57 benchmark proxy.",
+        "source": "flood_pipeline",
+        "contingencies": [
+          {
+            "component_type": "line",
+            "id": 47,
+            "status": "out",
+            "risk": "high",
+            "source_asset_ids": [
+              "kseb_400kv_4MYKO_I"
+            ],
+            "source_event_id": "wayanad_flood_2024_07",
+            "exposure_evidence": "EXACT_GEOMETRY",
+            "damage_rule_id": "PARALLEL_CORRIDOR_EXPECTED_V1",
+            "mapping_batch_id": "wayanad_flood_2024_07_expected_N10_S7_wayanad_flood_2024_07_KS",
+            "mapping_method": "balanced-criticality-strata/corridor-pair",
+            "mapping_seed": 7,
+            "proxy_criticality_stratum": "low",
+            "assumption_ids": [
+              "DAMAGE_PROFILE_EXPECTED",
+              "IEEE57_BENCHMARK_PROXY",
+              "KSEB_REAL_TOPOLOGY"
+            ],
+            "note": "Real KSEB corridor: Mysore-Kozhikkode No. I (400 kV) & Mysore-Kozhikkode No. II (400 kV). IEEE-57 used as power-flow proxy; restoration priority reflects real feeder hierarchy.",
+            "assignment_variant": "A"
+          },
+          {
+            "component_type": "line",
+            "id": 61,
+            "risk": "high",
+            "source_asset_ids": [
+              "kseb_400kv_4MYKO_II"
+            ],
+            "source_event_id": "wayanad_flood_2024_07",
+            "exposure_evidence": "EXACT_GEOMETRY",
+            "damage_rule_id": "PARALLEL_CORRIDOR_EXPECTED_V1",
+            "mapping_batch_id": "wayanad_flood_2024_07_expected_N10_S7_wayanad_flood_2024_07_KS",
+            "mapping_method": "balanced-criticality-strata/corridor-pair",
+            "mapping_seed": 7,
+            "proxy_criticality_stratum": "low",
+            "assumption_ids": [
+              "DAMAGE_PROFILE_EXPECTED",
+              "IEEE57_BENCHMARK_PROXY",
+              "KSEB_REAL_TOPOLOGY"
+            ],
+            "note": "Real KSEB corridor: Mysore-Kozhikkode No. I (400 kV) & Mysore-Kozhikkode No. II (400 kV). IEEE-57 used as power-flow proxy; restoration priority reflects real feeder hierarchy.",
+            "assignment_variant": "A",
+            "status": "derated",
+            "derate_pct": 30.0
+          }
+        ]
+      }
+    },
+    {
+      "mapping_index": 2,
+      "criticality_stratum": "medium",
+      "pair_relation": "adjacent_shared_bus",
+      "source_asset_ids": [
+        "kseb_400kv_4MYKO_I",
+        "kseb_400kv_4MYKO_II"
+      ],
+      "proxy_line_ids": [
+        42,
+        44
+      ],
+      "proxy_descriptors": [
+        {
+          "id": 42,
+          "name": "L42",
+          "from_bus": 36,
+          "to_bus": 37,
+          "voltage_kv": 1.0,
+          "rating_mva": 629.0,
+          "baseline_loading_pct": 2.871674,
+          "edge_betweenness": 0.1271169,
+          "incident_load_mw": 0.0,
+          "bridge": false,
+          "n1_impact": 1.5531,
+          "criticality_score": 0.28292487,
+          "criticality_rank": 50,
+          "criticality_stratum": "high"
+        },
+        {
+          "id": 44,
+          "name": "L44",
+          "from_bus": 37,
+          "to_bus": 39,
+          "voltage_kv": 1.0,
+          "rating_mva": 655.0,
+          "baseline_loading_pct": 0.656039,
+          "edge_betweenness": 0.04777569,
+          "incident_load_mw": 0.0,
+          "bridge": false,
+          "n1_impact": 0.3466,
+          "criticality_score": 0.08448331,
+          "criticality_rank": 11,
+          "criticality_stratum": "low"
+        }
+      ],
+      "assignment_variant": "A",
+      "scenario": {
+        "id": "GEO_EXPE_002",
+        "name": "wayanad_flood_2024_07 expected proxy 2",
+        "description": "Real flood exposure transferred to an IEEE-57 benchmark proxy.",
+        "source": "flood_pipeline",
+        "contingencies": [
+          {
+            "component_type": "line",
+            "id": 42,
+            "status": "out",
+            "risk": "high",
+            "source_asset_ids": [
+              "kseb_400kv_4MYKO_I"
+            ],
+            "source_event_id": "wayanad_flood_2024_07",
+            "exposure_evidence": "EXACT_GEOMETRY",
+            "damage_rule_id": "PARALLEL_CORRIDOR_EXPECTED_V1",
+            "mapping_batch_id": "wayanad_flood_2024_07_expected_N10_S7_wayanad_flood_2024_07_KS",
+            "mapping_method": "balanced-criticality-strata/corridor-pair",
+            "mapping_seed": 7,
+            "proxy_criticality_stratum": "medium",
+            "assumption_ids": [
+              "DAMAGE_PROFILE_EXPECTED",
+              "IEEE57_BENCHMARK_PROXY",
+              "KSEB_REAL_TOPOLOGY"
+            ],
+            "note": "Real KSEB corridor: Mysore-Kozhikkode No. I (400 kV) & Mysore-Kozhikkode No. II (400 kV). IEEE-57 used as power-flow proxy; restoration priority reflects real feeder hierarchy.",
+            "assignment_variant": "A"
+          },
+          {
+            "component_type": "line",
+            "id": 44,
+            "risk": "high",
+            "source_asset_ids": [
+              "kseb_400kv_4MYKO_II"
+            ],
+            "source_event_id": "wayanad_flood_2024_07",
+            "exposure_evidence": "EXACT_GEOMETRY",
+            "damage_rule_id": "PARALLEL_CORRIDOR_EXPECTED_V1",
+            "mapping_batch_id": "wayanad_flood_2024_07_expected_N10_S7_wayanad_flood_2024_07_KS",
+            "mapping_method": "balanced-criticality-strata/corridor-pair",
+            "mapping_seed": 7,
+            "proxy_criticality_stratum": "medium",
+            "assumption_ids": [
+              "DAMAGE_PROFILE_EXPECTED",
+              "IEEE57_BENCHMARK_PROXY",
+              "KSEB_REAL_TOPOLOGY"
+            ],
+            "note": "Real KSEB corridor: Mysore-Kozhikkode No. I (400 kV) & Mysore-Kozhikkode No. II (400 kV). IEEE-57 used as power-flow proxy; restoration priority reflects real feeder hierarchy.",
+            "assignment_variant": "A",
+            "status": "derated",
+            "derate_pct": 30.0
+          }
+        ]
+      }
+    },
+    {
+      "mapping_index": 3,
+      "criticality_stratum": "high",
+      "pair_relation": "adjacent_shared_bus",
+      "source_asset_ids": [
+        "kseb_400kv_4MYKO_I",
+        "kseb_400kv_4MYKO_II"
+      ],
+      "proxy_line_ids": [
+        7,
+        8
+      ],
+      "proxy_descriptors": [
+        {
+          "id": 7,
+          "name": "L7",
+          "from_bus": 8,
+          "to_bus": 9,
+          "voltage_kv": 1.0,
+          "rating_mva": 570.0,
+          "baseline_loading_pct": 74.63738,
+          "edge_betweenness": 0.14184942,
+          "incident_load_mw": 271.0,
+          "bridge": false,
+          "n1_impact": 1.0,
+          "criticality_score": 0.72902035,
+          "criticality_rank": 65,
+          "criticality_stratum": "high"
+        },
+        {
+          "id": 8,
+          "name": "L8",
+          "from_bus": 9,
+          "to_bus": 10,
+          "voltage_kv": 1.0,
+          "rating_mva": 171.0,
+          "baseline_loading_pct": 44.734142,
+          "edge_betweenness": 0.03867705,
+          "incident_load_mw": 126.0,
+          "bridge": false,
+          "n1_impact": 0.1051,
+          "criticality_score": 0.31606229,
+          "criticality_rank": 57,
+          "criticality_stratum": "high"
+        }
+      ],
+      "assignment_variant": "A",
+      "scenario": {
+        "id": "GEO_EXPE_003",
+        "name": "wayanad_flood_2024_07 expected proxy 3",
+        "description": "Real flood exposure transferred to an IEEE-57 benchmark proxy.",
+        "source": "flood_pipeline",
+        "contingencies": [
+          {
+            "component_type": "line",
+            "id": 7,
+            "status": "out",
+            "risk": "high",
+            "source_asset_ids": [
+              "kseb_400kv_4MYKO_I"
+            ],
+            "source_event_id": "wayanad_flood_2024_07",
+            "exposure_evidence": "EXACT_GEOMETRY",
+            "damage_rule_id": "PARALLEL_CORRIDOR_EXPECTED_V1",
+            "mapping_batch_id": "wayanad_flood_2024_07_expected_N10_S7_wayanad_flood_2024_07_KS",
+            "mapping_method": "balanced-criticality-strata/corridor-pair",
+            "mapping_seed": 7,
+            "proxy_criticality_stratum": "high",
+            "assumption_ids": [
+              "DAMAGE_PROFILE_EXPECTED",
+              "IEEE57_BENCHMARK_PROXY",
+              "KSEB_REAL_TOPOLOGY"
+            ],
+            "note": "Real KSEB corridor: Mysore-Kozhikkode No. I (400 kV) & Mysore-Kozhikkode No. II (400 kV). IEEE-57 used as power-flow proxy; restoration priority reflects real feeder hierarchy.",
+            "assignment_variant": "A"
+          },
+          {
+            "component_type": "line",
+            "id": 8,
+            "risk": "high",
+            "source_asset_ids": [
+              "kseb_400kv_4MYKO_II"
+            ],
+            "source_event_id": "wayanad_flood_2024_07",
+            "exposure_evidence": "EXACT_GEOMETRY",
+            "damage_rule_id": "PARALLEL_CORRIDOR_EXPECTED_V1",
+            "mapping_batch_id": "wayanad_flood_2024_07_expected_N10_S7_wayanad_flood_2024_07_KS",
+            "mapping_method": "balanced-criticality-strata/corridor-pair",
+            "mapping_seed": 7,
+            "proxy_criticality_stratum": "high",
+            "assumption_ids": [
+              "DAMAGE_PROFILE_EXPECTED",
+              "IEEE57_BENCHMARK_PROXY",
+              "KSEB_REAL_TOPOLOGY"
+            ],
+            "note": "Real KSEB corridor: Mysore-Kozhikkode No. I (400 kV) & Mysore-Kozhikkode No. II (400 kV). IEEE-57 used as power-flow proxy; restoration priority reflects real feeder hierarchy.",
+            "assignment_variant": "A",
+            "status": "derated",
+            "derate_pct": 30.0
+          }
+        ]
+      }
+    },
+    {
+      "mapping_index": 4,
+      "criticality_stratum": "low",
+      "pair_relation": "adjacent_shared_bus",
+      "source_asset_ids": [
+        "kseb_400kv_4MYKO_I",
+        "kseb_400kv_4MYKO_II"
+      ],
+      "proxy_line_ids": [
+        5,
+        18
+      ],
+      "proxy_descriptors": [
+        {
+          "id": 5,
+          "name": "L5",
+          "from_bus": 6,
+          "to_bus": 7,
+          "voltage_kv": 1.0,
+          "rating_mva": 283.0,
+          "baseline_loading_pct": 23.810463,
+          "edge_betweenness": 0.04416249,
+          "incident_load_mw": 75.0,
+          "bridge": false,
+          "n1_impact": 0.1351,
+          "criticality_score": 0.20782821,
+          "criticality_rank": 36,
+          "criticality_stratum": "medium"
+        },
+        {
+          "id": 18,
+          "name": "L18",
+          "from_bus": 5,
+          "to_bus": 6,
+          "voltage_kv": 1.0,
+          "rating_mva": 414.0,
+          "baseline_loading_pct": 10.727925,
+          "edge_betweenness": 0.02048872,
+          "incident_load_mw": 88.0,
+          "bridge": false,
+          "n1_impact": 0.0498,
+          "criticality_score": 0.10781642,
+          "criticality_rank": 19,
+          "criticality_stratum": "low"
+        }
+      ],
+      "assignment_variant": "A",
+      "scenario": {
+        "id": "GEO_EXPE_004",
+        "name": "wayanad_flood_2024_07 expected proxy 4",
+        "description": "Real flood exposure transferred to an IEEE-57 benchmark proxy.",
+        "source": "flood_pipeline",
+        "contingencies": [
+          {
+            "component_type": "line",
+            "id": 5,
+            "status": "out",
+            "risk": "high",
+            "source_asset_ids": [
+              "kseb_400kv_4MYKO_I"
+            ],
+            "source_event_id": "wayanad_flood_2024_07",
+            "exposure_evidence": "EXACT_GEOMETRY",
+            "damage_rule_id": "PARALLEL_CORRIDOR_EXPECTED_V1",
+            "mapping_batch_id": "wayanad_flood_2024_07_expected_N10_S7_wayanad_flood_2024_07_KS",
+            "mapping_method": "balanced-criticality-strata/corridor-pair",
+            "mapping_seed": 7,
+            "proxy_criticality_stratum": "low",
+            "assumption_ids": [
+              "DAMAGE_PROFILE_EXPECTED",
+              "IEEE57_BENCHMARK_PROXY",
+              "KSEB_REAL_TOPOLOGY"
+            ],
+            "note": "Real KSEB corridor: Mysore-Kozhikkode No. I (400 kV) & Mysore-Kozhikkode No. II (400 kV). IEEE-57 used as power-flow proxy; restoration priority reflects real feeder hierarchy.",
+            "assignment_variant": "A"
+          },
+          {
+            "component_type": "line",
+            "id": 18,
+            "risk": "high",
+            "source_asset_ids": [
+              "kseb_400kv_4MYKO_II"
+            ],
+            "source_event_id": "wayanad_flood_2024_07",
+            "exposure_evidence": "EXACT_GEOMETRY",
+            "damage_rule_id": "PARALLEL_CORRIDOR_EXPECTED_V1",
+            "mapping_batch_id": "wayanad_flood_2024_07_expected_N10_S7_wayanad_flood_2024_07_KS",
+            "mapping_method": "balanced-criticality-strata/corridor-pair",
+            "mapping_seed": 7,
+            "proxy_criticality_stratum": "low",
+            "assumption_ids": [
+              "DAMAGE_PROFILE_EXPECTED",
+              "IEEE57_BENCHMARK_PROXY",
+              "KSEB_REAL_TOPOLOGY"
+            ],
+            "note": "Real KSEB corridor: Mysore-Kozhikkode No. I (400 kV) & Mysore-Kozhikkode No. II (400 kV). IEEE-57 used as power-flow proxy; restoration priority reflects real feeder hierarchy.",
+            "assignment_variant": "A",
+            "status": "derated",
+            "derate_pct": 30.0
+          }
+        ]
+      }
+    },
+    {
+      "mapping_index": 5,
+      "criticality_stratum": "medium",
+      "pair_relation": "adjacent_shared_bus",
+      "source_asset_ids": [
+        "kseb_400kv_4MYKO_I",
+        "kseb_400kv_4MYKO_II"
+      ],
+      "proxy_line_ids": [
+        53,
+        63
+      ],
+      "proxy_descriptors": [
+        {
+          "id": 53,
+          "name": "L53",
+          "from_bus": 49,
+          "to_bus": 50,
+          "voltage_kv": 1.0,
+          "rating_mva": 195.0,
+          "baseline_loading_pct": 5.391236,
+          "edge_betweenness": 0.04872747,
+          "incident_load_mw": 39.0,
+          "bridge": false,
+          "n1_impact": 0.0024,
+          "criticality_score": 0.10851608,
+          "criticality_rank": 21,
+          "criticality_stratum": "low"
+        },
+        {
+          "id": 63,
+          "name": "L63",
+          "from_bus": 38,
+          "to_bus": 49,
+          "voltage_kv": 1.0,
+          "rating_mva": 139.0,
+          "baseline_loading_pct": 7.14777,
+          "edge_betweenness": 0.1862409,
+          "incident_load_mw": 32.0,
+          "bridge": false,
+          "n1_impact": 0.057,
+          "criticality_score": 0.3481942,
+          "criticality_rank": 58,
+          "criticality_stratum": "high"
+        }
+      ],
+      "assignment_variant": "A",
+      "scenario": {
+        "id": "GEO_EXPE_005",
+        "name": "wayanad_flood_2024_07 expected proxy 5",
+        "description": "Real flood exposure transferred to an IEEE-57 benchmark proxy.",
+        "source": "flood_pipeline",
+        "contingencies": [
+          {
+            "component_type": "line",
+            "id": 53,
+            "status": "out",
+            "risk": "high",
+            "source_asset_ids": [
+              "kseb_400kv_4MYKO_I"
+            ],
+            "source_event_id": "wayanad_flood_2024_07",
+            "exposure_evidence": "EXACT_GEOMETRY",
+            "damage_rule_id": "PARALLEL_CORRIDOR_EXPECTED_V1",
+            "mapping_batch_id": "wayanad_flood_2024_07_expected_N10_S7_wayanad_flood_2024_07_KS",
+            "mapping_method": "balanced-criticality-strata/corridor-pair",
+            "mapping_seed": 7,
+            "proxy_criticality_stratum": "medium",
+            "assumption_ids": [
+              "DAMAGE_PROFILE_EXPECTED",
+              "IEEE57_BENCHMARK_PROXY",
+              "KSEB_REAL_TOPOLOGY"
+            ],
+            "note": "Real KSEB corridor: Mysore-Kozhikkode No. I (400 kV) & Mysore-Kozhikkode No. II (400 kV). IEEE-57 used as power-flow proxy; restoration priority reflects real feeder hierarchy.",
+            "assignment_variant": "A"
+          },
+          {
+            "component_type": "line",
+            "id": 63,
+            "risk": "high",
+            "source_asset_ids": [
+              "kseb_400kv_4MYKO_II"
+            ],
+            "source_event_id": "wayanad_flood_2024_07",
+            "exposure_evidence": "EXACT_GEOMETRY",
+            "damage_rule_id": "PARALLEL_CORRIDOR_EXPECTED_V1",
+            "mapping_batch_id": "wayanad_flood_2024_07_expected_N10_S7_wayanad_flood_2024_07_KS",
+            "mapping_method": "balanced-criticality-strata/corridor-pair",
+            "mapping_seed": 7,
+            "proxy_criticality_stratum": "medium",
+            "assumption_ids": [
+              "DAMAGE_PROFILE_EXPECTED",
+              "IEEE57_BENCHMARK_PROXY",
+              "KSEB_REAL_TOPOLOGY"
+            ],
+            "note": "Real KSEB corridor: Mysore-Kozhikkode No. I (400 kV) & Mysore-Kozhikkode No. II (400 kV). IEEE-57 used as power-flow proxy; restoration priority reflects real feeder hierarchy.",
+            "assignment_variant": "A",
+            "status": "derated",
+            "derate_pct": 30.0
+          }
+        ]
+      }
+    },
+    {
+      "mapping_index": 6,
+      "criticality_stratum": "high",
+      "pair_relation": "adjacent_shared_bus",
+      "source_asset_ids": [
+        "kseb_400kv_4MYKO_I",
+        "kseb_400kv_4MYKO_II"
+      ],
+      "proxy_line_ids": [
+        5,
+        19
+      ],
+      "proxy_descriptors": [
+        {
+          "id": 5,
+          "name": "L5",
+          "from_bus": 6,
+          "to_bus": 7,
+          "voltage_kv": 1.0,
+          "rating_mva": 283.0,
+          "baseline_loading_pct": 23.810463,
+          "edge_betweenness": 0.04416249,
+          "incident_load_mw": 75.0,
+          "bridge": false,
+          "n1_impact": 0.1351,
+          "criticality_score": 0.20782821,
+          "criticality_rank": 36,
+          "criticality_stratum": "medium"
+        },
+        {
+          "id": 19,
+          "name": "L19",
+          "from_bus": 7,
+          "to_bus": 8,
+          "voltage_kv": 1.0,
+          "rating_mva": 405.0,
+          "baseline_loading_pct": 37.671219,
+          "edge_betweenness": 0.07837824,
+          "incident_load_mw": 150.0,
+          "bridge": false,
+          "n1_impact": 0.5857,
+          "criticality_score": 0.38104814,
+          "criticality_rank": 60,
+          "criticality_stratum": "high"
+        }
+      ],
+      "assignment_variant": "B",
+      "scenario": {
+        "id": "GEO_EXPE_006",
+        "name": "wayanad_flood_2024_07 expected proxy 6",
+        "description": "Real flood exposure transferred to an IEEE-57 benchmark proxy.",
+        "source": "flood_pipeline",
+        "contingencies": [
+          {
+            "component_type": "line",
+            "id": 5,
+            "status": "derated",
+            "derate_pct": 30.0,
+            "risk": "high",
+            "source_asset_ids": [
+              "kseb_400kv_4MYKO_I"
+            ],
+            "source_event_id": "wayanad_flood_2024_07",
+            "exposure_evidence": "EXACT_GEOMETRY",
+            "damage_rule_id": "PARALLEL_CORRIDOR_EXPECTED_V1",
+            "mapping_batch_id": "wayanad_flood_2024_07_expected_N10_S7_wayanad_flood_2024_07_KS",
+            "mapping_method": "balanced-criticality-strata/corridor-pair",
+            "mapping_seed": 7,
+            "proxy_criticality_stratum": "high",
+            "assumption_ids": [
+              "DAMAGE_PROFILE_EXPECTED",
+              "IEEE57_BENCHMARK_PROXY",
+              "KSEB_REAL_TOPOLOGY"
+            ],
+            "note": "Real KSEB corridor: Mysore-Kozhikkode No. I (400 kV) & Mysore-Kozhikkode No. II (400 kV). IEEE-57 used as power-flow proxy; restoration priority reflects real feeder hierarchy.",
+            "assignment_variant": "B"
+          },
+          {
+            "component_type": "line",
+            "id": 19,
+            "status": "out",
+            "risk": "high",
+            "source_asset_ids": [
+              "kseb_400kv_4MYKO_II"
+            ],
+            "source_event_id": "wayanad_flood_2024_07",
+            "exposure_evidence": "EXACT_GEOMETRY",
+            "damage_rule_id": "PARALLEL_CORRIDOR_EXPECTED_V1",
+            "mapping_batch_id": "wayanad_flood_2024_07_expected_N10_S7_wayanad_flood_2024_07_KS",
+            "mapping_method": "balanced-criticality-strata/corridor-pair",
+            "mapping_seed": 7,
+            "proxy_criticality_stratum": "high",
+            "assumption_ids": [
+              "DAMAGE_PROFILE_EXPECTED",
+              "IEEE57_BENCHMARK_PROXY",
+              "KSEB_REAL_TOPOLOGY"
+            ],
+            "note": "Real KSEB corridor: Mysore-Kozhikkode No. I (400 kV) & Mysore-Kozhikkode No. II (400 kV). IEEE-57 used as power-flow proxy; restoration priority reflects real feeder hierarchy.",
+            "assignment_variant": "B"
+          }
+        ]
+      }
+    },
+    {
+      "mapping_index": 7,
+      "criticality_stratum": "low",
+      "pair_relation": "adjacent_shared_bus",
+      "source_asset_ids": [
+        "kseb_400kv_4MYKO_I",
+        "kseb_400kv_4MYKO_II"
+      ],
+      "proxy_line_ids": [
+        49,
+        64
+      ],
+      "proxy_descriptors": [
+        {
+          "id": 49,
+          "name": "L49",
+          "from_bus": 38,
+          "to_bus": 44,
+          "voltage_kv": 1.0,
+          "rating_mva": 450.0,
+          "baseline_loading_pct": 2.961678,
+          "edge_betweenness": 0.05935673,
+          "incident_load_mw": 26.0,
+          "bridge": false,
+          "n1_impact": 0.0595,
+          "criticality_score": 0.1123607,
+          "criticality_rank": 23,
+          "criticality_stratum": "medium"
+        },
+        {
+          "id": 64,
+          "name": "L64",
+          "from_bus": 38,
+          "to_bus": 48,
+          "voltage_kv": 1.0,
+          "rating_mva": 511.0,
+          "baseline_loading_pct": 4.360249,
+          "edge_betweenness": 0.04197995,
+          "incident_load_mw": 14.0,
+          "bridge": false,
+          "n1_impact": 0.203,
+          "criticality_score": 0.09128533,
+          "criticality_rank": 14,
+          "criticality_stratum": "low"
+        }
+      ],
+      "assignment_variant": "B",
+      "scenario": {
+        "id": "GEO_EXPE_007",
+        "name": "wayanad_flood_2024_07 expected proxy 7",
+        "description": "Real flood exposure transferred to an IEEE-57 benchmark proxy.",
+        "source": "flood_pipeline",
+        "contingencies": [
+          {
+            "component_type": "line",
+            "id": 49,
+            "status": "derated",
+            "derate_pct": 30.0,
+            "risk": "high",
+            "source_asset_ids": [
+              "kseb_400kv_4MYKO_I"
+            ],
+            "source_event_id": "wayanad_flood_2024_07",
+            "exposure_evidence": "EXACT_GEOMETRY",
+            "damage_rule_id": "PARALLEL_CORRIDOR_EXPECTED_V1",
+            "mapping_batch_id": "wayanad_flood_2024_07_expected_N10_S7_wayanad_flood_2024_07_KS",
+            "mapping_method": "balanced-criticality-strata/corridor-pair",
+            "mapping_seed": 7,
+            "proxy_criticality_stratum": "low",
+            "assumption_ids": [
+              "DAMAGE_PROFILE_EXPECTED",
+              "IEEE57_BENCHMARK_PROXY",
+              "KSEB_REAL_TOPOLOGY"
+            ],
+            "note": "Real KSEB corridor: Mysore-Kozhikkode No. I (400 kV) & Mysore-Kozhikkode No. II (400 kV). IEEE-57 used as power-flow proxy; restoration priority reflects real feeder hierarchy.",
+            "assignment_variant": "B"
+          },
+          {
+            "component_type": "line",
+            "id": 64,
+            "status": "out",
+            "risk": "high",
+            "source_asset_ids": [
+              "kseb_400kv_4MYKO_II"
+            ],
+            "source_event_id": "wayanad_flood_2024_07",
+            "exposure_evidence": "EXACT_GEOMETRY",
+            "damage_rule_id": "PARALLEL_CORRIDOR_EXPECTED_V1",
+            "mapping_batch_id": "wayanad_flood_2024_07_expected_N10_S7_wayanad_flood_2024_07_KS",
+            "mapping_method": "balanced-criticality-strata/corridor-pair",
+            "mapping_seed": 7,
+            "proxy_criticality_stratum": "low",
+            "assumption_ids": [
+              "DAMAGE_PROFILE_EXPECTED",
+              "IEEE57_BENCHMARK_PROXY",
+              "KSEB_REAL_TOPOLOGY"
+            ],
+            "note": "Real KSEB corridor: Mysore-Kozhikkode No. I (400 kV) & Mysore-Kozhikkode No. II (400 kV). IEEE-57 used as power-flow proxy; restoration priority reflects real feeder hierarchy.",
+            "assignment_variant": "B"
+          }
+        ]
+      }
+    },
+    {
+      "mapping_index": 8,
+      "criticality_stratum": "medium",
+      "pair_relation": "adjacent_shared_bus",
+      "source_asset_ids": [
+        "kseb_400kv_4MYKO_I",
+        "kseb_400kv_4MYKO_II"
+      ],
+      "proxy_line_ids": [
+        11,
+        12
+      ],
+      "proxy_descriptors": [
+        {
+          "id": 11,
+          "name": "L11",
+          "from_bus": 9,
+          "to_bus": 13,
+          "voltage_kv": 1.0,
+          "rating_mva": 178.0,
+          "baseline_loading_pct": 40.144595,
+          "edge_betweenness": 0.10911803,
+          "incident_load_mw": 139.0,
+          "bridge": false,
+          "n1_impact": 0.0733,
+          "criticality_score": 0.41700636,
+          "criticality_rank": 61,
+          "criticality_stratum": "high"
+        },
+        {
+          "id": 12,
+          "name": "L12",
+          "from_bus": 13,
+          "to_bus": 14,
+          "voltage_kv": 1.0,
+          "rating_mva": 647.0,
+          "baseline_loading_pct": 1.901823,
+          "edge_betweenness": 0.04525898,
+          "incident_load_mw": 28.5,
+          "bridge": false,
+          "n1_impact": 0.029,
+          "criticality_score": 0.08324896,
+          "criticality_rank": 8,
+          "criticality_stratum": "low"
+        }
+      ],
+      "assignment_variant": "B",
+      "scenario": {
+        "id": "GEO_EXPE_008",
+        "name": "wayanad_flood_2024_07 expected proxy 8",
+        "description": "Real flood exposure transferred to an IEEE-57 benchmark proxy.",
+        "source": "flood_pipeline",
+        "contingencies": [
+          {
+            "component_type": "line",
+            "id": 11,
+            "status": "derated",
+            "derate_pct": 30.0,
+            "risk": "high",
+            "source_asset_ids": [
+              "kseb_400kv_4MYKO_I"
+            ],
+            "source_event_id": "wayanad_flood_2024_07",
+            "exposure_evidence": "EXACT_GEOMETRY",
+            "damage_rule_id": "PARALLEL_CORRIDOR_EXPECTED_V1",
+            "mapping_batch_id": "wayanad_flood_2024_07_expected_N10_S7_wayanad_flood_2024_07_KS",
+            "mapping_method": "balanced-criticality-strata/corridor-pair",
+            "mapping_seed": 7,
+            "proxy_criticality_stratum": "medium",
+            "assumption_ids": [
+              "DAMAGE_PROFILE_EXPECTED",
+              "IEEE57_BENCHMARK_PROXY",
+              "KSEB_REAL_TOPOLOGY"
+            ],
+            "note": "Real KSEB corridor: Mysore-Kozhikkode No. I (400 kV) & Mysore-Kozhikkode No. II (400 kV). IEEE-57 used as power-flow proxy; restoration priority reflects real feeder hierarchy.",
+            "assignment_variant": "B"
+          },
+          {
+            "component_type": "line",
+            "id": 12,
+            "status": "out",
+            "risk": "high",
+            "source_asset_ids": [
+              "kseb_400kv_4MYKO_II"
+            ],
+            "source_event_id": "wayanad_flood_2024_07",
+            "exposure_evidence": "EXACT_GEOMETRY",
+            "damage_rule_id": "PARALLEL_CORRIDOR_EXPECTED_V1",
+            "mapping_batch_id": "wayanad_flood_2024_07_expected_N10_S7_wayanad_flood_2024_07_KS",
+            "mapping_method": "balanced-criticality-strata/corridor-pair",
+            "mapping_seed": 7,
+            "proxy_criticality_stratum": "medium",
+            "assumption_ids": [
+              "DAMAGE_PROFILE_EXPECTED",
+              "IEEE57_BENCHMARK_PROXY",
+              "KSEB_REAL_TOPOLOGY"
+            ],
+            "note": "Real KSEB corridor: Mysore-Kozhikkode No. I (400 kV) & Mysore-Kozhikkode No. II (400 kV). IEEE-57 used as power-flow proxy; restoration priority reflects real feeder hierarchy.",
+            "assignment_variant": "B"
+          }
+        ]
+      }
+    },
+    {
+      "mapping_index": 9,
+      "criticality_stratum": "high",
+      "pair_relation": "adjacent_shared_bus",
+      "source_asset_ids": [
+        "kseb_400kv_4MYKO_I",
+        "kseb_400kv_4MYKO_II"
+      ],
+      "proxy_line_ids": [
+        5,
+        6
+      ],
+      "proxy_descriptors": [
+        {
+          "id": 5,
+          "name": "L5",
+          "from_bus": 6,
+          "to_bus": 7,
+          "voltage_kv": 1.0,
+          "rating_mva": 283.0,
+          "baseline_loading_pct": 23.810463,
+          "edge_betweenness": 0.04416249,
+          "incident_load_mw": 75.0,
+          "bridge": false,
+          "n1_impact": 0.1351,
+          "criticality_score": 0.20782821,
+          "criticality_rank": 36,
+          "criticality_stratum": "medium"
+        },
+        {
+          "id": 6,
+          "name": "L6",
+          "from_bus": 6,
+          "to_bus": 8,
+          "voltage_kv": 1.0,
+          "rating_mva": 167.0,
+          "baseline_loading_pct": 61.114423,
+          "edge_betweenness": 0.05219298,
+          "incident_load_mw": 225.0,
+          "bridge": false,
+          "n1_impact": 0.1367,
+          "criticality_score": 0.45701682,
+          "criticality_rank": 63,
+          "criticality_stratum": "high"
+        }
+      ],
+      "assignment_variant": "B",
+      "scenario": {
+        "id": "GEO_EXPE_009",
+        "name": "wayanad_flood_2024_07 expected proxy 9",
+        "description": "Real flood exposure transferred to an IEEE-57 benchmark proxy.",
+        "source": "flood_pipeline",
+        "contingencies": [
+          {
+            "component_type": "line",
+            "id": 5,
+            "status": "derated",
+            "derate_pct": 30.0,
+            "risk": "high",
+            "source_asset_ids": [
+              "kseb_400kv_4MYKO_I"
+            ],
+            "source_event_id": "wayanad_flood_2024_07",
+            "exposure_evidence": "EXACT_GEOMETRY",
+            "damage_rule_id": "PARALLEL_CORRIDOR_EXPECTED_V1",
+            "mapping_batch_id": "wayanad_flood_2024_07_expected_N10_S7_wayanad_flood_2024_07_KS",
+            "mapping_method": "balanced-criticality-strata/corridor-pair",
+            "mapping_seed": 7,
+            "proxy_criticality_stratum": "high",
+            "assumption_ids": [
+              "DAMAGE_PROFILE_EXPECTED",
+              "IEEE57_BENCHMARK_PROXY",
+              "KSEB_REAL_TOPOLOGY"
+            ],
+            "note": "Real KSEB corridor: Mysore-Kozhikkode No. I (400 kV) & Mysore-Kozhikkode No. II (400 kV). IEEE-57 used as power-flow proxy; restoration priority reflects real feeder hierarchy.",
+            "assignment_variant": "B"
+          },
+          {
+            "component_type": "line",
+            "id": 6,
+            "status": "out",
+            "risk": "high",
+            "source_asset_ids": [
+              "kseb_400kv_4MYKO_II"
+            ],
+            "source_event_id": "wayanad_flood_2024_07",
+            "exposure_evidence": "EXACT_GEOMETRY",
+            "damage_rule_id": "PARALLEL_CORRIDOR_EXPECTED_V1",
+            "mapping_batch_id": "wayanad_flood_2024_07_expected_N10_S7_wayanad_flood_2024_07_KS",
+            "mapping_method": "balanced-criticality-strata/corridor-pair",
+            "mapping_seed": 7,
+            "proxy_criticality_stratum": "high",
+            "assumption_ids": [
+              "DAMAGE_PROFILE_EXPECTED",
+              "IEEE57_BENCHMARK_PROXY",
+              "KSEB_REAL_TOPOLOGY"
+            ],
+            "note": "Real KSEB corridor: Mysore-Kozhikkode No. I (400 kV) & Mysore-Kozhikkode No. II (400 kV). IEEE-57 used as power-flow proxy; restoration priority reflects real feeder hierarchy.",
+            "assignment_variant": "B"
+          }
+        ]
+      }
+    },
+    {
+      "mapping_index": 10,
+      "criticality_stratum": "low",
+      "pair_relation": "adjacent_shared_bus",
+      "source_asset_ids": [
+        "kseb_400kv_4MYKO_I",
+        "kseb_400kv_4MYKO_II"
+      ],
+      "proxy_line_ids": [
+        2,
+        3
+      ],
+      "proxy_descriptors": [
+        {
+          "id": 2,
+          "name": "L2",
+          "from_bus": 3,
+          "to_bus": 4,
+          "voltage_kv": 1.0,
+          "rating_mva": 767.0,
+          "baseline_loading_pct": 6.611688,
+          "edge_betweenness": 0.06952799,
+          "incident_load_mw": 41.0,
+          "bridge": false,
+          "n1_impact": 0.1231,
+          "criticality_score": 0.1555468,
+          "criticality_rank": 28,
+          "criticality_stratum": "medium"
+        },
+        {
+          "id": 3,
+          "name": "L3",
+          "from_bus": 4,
+          "to_bus": 5,
+          "voltage_kv": 1.0,
+          "rating_mva": 201.0,
+          "baseline_loading_pct": 16.176011,
+          "edge_betweenness": 0.014599,
+          "incident_load_mw": 13.0,
+          "bridge": false,
+          "n1_impact": 0.0309,
+          "criticality_score": 0.09252606,
+          "criticality_rank": 16,
+          "criticality_stratum": "low"
+        }
+      ],
+      "assignment_variant": "B",
+      "scenario": {
+        "id": "GEO_EXPE_010",
+        "name": "wayanad_flood_2024_07 expected proxy 10",
+        "description": "Real flood exposure transferred to an IEEE-57 benchmark proxy.",
+        "source": "flood_pipeline",
+        "contingencies": [
+          {
+            "component_type": "line",
+            "id": 2,
+            "status": "derated",
+            "derate_pct": 30.0,
+            "risk": "high",
+            "source_asset_ids": [
+              "kseb_400kv_4MYKO_I"
+            ],
+            "source_event_id": "wayanad_flood_2024_07",
+            "exposure_evidence": "EXACT_GEOMETRY",
+            "damage_rule_id": "PARALLEL_CORRIDOR_EXPECTED_V1",
+            "mapping_batch_id": "wayanad_flood_2024_07_expected_N10_S7_wayanad_flood_2024_07_KS",
+            "mapping_method": "balanced-criticality-strata/corridor-pair",
+            "mapping_seed": 7,
+            "proxy_criticality_stratum": "low",
+            "assumption_ids": [
+              "DAMAGE_PROFILE_EXPECTED",
+              "IEEE57_BENCHMARK_PROXY",
+              "KSEB_REAL_TOPOLOGY"
+            ],
+            "note": "Real KSEB corridor: Mysore-Kozhikkode No. I (400 kV) & Mysore-Kozhikkode No. II (400 kV). IEEE-57 used as power-flow proxy; restoration priority reflects real feeder hierarchy.",
+            "assignment_variant": "B"
+          },
+          {
+            "component_type": "line",
+            "id": 3,
+            "status": "out",
+            "risk": "high",
+            "source_asset_ids": [
+              "kseb_400kv_4MYKO_II"
+            ],
+            "source_event_id": "wayanad_flood_2024_07",
+            "exposure_evidence": "EXACT_GEOMETRY",
+            "damage_rule_id": "PARALLEL_CORRIDOR_EXPECTED_V1",
+            "mapping_batch_id": "wayanad_flood_2024_07_expected_N10_S7_wayanad_flood_2024_07_KS",
+            "mapping_method": "balanced-criticality-strata/corridor-pair",
+            "mapping_seed": 7,
+            "proxy_criticality_stratum": "low",
+            "assumption_ids": [
+              "DAMAGE_PROFILE_EXPECTED",
+              "IEEE57_BENCHMARK_PROXY",
+              "KSEB_REAL_TOPOLOGY"
+            ],
+            "note": "Real KSEB corridor: Mysore-Kozhikkode No. I (400 kV) & Mysore-Kozhikkode No. II (400 kV). IEEE-57 used as power-flow proxy; restoration priority reflects real feeder hierarchy.",
+            "assignment_variant": "B"
+          }
+        ]
+      }
+    }
+  ],
+  "kseb_exposed_corridor": {
+    "kseb_400kv_4MYKO_I": "Mysore-Kozhikkode No. I (400 kV)",
+    "kseb_400kv_4MYKO_II": "Mysore-Kozhikkode No. II (400 kV)"
+  },
+  "kseb_source_feeders": [
+    {
+      "asset_id": "kseb_400kv_4MYKO_I",
+      "asset_role": "transmission_line",
+      "source": "kseb_pse",
+      "feeder_code": "4MYKO I",
+      "name": "Mysore-Kozhikkode No. I",
+      "voltage_kv": 400,
+      "length_km": 95.894,
+      "owner": "Other",
+      "status": "In service",
+      "scenario_eligible": true,
+      "flood_exposed": true,
+      "corridor_group_id": "wayanad_flood_2024_07_KSEB_CORRIDOR_1",
+      "exclusion_reason": null,
+      "corridor_base": "Mysore-Kozhikkode No."
+    },
+    {
+      "asset_id": "kseb_400kv_4MYKO_II",
+      "asset_role": "transmission_line",
+      "source": "kseb_pse",
+      "feeder_code": "4MYKO II",
+      "name": "Mysore-Kozhikkode No. II",
+      "voltage_kv": 400,
+      "length_km": 95.989,
+      "owner": "Other",
+      "status": "In service",
+      "scenario_eligible": true,
+      "flood_exposed": true,
+      "corridor_group_id": "wayanad_flood_2024_07_KSEB_CORRIDOR_1",
+      "exclusion_reason": null,
+      "corridor_base": "Mysore-Kozhikkode No."
+    }
+  ],
+  "flood_exposed_substations": [
+    {
+      "asset_id": "kseb_sub_KNPA_220kv",
+      "name": "Kaniyampetta",
+      "asset_role": "substation",
+      "voltage_kv": 220,
+      "feeder_code": null
+    },
+    {
+      "asset_id": "kseb_sub_KKYM_110kv",
+      "name": "Kakkayam GS",
+      "asset_role": "substation",
+      "voltage_kv": 110,
+      "feeder_code": null
+    },
+    {
+      "asset_id": "kseb_sub_KIUR_110kv",
+      "name": "Kinaloor",
+      "asset_role": "substation",
+      "voltage_kv": 110,
+      "feeder_code": null
+    },
+    {
+      "asset_id": "kseb_sub_KUMD_66kv",
+      "name": "Kuthumunda",
+      "asset_role": "substation",
+      "voltage_kv": 66,
+      "feeder_code": null
+    },
+    {
+      "asset_id": "kseb_sub_BLSY_33kv",
+      "name": "Balussery",
+      "asset_role": "substation",
+      "voltage_kv": 33,
+      "feeder_code": null
+    },
+    {
+      "asset_id": "kseb_sub_KLPT_33kv",
+      "name": "Kalpetta",
+      "asset_role": "substation",
+      "voltage_kv": 33,
+      "feeder_code": null
+    },
+    {
+      "asset_id": "kseb_sub_PDJT_33kv",
+      "name": "Padinjarethara",
+      "asset_role": "substation",
+      "voltage_kv": 33,
+      "feeder_code": null
+    },
+    {
+      "asset_id": "kseb_sub_KKYM_220kv",
+      "name": "Kakkayam",
+      "asset_role": "substation",
+      "voltage_kv": 220,
+      "feeder_code": null
+    },
+    {
+      "asset_id": "kseb_sub_KUMD_110kv",
+      "name": "Kuthumunda",
+      "asset_role": "substation",
+      "voltage_kv": 110,
+      "feeder_code": null
+    },
+    {
+      "asset_id": "kseb_sub_TMSY110_110kv",
+      "name": "Thamarasserry",
+      "asset_role": "substation",
+      "voltage_kv": 110,
+      "feeder_code": null
+    }
+  ]
+}

@@ -16,8 +16,8 @@
       "criticality_stratum": "low",
       "pair_relation": "adjacent_shared_bus",
       "source_asset_ids": [
-        "kseb_400kv_4MDKZ_I",
-        "kseb_400kv_4MDKZ_II"
+        "kseb_400kv_4TNKO_I",
+        "kseb_400kv_4TNKO_II"
       ],
       "proxy_line_ids": [
         47,
@@ -70,7 +70,7 @@
             "status": "out",
             "risk": "high",
             "source_asset_ids": [
-              "kseb_400kv_4MDKZ_I"
+              "kseb_400kv_4TNKO_I"
             ],
             "source_event_id": "kerala_nrsc_aug_2026",
             "exposure_evidence": "EXACT_GEOMETRY",
@@ -84,14 +84,14 @@
               "IEEE57_BENCHMARK_PROXY",
               "KSEB_REAL_TOPOLOGY"
             ],
-            "note": "Real KSEB corridor: Madakkathara - Kozhikode I (400 kV) & Madakkathara - Kozhikode II (400 kV). IEEE-57 used as power-flow proxy; restoration priority reflects real feeder hierarchy."
+            "note": "Real KSEB corridor: Thirunelveli-Kottayam GIS- No.I (Pgcil) (400 kV) & Thirunelveli-Kottayam GIS- No.II (Pgcil) (400 kV). IEEE-57 used as power-flow proxy; restoration priority reflects real feeder hierarchy."
           },
           {
             "component_type": "line",
             "id": 61,
             "risk": "high",
             "source_asset_ids": [
-              "kseb_400kv_4MDKZ_II"
+              "kseb_400kv_4TNKO_II"
             ],
             "source_event_id": "kerala_nrsc_aug_2026",
             "exposure_evidence": "EXACT_GEOMETRY",
@@ -105,7 +105,7 @@
               "IEEE57_BENCHMARK_PROXY",
               "KSEB_REAL_TOPOLOGY"
             ],
-            "note": "Real KSEB corridor: Madakkathara - Kozhikode I (400 kV) & Madakkathara - Kozhikode II (400 kV). IEEE-57 used as power-flow proxy; restoration priority reflects real feeder hierarchy.",
+            "note": "Real KSEB corridor: Thirunelveli-Kottayam GIS- No.I (Pgcil) (400 kV) & Thirunelveli-Kottayam GIS- No.II (Pgcil) (400 kV). IEEE-57 used as power-flow proxy; restoration priority reflects real feeder hierarchy.",
             "status": "out"
           }
         ]
@@ -116,8 +116,8 @@
       "criticality_stratum": "medium",
       "pair_relation": "adjacent_shared_bus",
       "source_asset_ids": [
-        "kseb_400kv_4MDKZ_I",
-        "kseb_400kv_4MDKZ_II"
+        "kseb_400kv_4TNKO_I",
+        "kseb_400kv_4TNKO_II"
       ],
       "proxy_line_ids": [
         42,
@@ -170,7 +170,7 @@
             "status": "out",
             "risk": "high",
             "source_asset_ids": [
-              "kseb_400kv_4MDKZ_I"
+              "kseb_400kv_4TNKO_I"
             ],
             "source_event_id": "kerala_nrsc_aug_2026",
             "exposure_evidence": "EXACT_GEOMETRY",
@@ -184,14 +184,14 @@
               "IEEE57_BENCHMARK_PROXY",
               "KSEB_REAL_TOPOLOGY"
             ],
-            "note": "Real KSEB corridor: Madakkathara - Kozhikode I (400 kV) & Madakkathara - Kozhikode II (400 kV). IEEE-57 used as power-flow proxy; restoration priority reflects real feeder hierarchy."
+            "note": "Real KSEB corridor: Thirunelveli-Kottayam GIS- No.I (Pgcil) (400 kV) & Thirunelveli-Kottayam GIS- No.II (Pgcil) (400 kV). IEEE-57 used as power-flow proxy; restoration priority reflects real feeder hierarchy."
           },
           {
             "component_type": "line",
             "id": 44,
             "risk": "high",
             "source_asset_ids": [
-              "kseb_400kv_4MDKZ_II"
+              "kseb_400kv_4TNKO_II"
             ],
             "source_event_id": "kerala_nrsc_aug_2026",
             "exposure_evidence": "EXACT_GEOMETRY",
@@ -205,7 +205,7 @@
               "IEEE57_BENCHMARK_PROXY",
               "KSEB_REAL_TOPOLOGY"
             ],
-            "note": "Real KSEB corridor: Madakkathara - Kozhikode I (400 kV) & Madakkathara - Kozhikode II (400 kV). IEEE-57 used as power-flow proxy; restoration priority reflects real feeder hierarchy.",
+            "note": "Real KSEB corridor: Thirunelveli-Kottayam GIS- No.I (Pgcil) (400 kV) & Thirunelveli-Kottayam GIS- No.II (Pgcil) (400 kV). IEEE-57 used as power-flow proxy; restoration priority reflects real feeder hierarchy.",
             "status": "out"
           }
         ]
@@ -216,8 +216,8 @@
       "criticality_stratum": "high",
       "pair_relation": "adjacent_shared_bus",
       "source_asset_ids": [
-        "kseb_400kv_4MDKZ_I",
-        "kseb_400kv_4MDKZ_II"
+        "kseb_400kv_4TNKO_I",
+        "kseb_400kv_4TNKO_II"
       ],
       "proxy_line_ids": [
         7,
@@ -270,7 +270,7 @@
             "status": "out",
             "risk": "high",
             "source_asset_ids": [
-              "kseb_400kv_4MDKZ_I"
+              "kseb_400kv_4TNKO_I"
             ],
             "source_event_id": "kerala_nrsc_aug_2026",
             "exposure_evidence": "EXACT_GEOMETRY",
@@ -284,14 +284,14 @@
               "IEEE57_BENCHMARK_PROXY",
               "KSEB_REAL_TOPOLOGY"
             ],
-            "note": "Real KSEB corridor: Madakkathara - Kozhikode I (400 kV) & Madakkathara - Kozhikode II (400 kV). IEEE-57 used as power-flow proxy; restoration priority reflects real feeder hierarchy."
+            "note": "Real KSEB corridor: Thirunelveli-Kottayam GIS- No.I (Pgcil) (400 kV) & Thirunelveli-Kottayam GIS- No.II (Pgcil) (400 kV). IEEE-57 used as power-flow proxy; restoration priority reflects real feeder hierarchy."
           },
           {
             "component_type": "line",
             "id": 8,
             "risk": "high",
             "source_asset_ids": [
-              "kseb_400kv_4MDKZ_II"
+              "kseb_400kv_4TNKO_II"
             ],
             "source_event_id": "kerala_nrsc_aug_2026",
             "exposure_evidence": "EXACT_GEOMETRY",
@@ -305,7 +305,7 @@
               "IEEE57_BENCHMARK_PROXY",
               "KSEB_REAL_TOPOLOGY"
             ],
-            "note": "Real KSEB corridor: Madakkathara - Kozhikode I (400 kV) & Madakkathara - Kozhikode II (400 kV). IEEE-57 used as power-flow proxy; restoration priority reflects real feeder hierarchy.",
+            "note": "Real KSEB corridor: Thirunelveli-Kottayam GIS- No.I (Pgcil) (400 kV) & Thirunelveli-Kottayam GIS- No.II (Pgcil) (400 kV). IEEE-57 used as power-flow proxy; restoration priority reflects real feeder hierarchy.",
             "status": "out"
           }
         ]
@@ -316,8 +316,8 @@
       "criticality_stratum": "low",
       "pair_relation": "adjacent_shared_bus",
       "source_asset_ids": [
-        "kseb_400kv_4MDKZ_I",
-        "kseb_400kv_4MDKZ_II"
+        "kseb_400kv_4TNKO_I",
+        "kseb_400kv_4TNKO_II"
       ],
       "proxy_line_ids": [
         5,
@@ -370,7 +370,7 @@
             "status": "out",
             "risk": "high",
             "source_asset_ids": [
-              "kseb_400kv_4MDKZ_I"
+              "kseb_400kv_4TNKO_I"
             ],
             "source_event_id": "kerala_nrsc_aug_2026",
             "exposure_evidence": "EXACT_GEOMETRY",
@@ -384,14 +384,14 @@
               "IEEE57_BENCHMARK_PROXY",
               "KSEB_REAL_TOPOLOGY"
             ],
-            "note": "Real KSEB corridor: Madakkathara - Kozhikode I (400 kV) & Madakkathara - Kozhikode II (400 kV). IEEE-57 used as power-flow proxy; restoration priority reflects real feeder hierarchy."
+            "note": "Real KSEB corridor: Thirunelveli-Kottayam GIS- No.I (Pgcil) (400 kV) & Thirunelveli-Kottayam GIS- No.II (Pgcil) (400 kV). IEEE-57 used as power-flow proxy; restoration priority reflects real feeder hierarchy."
           },
           {
             "component_type": "line",
             "id": 18,
             "risk": "high",
             "source_asset_ids": [
-              "kseb_400kv_4MDKZ_II"
+              "kseb_400kv_4TNKO_II"
             ],
             "source_event_id": "kerala_nrsc_aug_2026",
             "exposure_evidence": "EXACT_GEOMETRY",
@@ -405,7 +405,7 @@
               "IEEE57_BENCHMARK_PROXY",
               "KSEB_REAL_TOPOLOGY"
             ],
-            "note": "Real KSEB corridor: Madakkathara - Kozhikode I (400 kV) & Madakkathara - Kozhikode II (400 kV). IEEE-57 used as power-flow proxy; restoration priority reflects real feeder hierarchy.",
+            "note": "Real KSEB corridor: Thirunelveli-Kottayam GIS- No.I (Pgcil) (400 kV) & Thirunelveli-Kottayam GIS- No.II (Pgcil) (400 kV). IEEE-57 used as power-flow proxy; restoration priority reflects real feeder hierarchy.",
             "status": "out"
           }
         ]
@@ -416,8 +416,8 @@
       "criticality_stratum": "medium",
       "pair_relation": "adjacent_shared_bus",
       "source_asset_ids": [
-        "kseb_400kv_4MDKZ_I",
-        "kseb_400kv_4MDKZ_II"
+        "kseb_400kv_4TNKO_I",
+        "kseb_400kv_4TNKO_II"
       ],
       "proxy_line_ids": [
         53,
@@ -470,7 +470,7 @@
             "status": "out",
             "risk": "high",
             "source_asset_ids": [
-              "kseb_400kv_4MDKZ_I"
+              "kseb_400kv_4TNKO_I"
             ],
             "source_event_id": "kerala_nrsc_aug_2026",
             "exposure_evidence": "EXACT_GEOMETRY",
@@ -484,14 +484,14 @@
               "IEEE57_BENCHMARK_PROXY",
               "KSEB_REAL_TOPOLOGY"
             ],
-            "note": "Real KSEB corridor: Madakkathara - Kozhikode I (400 kV) & Madakkathara - Kozhikode II (400 kV). IEEE-57 used as power-flow proxy; restoration priority reflects real feeder hierarchy."
+            "note": "Real KSEB corridor: Thirunelveli-Kottayam GIS- No.I (Pgcil) (400 kV) & Thirunelveli-Kottayam GIS- No.II (Pgcil) (400 kV). IEEE-57 used as power-flow proxy; restoration priority reflects real feeder hierarchy."
           },
           {
             "component_type": "line",
             "id": 63,
             "risk": "high",
             "source_asset_ids": [
-              "kseb_400kv_4MDKZ_II"
+              "kseb_400kv_4TNKO_II"
             ],
             "source_event_id": "kerala_nrsc_aug_2026",
             "exposure_evidence": "EXACT_GEOMETRY",
@@ -505,7 +505,7 @@
               "IEEE57_BENCHMARK_PROXY",
               "KSEB_REAL_TOPOLOGY"
             ],
-            "note": "Real KSEB corridor: Madakkathara - Kozhikode I (400 kV) & Madakkathara - Kozhikode II (400 kV). IEEE-57 used as power-flow proxy; restoration priority reflects real feeder hierarchy.",
+            "note": "Real KSEB corridor: Thirunelveli-Kottayam GIS- No.I (Pgcil) (400 kV) & Thirunelveli-Kottayam GIS- No.II (Pgcil) (400 kV). IEEE-57 used as power-flow proxy; restoration priority reflects real feeder hierarchy.",
             "status": "out"
           }
         ]
@@ -516,8 +516,8 @@
       "criticality_stratum": "high",
       "pair_relation": "adjacent_shared_bus",
       "source_asset_ids": [
-        "kseb_400kv_4MDKZ_I",
-        "kseb_400kv_4MDKZ_II"
+        "kseb_400kv_4TNKO_I",
+        "kseb_400kv_4TNKO_II"
       ],
       "proxy_line_ids": [
         5,
@@ -570,7 +570,7 @@
             "status": "out",
             "risk": "high",
             "source_asset_ids": [
-              "kseb_400kv_4MDKZ_I"
+              "kseb_400kv_4TNKO_I"
             ],
             "source_event_id": "kerala_nrsc_aug_2026",
             "exposure_evidence": "EXACT_GEOMETRY",
@@ -584,14 +584,14 @@
               "IEEE57_BENCHMARK_PROXY",
               "KSEB_REAL_TOPOLOGY"
             ],
-            "note": "Real KSEB corridor: Madakkathara - Kozhikode I (400 kV) & Madakkathara - Kozhikode II (400 kV). IEEE-57 used as power-flow proxy; restoration priority reflects real feeder hierarchy."
+            "note": "Real KSEB corridor: Thirunelveli-Kottayam GIS- No.I (Pgcil) (400 kV) & Thirunelveli-Kottayam GIS- No.II (Pgcil) (400 kV). IEEE-57 used as power-flow proxy; restoration priority reflects real feeder hierarchy."
           },
           {
             "component_type": "line",
             "id": 19,
             "risk": "high",
             "source_asset_ids": [
-              "kseb_400kv_4MDKZ_II"
+              "kseb_400kv_4TNKO_II"
             ],
             "source_event_id": "kerala_nrsc_aug_2026",
             "exposure_evidence": "EXACT_GEOMETRY",
@@ -605,7 +605,7 @@
               "IEEE57_BENCHMARK_PROXY",
               "KSEB_REAL_TOPOLOGY"
             ],
-            "note": "Real KSEB corridor: Madakkathara - Kozhikode I (400 kV) & Madakkathara - Kozhikode II (400 kV). IEEE-57 used as power-flow proxy; restoration priority reflects real feeder hierarchy.",
+            "note": "Real KSEB corridor: Thirunelveli-Kottayam GIS- No.I (Pgcil) (400 kV) & Thirunelveli-Kottayam GIS- No.II (Pgcil) (400 kV). IEEE-57 used as power-flow proxy; restoration priority reflects real feeder hierarchy.",
             "status": "out"
           }
         ]
@@ -616,8 +616,8 @@
       "criticality_stratum": "low",
       "pair_relation": "adjacent_shared_bus",
       "source_asset_ids": [
-        "kseb_400kv_4MDKZ_I",
-        "kseb_400kv_4MDKZ_II"
+        "kseb_400kv_4TNKO_I",
+        "kseb_400kv_4TNKO_II"
       ],
       "proxy_line_ids": [
         49,
@@ -670,7 +670,7 @@
             "status": "out",
             "risk": "high",
             "source_asset_ids": [
-              "kseb_400kv_4MDKZ_I"
+              "kseb_400kv_4TNKO_I"
             ],
             "source_event_id": "kerala_nrsc_aug_2026",
             "exposure_evidence": "EXACT_GEOMETRY",
@@ -684,14 +684,14 @@
               "IEEE57_BENCHMARK_PROXY",
               "KSEB_REAL_TOPOLOGY"
             ],
-            "note": "Real KSEB corridor: Madakkathara - Kozhikode I (400 kV) & Madakkathara - Kozhikode II (400 kV). IEEE-57 used as power-flow proxy; restoration priority reflects real feeder hierarchy."
+            "note": "Real KSEB corridor: Thirunelveli-Kottayam GIS- No.I (Pgcil) (400 kV) & Thirunelveli-Kottayam GIS- No.II (Pgcil) (400 kV). IEEE-57 used as power-flow proxy; restoration priority reflects real feeder hierarchy."
           },
           {
             "component_type": "line",
             "id": 64,
             "risk": "high",
             "source_asset_ids": [
-              "kseb_400kv_4MDKZ_II"
+              "kseb_400kv_4TNKO_II"
             ],
             "source_event_id": "kerala_nrsc_aug_2026",
             "exposure_evidence": "EXACT_GEOMETRY",
@@ -705,7 +705,7 @@
               "IEEE57_BENCHMARK_PROXY",
               "KSEB_REAL_TOPOLOGY"
             ],
-            "note": "Real KSEB corridor: Madakkathara - Kozhikode I (400 kV) & Madakkathara - Kozhikode II (400 kV). IEEE-57 used as power-flow proxy; restoration priority reflects real feeder hierarchy.",
+            "note": "Real KSEB corridor: Thirunelveli-Kottayam GIS- No.I (Pgcil) (400 kV) & Thirunelveli-Kottayam GIS- No.II (Pgcil) (400 kV). IEEE-57 used as power-flow proxy; restoration priority reflects real feeder hierarchy.",
             "status": "out"
           }
         ]
@@ -716,8 +716,8 @@
       "criticality_stratum": "medium",
       "pair_relation": "adjacent_shared_bus",
       "source_asset_ids": [
-        "kseb_400kv_4MDKZ_I",
-        "kseb_400kv_4MDKZ_II"
+        "kseb_400kv_4TNKO_I",
+        "kseb_400kv_4TNKO_II"
       ],
       "proxy_line_ids": [
         11,
@@ -770,7 +770,7 @@
             "status": "out",
             "risk": "high",
             "source_asset_ids": [
-              "kseb_400kv_4MDKZ_I"
+              "kseb_400kv_4TNKO_I"
             ],
             "source_event_id": "kerala_nrsc_aug_2026",
             "exposure_evidence": "EXACT_GEOMETRY",
@@ -784,14 +784,14 @@
               "IEEE57_BENCHMARK_PROXY",
               "KSEB_REAL_TOPOLOGY"
             ],
-            "note": "Real KSEB corridor: Madakkathara - Kozhikode I (400 kV) & Madakkathara - Kozhikode II (400 kV). IEEE-57 used as power-flow proxy; restoration priority reflects real feeder hierarchy."
+            "note": "Real KSEB corridor: Thirunelveli-Kottayam GIS- No.I (Pgcil) (400 kV) & Thirunelveli-Kottayam GIS- No.II (Pgcil) (400 kV). IEEE-57 used as power-flow proxy; restoration priority reflects real feeder hierarchy."
           },
           {
             "component_type": "line",
             "id": 12,
             "risk": "high",
             "source_asset_ids": [
-              "kseb_400kv_4MDKZ_II"
+              "kseb_400kv_4TNKO_II"
             ],
             "source_event_id": "kerala_nrsc_aug_2026",
             "exposure_evidence": "EXACT_GEOMETRY",
@@ -805,7 +805,7 @@
               "IEEE57_BENCHMARK_PROXY",
               "KSEB_REAL_TOPOLOGY"
             ],
-            "note": "Real KSEB corridor: Madakkathara - Kozhikode I (400 kV) & Madakkathara - Kozhikode II (400 kV). IEEE-57 used as power-flow proxy; restoration priority reflects real feeder hierarchy.",
+            "note": "Real KSEB corridor: Thirunelveli-Kottayam GIS- No.I (Pgcil) (400 kV) & Thirunelveli-Kottayam GIS- No.II (Pgcil) (400 kV). IEEE-57 used as power-flow proxy; restoration priority reflects real feeder hierarchy.",
             "status": "out"
           }
         ]
@@ -816,8 +816,8 @@
       "criticality_stratum": "high",
       "pair_relation": "adjacent_shared_bus",
       "source_asset_ids": [
-        "kseb_400kv_4MDKZ_I",
-        "kseb_400kv_4MDKZ_II"
+        "kseb_400kv_4TNKO_I",
+        "kseb_400kv_4TNKO_II"
       ],
       "proxy_line_ids": [
         5,
@@ -870,7 +870,7 @@
             "status": "out",
             "risk": "high",
             "source_asset_ids": [
-              "kseb_400kv_4MDKZ_I"
+              "kseb_400kv_4TNKO_I"
             ],
             "source_event_id": "kerala_nrsc_aug_2026",
             "exposure_evidence": "EXACT_GEOMETRY",
@@ -884,14 +884,14 @@
               "IEEE57_BENCHMARK_PROXY",
               "KSEB_REAL_TOPOLOGY"
             ],
-            "note": "Real KSEB corridor: Madakkathara - Kozhikode I (400 kV) & Madakkathara - Kozhikode II (400 kV). IEEE-57 used as power-flow proxy; restoration priority reflects real feeder hierarchy."
+            "note": "Real KSEB corridor: Thirunelveli-Kottayam GIS- No.I (Pgcil) (400 kV) & Thirunelveli-Kottayam GIS- No.II (Pgcil) (400 kV). IEEE-57 used as power-flow proxy; restoration priority reflects real feeder hierarchy."
           },
           {
             "component_type": "line",
             "id": 6,
             "risk": "high",
             "source_asset_ids": [
-              "kseb_400kv_4MDKZ_II"
+              "kseb_400kv_4TNKO_II"
             ],
             "source_event_id": "kerala_nrsc_aug_2026",
             "exposure_evidence": "EXACT_GEOMETRY",
@@ -905,7 +905,7 @@
               "IEEE57_BENCHMARK_PROXY",
               "KSEB_REAL_TOPOLOGY"
             ],
-            "note": "Real KSEB corridor: Madakkathara - Kozhikode I (400 kV) & Madakkathara - Kozhikode II (400 kV). IEEE-57 used as power-flow proxy; restoration priority reflects real feeder hierarchy.",
+            "note": "Real KSEB corridor: Thirunelveli-Kottayam GIS- No.I (Pgcil) (400 kV) & Thirunelveli-Kottayam GIS- No.II (Pgcil) (400 kV). IEEE-57 used as power-flow proxy; restoration priority reflects real feeder hierarchy.",
             "status": "out"
           }
         ]
@@ -916,8 +916,8 @@
       "criticality_stratum": "low",
       "pair_relation": "adjacent_shared_bus",
       "source_asset_ids": [
-        "kseb_400kv_4MDKZ_I",
-        "kseb_400kv_4MDKZ_II"
+        "kseb_400kv_4TNKO_I",
+        "kseb_400kv_4TNKO_II"
       ],
       "proxy_line_ids": [
         2,
@@ -970,7 +970,7 @@
             "status": "out",
             "risk": "high",
             "source_asset_ids": [
-              "kseb_400kv_4MDKZ_I"
+              "kseb_400kv_4TNKO_I"
             ],
             "source_event_id": "kerala_nrsc_aug_2026",
             "exposure_evidence": "EXACT_GEOMETRY",
@@ -984,14 +984,14 @@
               "IEEE57_BENCHMARK_PROXY",
               "KSEB_REAL_TOPOLOGY"
             ],
-            "note": "Real KSEB corridor: Madakkathara - Kozhikode I (400 kV) & Madakkathara - Kozhikode II (400 kV). IEEE-57 used as power-flow proxy; restoration priority reflects real feeder hierarchy."
+            "note": "Real KSEB corridor: Thirunelveli-Kottayam GIS- No.I (Pgcil) (400 kV) & Thirunelveli-Kottayam GIS- No.II (Pgcil) (400 kV). IEEE-57 used as power-flow proxy; restoration priority reflects real feeder hierarchy."
           },
           {
             "component_type": "line",
             "id": 3,
             "risk": "high",
             "source_asset_ids": [
-              "kseb_400kv_4MDKZ_II"
+              "kseb_400kv_4TNKO_II"
             ],
             "source_event_id": "kerala_nrsc_aug_2026",
             "exposure_evidence": "EXACT_GEOMETRY",
@@ -1005,7 +1005,7 @@
               "IEEE57_BENCHMARK_PROXY",
               "KSEB_REAL_TOPOLOGY"
             ],
-            "note": "Real KSEB corridor: Madakkathara - Kozhikode I (400 kV) & Madakkathara - Kozhikode II (400 kV). IEEE-57 used as power-flow proxy; restoration priority reflects real feeder hierarchy.",
+            "note": "Real KSEB corridor: Thirunelveli-Kottayam GIS- No.I (Pgcil) (400 kV) & Thirunelveli-Kottayam GIS- No.II (Pgcil) (400 kV). IEEE-57 used as power-flow proxy; restoration priority reflects real feeder hierarchy.",
             "status": "out"
           }
         ]
@@ -1013,41 +1013,42 @@
     }
   ],
   "kseb_exposed_corridor": {
-    "kseb_400kv_4MDKZ_I": "Madakkathara - Kozhikode I (400 kV)",
-    "kseb_400kv_4MDKZ_II": "Madakkathara - Kozhikode II (400 kV)"
+    "kseb_400kv_4TNKO_II": "Thirunelveli-Kottayam GIS- No.I (Pgcil) (400 kV)",
+    "kseb_400kv_4TNKO_I": "Thirunelveli-Kottayam GIS- No.II (Pgcil) (400 kV)"
   },
   "kseb_source_feeders": [
     {
-      "asset_id": "kseb_400kv_4MDKZ_I",
+      "asset_id": "kseb_400kv_4TNKO_I",
       "asset_role": "transmission_line",
       "source": "kseb_pse",
-      "feeder_code": "4MDKZ I",
-      "name": "Madakkathara - Kozhikode I",
+      "feeder_code": "4TNKO I",
+      "name": "Thirunelveli-Kottayam GIS- No.II (Pgcil)",
       "voltage_kv": 400,
-      "length_km": 90.001,
+      "length_km": 126.19,
       "owner": "Other",
       "status": "In service",
       "scenario_eligible": true,
       "flood_exposed": true,
-      "corridor_group_id": "kerala_nrsc_aug_2026_KSEB_CORRIDOR_1",
+      "corridor_group_id": "kerala_nrsc_aug_2026_KSEB_CORRIDOR_5",
       "exclusion_reason": null,
-      "corridor_base": "Madakkathara - Kozhikode"
+      "corridor_base": "Thirunelveli-Kottayam GIS- No.I (Pgcil)"
     },
     {
-      "asset_id": "kseb_400kv_4MDKZ_II",
+      "asset_id": "kseb_400kv_4TNKO_II",
       "asset_role": "transmission_line",
       "source": "kseb_pse",
-      "feeder_code": "4MDKZ II",
-      "name": "Madakkathara - Kozhikode II",
+      "feeder_code": "4TNKO II",
+      "name": "Thirunelveli-Kottayam GIS- No.I (Pgcil)",
       "voltage_kv": 400,
-      "length_km": 89.957,
+      "length_km": 126.265,
       "owner": "Other",
       "status": "In service",
       "scenario_eligible": true,
       "flood_exposed": true,
-      "corridor_group_id": "kerala_nrsc_aug_2026_KSEB_CORRIDOR_1",
+      "corridor_group_id": "kerala_nrsc_aug_2026_KSEB_CORRIDOR_5",
       "exclusion_reason": null,
-      "corridor_base": "Madakkathara - Kozhikode"
+      "corridor_base": "Thirunelveli-Kottayam GIS- No.I (Pgcil)"
     }
-  ]
+  ],
+  "flood_exposed_substations": []
 }

@@ -16,6 +16,7 @@ const EnsembleChart = dynamic(() => import("@/components/EnsembleChart"), { ssr:
 const RestorationChart = dynamic(() => import("@/components/RestorationChart"), { ssr: false });
 const EventMap = dynamic(() => import("@/components/EventMap"), { ssr: false });
 const ProxyNetworkMap = dynamic(() => import("@/components/ProxyNetworkMap"), { ssr: false });
+const ImpedanceMatchPanel = dynamic(() => import("@/components/ImpedanceMatchPanel"), { ssr: false });
 
 interface Props {
   eventId: string;
@@ -588,6 +589,15 @@ export default function EventDashboard({ eventId, event, summary, network }: Pro
                     {isRep && <Badge tone="success">Representative</Badge>}
                     {mapping?.assignment_variant && <Badge tone="primary">Variant {mapping.assignment_variant}</Badge>}
                   </div>
+                  {batch.proxy_selection && (
+                    <ImpedanceMatchPanel
+                      selection={batch.proxy_selection}
+                      mapping={mapping}
+                      feederNames={Object.fromEntries(
+                        Object.entries(ksebFeederMeta).map(([k, v]) => [k, v.name ?? k])
+                      )}
+                    />
+                  )}
                   <div style={{ display: "flex", gap: 10, marginBottom: 12, flexWrap: "wrap" }}>
                     {mappingLinks.map((link) => (
                       <div key={link.sourceId} style={{ background: "#FFFFFF", border: `1.5px solid ${link.state === "out" ? "#EF4444" : link.state === "restored" ? "#10B981" : link.state === "derated" ? "#F59E0B" : "var(--border)"}`, borderRadius: 8, padding: "10px 14px", minWidth: 180 }}>
@@ -647,6 +657,12 @@ export default function EventDashboard({ eventId, event, summary, network }: Pro
                               <span style={{ fontSize: 9, fontWeight: 700, color: stratumColor, textTransform: "uppercase" }}>{m.criticality_stratum}</span>
                               {m.assignment_variant && <span style={{ fontSize: 9, color: "var(--text-faint)", marginLeft: "auto" }}>{m.assignment_variant}</span>}
                             </div>
+                            {m.proxy_mean_x_pu != null && (
+                              <div style={{ display: "flex", alignItems: "baseline", gap: 4, marginTop: 3, fontFamily: "monospace", fontSize: 9, color: "var(--text-faint)" }}>
+                                <span>X {m.proxy_mean_x_pu.toFixed(4)}</span>
+                                {m.x_pu_abs_error != null && <span style={{ marginLeft: "auto" }}>Δ {m.x_pu_abs_error.toFixed(4)}</span>}
+                              </div>
+                            )}
                           </div>
                         );
                       })}
