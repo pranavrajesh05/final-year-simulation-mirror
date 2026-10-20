@@ -12,6 +12,7 @@ export interface EventMapProps {
   mappingLinks?: MappingLink[];
   onAssetClick?: (assetId: string) => void;
   zoomToAssetId?: string | null;
+  restoredAssetIds?: string[];
 }
 
 export interface MappingLink {
@@ -27,6 +28,7 @@ const STATE_COLOR: Record<string, string> = {
 
 export default function EventMap({
   flood, exposure, bbox, sentinelUrl, selectedIds = [], mappingLinks = [], onAssetClick, zoomToAssetId,
+  restoredAssetIds = [],
 }: EventMapProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<unknown>(null);
@@ -79,6 +81,7 @@ export default function EventMap({
 
     const linkMap = Object.fromEntries(mappingLinks.map((l) => [l.sourceId, l]));
     const selectedSet = new Set(selectedIds);
+    const restoredSet = new Set(restoredAssetIds);
 
     layers.exposure = L.geoJSON(exposure as Parameters<typeof L.geoJSON>[0], {
       style: (feature) => {
@@ -89,7 +92,7 @@ export default function EventMap({
         // Support both OSM (exact_flood_intersection) and KSEB (flood_exposed) bundles
         const isDirect = props.exact_flood_intersection || props.flood_exposed;
         const inCorridor = Boolean(props.corridor_group_id);
-        const stateColor = link?.state ? STATE_COLOR[link.state] : null;
+        const stateColor = restoredSet.has(assetId) ? STATE_COLOR.restored : link?.state ? STATE_COLOR[link.state] : null;
         const color = stateColor ?? (isSelected || inCorridor ? "#3B82F6" : isDirect ? "#F59E0B" : "#9CA3AF");
         return {
           color, weight: isSelected || inCorridor || link ? 4 : isDirect ? 2.5 : 1.5,
@@ -104,9 +107,10 @@ export default function EventMap({
         const link = linkMap[assetId];
         const isDirect = props.exact_flood_intersection || props.flood_exposed;
         const inCorridor = Boolean(props.corridor_group_id);
-        const stateColor = link?.state ? STATE_COLOR[link.state] : null;
+        const isRestored = restoredSet.has(assetId);
+        const stateColor = isRestored ? STATE_COLOR.restored : link?.state ? STATE_COLOR[link.state] : null;
         const color = stateColor ?? (inCorridor ? "#3B82F6" : isDirect ? "#F59E0B" : "#9CA3AF");
-        return L.circleMarker(latlng, { color, weight: 2, fillColor: color, fillOpacity: 0.8, radius: inCorridor ? 9 : isDirect ? 6 : 4 });
+        return L.circleMarker(latlng, { color, weight: isRestored ? 3 : 2, fillColor: color, fillOpacity: 0.8, radius: isRestored ? 9 : inCorridor ? 9 : isDirect ? 6 : 4 });
       },
       onEachFeature: (feature, layer) => {
         const props = feature?.properties ?? {};
@@ -147,7 +151,7 @@ export default function EventMap({
       rebuildLayers(L);
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [flood, exposure, selectedIds, mappingLinks, sentinelUrl]);
+  }, [flood, exposure, selectedIds, mappingLinks, sentinelUrl, restoredAssetIds]);
 
   useEffect(() => {
     if (!zoomToAssetId || !mapRef.current) return;

@@ -57,6 +57,8 @@ ASSUMPTIONS = [
     {"parameter": "REPAIR_CREWS", "value": config.REPAIR_CREWS, "meaning": "parallel repair crews"},
     {"parameter": "SWITCHING_TIME_H", "value": config.SWITCHING_TIME_H, "meaning": "time per switching operation"},
     {"parameter": "SUBSTATION_RESTORE_H", "value": config.SUBSTATION_RESTORE_H, "meaning": "flooded substation dewatering + inspection"},
+    {"parameter": "SUBSTATION_RESTORE_KV_FRACTION", "value": config.SUBSTATION_RESTORE_KV_FRACTION,
+     "meaning": "fraction of SUBSTATION_RESTORE_H by KSEB voltage class (smaller switchyard, fewer bays to test)"},
     {"parameter": "BLACK_START_FUELS", "value": sorted(config.BLACK_START_FUELS), "meaning": "gas units are black-start capable"},
     {"parameter": "LOAD_PRIORITY_WEIGHT", "value": config.LOAD_PRIORITY_WEIGHT,
      "meaning": "score weight per load priority class (3 = critical, 2 = important, 1 = normal); critical feeders are also restored first"},

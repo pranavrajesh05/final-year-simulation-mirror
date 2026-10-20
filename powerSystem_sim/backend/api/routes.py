@@ -392,14 +392,12 @@ def results(sid: str, refresh: bool = Query(False)):
 
 
 def _substation_repair_h(voltage_kv: float | None) -> float:
-    """Estimate field restoration hours for a substation by voltage level."""
-    if voltage_kv and voltage_kv >= 220:
-        return 12.0   # Major HV substation — inspection, drying, insulation test
-    if voltage_kv and voltage_kv >= 110:
-        return 8.0
-    if voltage_kv and voltage_kv >= 66:
-        return 6.0
-    return 4.0        # 33 kV / LV substation
+    """Field restoration hours for a flooded KSEB substation, by voltage class."""
+    kv = voltage_kv or 0
+    for threshold, fraction in sorted(config.SUBSTATION_RESTORE_KV_FRACTION.items(), reverse=True):
+        if kv >= threshold:
+            return round(config.SUBSTATION_RESTORE_H * fraction, 1)
+    return round(config.SUBSTATION_RESTORE_H * min(config.SUBSTATION_RESTORE_KV_FRACTION.values()), 1)
 
 
 def _inject_substation_steps(result: dict, substations: list[dict]) -> dict:

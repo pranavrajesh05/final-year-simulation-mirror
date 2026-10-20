@@ -90,7 +90,7 @@ export default function NetworkFlow({ networkInfo, snapshot, highlight = [] }: N
     return lines.map((line) => {
       const snap = snapshot?.lines.find((l) => l.id === line.id);
       const inService = snap?.in_service ?? true;
-      const loading = snap?.loading_percent ?? null;
+      const loading = snap?.loading_pct ?? null;
       const isHighlighted = highlightSet.has(line.id);
       const color = lineColor(inService, loading, isHighlighted);
       const width = isHighlighted ? 3 : inService ? 1.5 : 2;

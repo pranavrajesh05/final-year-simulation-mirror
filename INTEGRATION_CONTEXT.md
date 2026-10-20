@@ -344,7 +344,7 @@ Flood Event
 **The fundamental limitation:** Real KSEB topology has ~620 substations and thousands of bus bars — running a full AC power flow on the real network would require licensed KSEB SCADA/EMS data (state estimation, real-time MW loading, protection settings). That data is not publicly available.
 
 **The proxy approach:**  
-IEEE-57 bus system is a standard benchmark from the IEEE power systems test case archive. It has 57 buses, 80 lines, 7 generators. It is used as the computational engine for:
+IEEE-57 bus system is a standard benchmark from the IEEE power systems test case archive. It has 57 buses, 65 lines, 15 transformers (80 branches in total), 7 generators and 42 loads. It is used as the computational engine for:
 1. Simulating what happens when 2 critical lines trip (the proxy for the KSEB corridor outage)
 2. Running the restoration planner to find optimal switching/repair sequence
 3. Verifying voltage and thermal limits after each restoration step
@@ -585,7 +585,7 @@ This drives the contingency assignments in the simulation.
 
 ### Step 5 — Criticality Scoring (Which IEEE-57 proxy lines are "equivalent"?)
 
-The IEEE-57 benchmark network's 80 lines are pre-scored using N-1 contingency analysis: removing each line one at a time and measuring how much the network degrades. Lines are ranked into low / medium / high criticality strata.
+The IEEE-57 benchmark network's 65 lines are pre-scored using N-1 contingency analysis: removing each line one at a time and measuring how much the network degrades. Lines are ranked into low / medium / high criticality strata.
 
 This is used to build a balanced ensemble — the 10 scenarios are distributed across strata so the results represent a range of network conditions, not just the worst case. **This scoring is for the proxy model only** — it does not directly rank real KSEB lines.
 

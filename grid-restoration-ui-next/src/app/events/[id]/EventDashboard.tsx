@@ -8,14 +8,14 @@ import type {
   SimulationResult, NetworkInfo, RestoreStep,
 } from "@/lib/api";
 import { generateMappings, getEnsemble, runEnsemble, runCustomScenario, extractAssets, extractKsebAssets, sentinelImageUrl } from "@/lib/api";
-import { Badge, Section, Loading, ErrorMsg, AssumptionWarning, ClaimBox } from "@/components/ui";
+import { Badge, Section, Loading, ErrorMsg } from "@/components/ui";
 import type { StepStatus } from "@/components/PipelineFlow";
 import type { EventMapProps } from "@/components/EventMap";
 const PipelineFlow = dynamic(() => import("@/components/PipelineFlow"), { ssr: false });
 const EnsembleChart = dynamic(() => import("@/components/EnsembleChart"), { ssr: false });
 const RestorationChart = dynamic(() => import("@/components/RestorationChart"), { ssr: false });
-const RestorationNetworkDiagram = dynamic(() => import("@/components/RestorationNetworkDiagram"), { ssr: false });
 const EventMap = dynamic(() => import("@/components/EventMap"), { ssr: false });
+const ProxyNetworkMap = dynamic(() => import("@/components/ProxyNetworkMap"), { ssr: false });
 
 interface Props {
   eventId: string;
@@ -120,6 +120,18 @@ export default function EventDashboard({ eventId, event, summary, network }: Pro
   }, [simResult]);
 
   const activeRecovery = recoveryStages[recoveryIdx] ?? null;
+
+  // KSEB assets (substations) already re-energised at the current playback step.
+  // recoveryStages[0] is the damage state, so step N maps to plan.steps[N-1].
+  const restoredAssetIds = useMemo(() => {
+    if (!simResult) return [];
+    const plan = simResult.plans?.hybrid_ml ?? Object.values(simResult.plans ?? {})[0];
+    return (plan?.steps ?? [])
+      .slice(0, recoveryIdx)
+      .filter((st: RestoreStep) => st.action?.element_type === "substation_kseb")
+      .map((st: RestoreStep) => String(st.action?.element_id ?? ""))
+      .filter(Boolean);
+  }, [simResult, recoveryIdx]);
 
   const proxyState = (proxyId: number) => {
     const snap = (activeRecovery?.snapshot as { lines?: { id: number; in_service: boolean }[] } | null)?.lines?.find((l) => l.id === proxyId);
@@ -287,12 +299,8 @@ export default function EventDashboard({ eventId, event, summary, network }: Pro
       </div>
 
       <div style={{ maxWidth: 1400, margin: "0 auto", padding: "20px 24px" }}>
-        <ClaimBox>
-          IEEE-57 benchmark proxy scenario &mdash; not a geographic or physical KSEB network identity. Evidence from NRSC official NDEM feeds for event {eventId}.
-        </ClaimBox>
-
-        <div style={{ marginTop: 16, marginBottom: 20 }}>
-          <Section title="Processing pipeline" note="Satellite evidence to simulation each step shows real data.">
+        <div style={{ marginBottom: 20 }}>
+          <Section title="Processing pipeline">
             <PipelineFlow statuses={stepStatuses} stepData={stepData} />
           </Section>
         </div>
@@ -301,7 +309,6 @@ export default function EventDashboard({ eventId, event, summary, network }: Pro
           <div style={{ background: "#FFFBEB", border: "1px solid #FDE68A", borderRadius: 8, padding: "14px 18px", marginBottom: 16, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
             <div>
               <div style={{ fontWeight: 700, color: "#92400E" }}>No electrical asset data for this region</div>
-              <div style={{ fontSize: 12, color: "#B45309", marginTop: 2 }}>Extract public OSM power infrastructure for this event&apos;s bbox via Overpass API to enable simulation.</div>
             </div>
             <button onClick={handleExtract} disabled={extracting} style={{ background: "#F59E0B", border: "none", borderRadius: 6, color: "#FFFFFF", padding: "8px 16px", cursor: extracting ? "default" : "pointer", fontWeight: 700, fontSize: 13, whiteSpace: "nowrap", opacity: extracting ? 0.6 : 1 }}>
               {extracting ? "Extracting KSEB..." : "Extract KSEB Assets"}
@@ -311,7 +318,7 @@ export default function EventDashboard({ eventId, event, summary, network }: Pro
 
         {/* Map + Network side by side */}
         <div style={{ display: "grid", gridTemplateColumns: "55% 45%", gap: 16, marginBottom: 20 }}>
-          <Section title="Geographic evidence map" note="NRSC flood polygons - exposed assets - Sentinel satellite overlay">
+          <Section title="Geographic evidence map">
             {(event.timeline?.length ?? 0) > 0 && (
               <div style={{ marginBottom: 10, display: "flex", alignItems: "center", gap: 12 }}>
                 <span style={{ fontSize: 12, color: "var(--text-muted)", whiteSpace: "nowrap" }}>Observation</span>
@@ -370,7 +377,7 @@ export default function EventDashboard({ eventId, event, summary, network }: Pro
             </div>
           </Section>
 
-          <Section title="KSEB Kerala Grid — Exposed Assets" note="Real KSEB feeder topology — pse.kseb.in v3.2 — flood-exposed lines and substations">
+          <Section title="Flood-exposed KSEB assets">
             {(() => {
               const features = event.exposure?.features ?? [];
               const isKseb = (event.exposure?.metadata as Record<string, unknown>)?.source === "kseb_pse_v3.2" || features.some((f) => String(f.properties?.source ?? "").startsWith("kseb"));
@@ -378,8 +385,7 @@ export default function EventDashboard({ eventId, event, summary, network }: Pro
                 return (
                   <div style={{ padding: "24px", textAlign: "center", color: "var(--text-faint)", fontSize: 13 }}>
                     <div style={{ fontSize: 32, marginBottom: 8 }}>🔌</div>
-                    <div>Extract KSEB assets to see the Kerala grid topology.</div>
-                    <div style={{ fontSize: 11, marginTop: 4 }}>Use <strong>Extract KSEB Assets</strong> button above, then this panel shows real feeder names.</div>
+                    <div>No KSEB assets extracted.</div>
                   </div>
                 );
               }
@@ -391,7 +397,11 @@ export default function EventDashboard({ eventId, event, summary, network }: Pro
               }
               const substationRoles = new Set(["substation", "generating_station", "power_transformer"]);
               const floodSubstations = floodExposed.filter((f) => substationRoles.has(String(f.properties?.asset_role ?? "")));
-              const floodLines = floodExposed.filter((f) => !substationRoles.has(String(f.properties?.asset_role ?? "")));
+              // Corridor members are already listed in the corridor box above — don't repeat them here.
+              const floodLines = floodExposed.filter(
+                (f) => !substationRoles.has(String(f.properties?.asset_role ?? "")) && !f.properties?.corridor_group_id,
+              );
+              const corridorLineCount = floodExposed.filter((f) => f.properties?.corridor_group_id).length;
               const voltageColor: Record<string, string> = {
                 "400": "#DC2626", "320": "#EA580C", "220": "#D97706", "110": "#16A34A", "66": "#2563EB", "33": "#7C3AED",
               };
@@ -401,7 +411,7 @@ export default function EventDashboard({ eventId, event, summary, network }: Pro
                   {Object.keys(corridorGroups).length > 0 && (
                     <div style={{ background: "#FEF3C7", border: "1.5px solid #F59E0B", borderRadius: 8, padding: "10px 14px", marginBottom: 12 }}>
                       <div style={{ fontSize: 10, fontWeight: 700, color: "#92400E", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 6 }}>
-                        ⚡ Parallel Corridor Detected — Simulation Ready
+                        ⚡ Simulatable corridors ({Object.keys(corridorGroups).length}) · {corridorLineCount} lines
                       </div>
                       {Object.entries(corridorGroups).map(([gid, members]) => (
                         <div key={gid} style={{ marginBottom: 6 }}>
@@ -454,20 +464,18 @@ export default function EventDashboard({ eventId, event, summary, network }: Pro
                   {floodLines.length > 0 && (
                     <div style={{ marginBottom: 10 }}>
                       <div style={{ fontSize: 10, fontWeight: 700, color: "var(--text-faint)", textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 6 }}>
-                        Flood-exposed Lines ({floodLines.length}) — click to zoom map
+                        Flood-exposed, no parallel partner ({floodLines.length})
                       </div>
                       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(180px, 1fr))", gap: 5 }}>
                         {floodLines.map((f) => {
                           const vkv = String(f.properties?.voltage_kv ?? "");
-                          const inCorridor = Boolean(f.properties?.corridor_group_id);
                           const color = voltageColor[vkv] ?? "#9CA3AF";
                           return (
                             <div key={String(f.properties?.asset_id)} onClick={() => setZoomAssetId(String(f.properties?.asset_id))}
-                              style={{ background: inCorridor ? "#FFFBEB" : "#F9FAFB", border: `1px solid ${inCorridor ? "#F59E0B" : "var(--border)"}`, borderLeft: `3px solid ${color}`, borderRadius: 5, padding: "5px 8px", cursor: "pointer" }}>
+                              style={{ background: "#F9FAFB", border: "1px solid var(--border)", borderLeft: `3px solid ${color}`, borderRadius: 5, padding: "5px 8px", cursor: "pointer" }}>
                               <div style={{ fontWeight: 600, fontSize: 11, lineHeight: 1.2, marginBottom: 1 }}>{String(f.properties?.name ?? f.properties?.asset_id)}</div>
                               <div style={{ fontSize: 9, color: "var(--text-faint)" }}>
                                 <span style={{ color, fontWeight: 700 }}>{vkv} kV</span>
-                                {inCorridor && <span style={{ color: "#D97706", fontWeight: 700 }}> · corridor</span>}
                               </div>
                             </div>
                           );
@@ -491,7 +499,7 @@ export default function EventDashboard({ eventId, event, summary, network }: Pro
         </div>
 
         {/* Generate Mappings */}
-        <Section title="Steps 4-7: Generate balanced scenario ensemble" note="KSEB corridor anchors damage scenario — 30 AC-verified simulations across low/medium/high criticality strata">
+        <Section title="Scenario ensemble">
           <div style={{ display: "grid", gridTemplateColumns: "auto 1fr", gap: 24, alignItems: "start" }}>
             <div style={{ minWidth: 260 }}>
               <div style={{ fontSize: 11, fontWeight: 700, color: "var(--text-faint)", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 10 }}>Damage Profile</div>
@@ -503,11 +511,6 @@ export default function EventDashboard({ eventId, event, summary, network }: Pro
                   </button>
                 ))}
               </div>
-              {profile === "expected" && (
-                <AssumptionWarning>
-                  Expected profile uses a mirrored ensemble: 15 runs with assignment A (first=out) and 15 with assignment B (first=derated). Report ensemble percentiles, not a single variant.
-                </AssumptionWarning>
-              )}
             </div>
             <div>
               {/* Corridor selector — pick which exposed corridor to simulate */}
@@ -554,26 +557,18 @@ export default function EventDashboard({ eventId, event, summary, network }: Pro
               {error && <ErrorMsg msg={error} />}
               {batch && (
                 <>
-                  <div style={{ display: "flex", alignItems: "center", gap: 10, background: "#F3F4F6", borderRadius: 8, padding: "10px 14px", marginBottom: 12, flexWrap: "wrap" }}>
-                    <div>
-                      <Badge tone="primary">{batch?.topology_source === "kseb_pse_v3.2" ? "KSEB Real Topology" : "Real Evidence"}</Badge>
-                      <div style={{ fontSize: 12, fontFamily: "monospace", marginTop: 3 }}>
-                        {mapping?.source_asset_ids?.map((id) =>
-                          ksebFeederMeta[id]?.name ?? id.split(".").pop()
-                        ).join(" + ")}
-                      </div>
+                  <div style={{ display: "flex", alignItems: "center", gap: 14, background: "#F3F4F6", borderRadius: 8, padding: "10px 14px", marginBottom: 12, flexWrap: "wrap" }}>
+                    <div style={{ fontSize: 13, fontWeight: 700 }}>
+                      {mapping?.source_asset_ids?.map((id) => ksebFeederMeta[id]?.name ?? id.split(".").pop()).join("  +  ")}
                     </div>
-                    <span style={{ color: "var(--text-faint)", fontSize: 18 }}>&rarr;</span>
-                    <div>
-                      <Badge tone="warn">Damage Rule</Badge>
-                      <div style={{ fontSize: 11, color: "var(--text-muted)", marginTop: 3 }}>{mapping?.scenario?.contingencies?.[0]?.damage_rule_id}</div>
+                    <span style={{ color: "var(--text-faint)", fontSize: 16 }}>&rarr;</span>
+                    <div style={{ fontFamily: "monospace", fontSize: 14, fontWeight: 800 }}>
+                      L{mapping?.proxy_line_ids.join(" + L")}
                     </div>
-                    <span style={{ color: "var(--text-faint)", fontSize: 18 }}>&rarr;</span>
-                    <div>
-                      <Badge tone="muted">Power Flow Model</Badge>
-                      <div style={{ fontSize: 11, color: "var(--text-faint)", marginTop: 3 }}>AC simulation line pair</div>
+                    <div style={{ fontSize: 11, color: "var(--text-muted)", fontFamily: "monospace", marginLeft: "auto" }}>
+                      {mapping?.scenario?.contingencies?.[0]?.damage_rule_id}
                     </div>
-                    {isRep && <Badge tone="success">Auto-Representative</Badge>}
+                    {isRep && <Badge tone="success">Representative</Badge>}
                     {mapping?.assignment_variant && <Badge tone="primary">Variant {mapping.assignment_variant}</Badge>}
                   </div>
                   <div style={{ display: "flex", gap: 10, marginBottom: 12, flexWrap: "wrap" }}>
@@ -612,43 +607,32 @@ export default function EventDashboard({ eventId, event, summary, network }: Pro
                     ))}
                   </div>
                   <div style={{ marginTop: 4 }}>
-                    <div style={{ fontSize: 11, color: "var(--text-faint)", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 8 }}>Inspect candidate scenario:</div>
-                    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(210px, 1fr))", gap: 8 }}>
+                    <div style={{ fontSize: 11, color: "var(--text-faint)", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 8 }}>
+                      Candidates ({batch.mappings.length})
+                    </div>
+                    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(124px, 1fr))", gap: 6 }}>
                       {batch.mappings.map((m, i) => {
                         const isSelected = mappingIdx === i;
                         const isRepresentative = ensemble?.representative_mapping_index === m.mapping_index;
                         const stratumColor = m.criticality_stratum === "high" ? "#EF4444" : m.criticality_stratum === "medium" ? "#F59E0B" : "#10B981";
-                        const feederNames = m.source_asset_ids.map((id) => ksebFeederMeta[id]?.name ?? id.split(".").pop() ?? id);
-                        const voltages = m.source_asset_ids.map((id) => ksebFeederMeta[id]?.voltage_kv).filter(Boolean);
-                        const uniqueVoltage = voltages.length ? voltages[0] : null;
                         return (
                           <div key={m.mapping_index} onClick={() => { setMappingIdx(i); if (m.source_asset_ids[0]) setZoomAssetId(m.source_asset_ids[0]); }}
-                            style={{ background: isSelected ? "#EFF6FF" : "#FFFFFF", border: `2px solid ${isSelected ? "#2563EB" : isRepresentative ? "#10B981" : "var(--border)"}`, borderRadius: 8, padding: "10px 12px", cursor: "pointer", position: "relative" }}>
+                            style={{ background: isSelected ? "#EFF6FF" : "#FFFFFF", border: `2px solid ${isSelected ? "#2563EB" : isRepresentative ? "#10B981" : "var(--border)"}`, borderRadius: 8, padding: "8px 10px", cursor: "pointer", position: "relative" }}>
                             {isRepresentative && (
-                              <div style={{ position: "absolute", top: -8, right: 8, background: "#10B981", color: "#FFFFFF", fontSize: 9, fontWeight: 800, padding: "2px 6px", borderRadius: 4, textTransform: "uppercase", letterSpacing: "0.06em" }}>Rep</div>
+                              <div style={{ position: "absolute", top: -7, right: 6, background: "#10B981", color: "#FFFFFF", fontSize: 8, fontWeight: 800, padding: "1px 5px", borderRadius: 3, textTransform: "uppercase", letterSpacing: "0.06em" }}>Rep</div>
                             )}
-                            <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 4 }}>
-                              <div style={{ width: 8, height: 8, borderRadius: "50%", background: stratumColor, flexShrink: 0 }} />
-                              <span style={{ fontSize: 10, fontWeight: 700, color: stratumColor, textTransform: "uppercase" }}>{m.criticality_stratum}</span>
-                              {m.assignment_variant && <span style={{ fontSize: 10, color: "var(--text-faint)", marginLeft: "auto" }}>Variant {m.assignment_variant}</span>}
-                            </div>
-                            <div style={{ fontWeight: 700, fontSize: 12, color: "var(--text)", marginBottom: 2 }}>
-                              {feederNames.join(" + ")}
-                            </div>
-                            {uniqueVoltage && (
-                              <div style={{ fontSize: 10, color: "var(--text-faint)" }}>
-                                <span style={{ color: { "400": "#DC2626", "220": "#D97706", "110": "#16A34A", "66": "#2563EB" }[String(uniqueVoltage)] ?? "#6B7280", fontWeight: 700 }}>{uniqueVoltage} kV</span>
-                                {" · "}{m.source_asset_ids.length} feeder{m.source_asset_ids.length !== 1 ? "s" : ""}
-                              </div>
-                            )}
-                            <div style={{ fontSize: 10, color: "var(--text-faint)", marginTop: 4, fontFamily: "monospace" }}>
+                            <div style={{ fontFamily: "monospace", fontWeight: 800, fontSize: 14, color: "var(--text)", letterSpacing: "-0.02em" }}>
                               L{m.proxy_line_ids.join(" + L")}
+                            </div>
+                            <div style={{ display: "flex", alignItems: "center", gap: 5, marginTop: 4 }}>
+                              <div style={{ width: 7, height: 7, borderRadius: "50%", background: stratumColor, flexShrink: 0 }} />
+                              <span style={{ fontSize: 9, fontWeight: 700, color: stratumColor, textTransform: "uppercase" }}>{m.criticality_stratum}</span>
+                              {m.assignment_variant && <span style={{ fontSize: 9, color: "var(--text-faint)", marginLeft: "auto" }}>{m.assignment_variant}</span>}
                             </div>
                           </div>
                         );
                       })}
                     </div>
-                    {!isRep && <div style={{ marginTop: 8, fontSize: 11, color: "#D97706", fontWeight: 600 }}>⚠ Manual view — report ensemble percentiles, not this single candidate</div>}
                   </div>
                 </>
               )}
@@ -657,23 +641,20 @@ export default function EventDashboard({ eventId, event, summary, network }: Pro
         </Section>
 
         {ensemble && (
-          <Section title="Step 8: Mapping uncertainty — ensemble results" note={`${ensemble.runs.filter((r) => r.converged).length}/${ensemble.runs.length} converged - ${ensemble.failed_runs} failed - representative: #${ensemble.representative_mapping_index}`}>
-            {batch?.mirrored_assignment && (
-              <AssumptionWarning>
-                {batch.mirrored_assignment_note ?? "Expected profile uses mirrored assignment ensemble. Both variants A and B are included."}
-              </AssumptionWarning>
-            )}
-            <div style={{ marginTop: 16 }}>
+          <Section title="Ensemble results">
+            <div>
               <EnsembleChart ensemble={ensemble} />
             </div>
           </Section>
         )}
 
         {simResult && (
-          <Section title="Restoration playback" note="AC-verified step-by-step restoration. KSEB real feeder status updates with each restoration step.">
+          <Section title="Restoration playback">
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, marginBottom: 16 }}>
               <div>
-                <div style={{ fontSize: 11, fontWeight: 700, color: "var(--text-faint)", textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 8 }}>KSEB Kerala — flood zone & feeder geography</div>
+                <div style={{ fontSize: 11, fontWeight: 700, color: "var(--text-faint)", textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 8 }}>
+                  KSEB geography{(batch?.flood_exposed_substations?.length ?? 0) > 0 ? ` · ${restoredAssetIds.length}/${batch?.flood_exposed_substations?.length} substations restored` : ""}
+                </div>
                 <div style={{ height: 320, borderRadius: 8, overflow: "hidden", border: "1px solid var(--border)" }}>
                   <EventMap
                     flood={displayFlood as EventMapProps["flood"]}
@@ -682,18 +663,18 @@ export default function EventDashboard({ eventId, event, summary, network }: Pro
                     selectedIds={mapping?.source_asset_ids ?? []}
                     mappingLinks={mappingLinks}
                     zoomToAssetId={zoomAssetId}
+                    restoredAssetIds={restoredAssetIds}
                   />
                 </div>
               </div>
               <div>
-                <div style={{ fontSize: 11, fontWeight: 700, color: "var(--text-faint)", textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 8 }}>Network — affected area live status</div>
-                <RestorationNetworkDiagram
-                  exposure={event.exposure ?? { type: "FeatureCollection", features: [] }}
-                  snapshot={(activeRecovery?.snapshot as import("@/lib/api").NetworkSnapshot | null) ?? null}
-                  batch={batch}
-                  currentStep={recoveryIdx}
-                  totalSteps={recoveryStages.length}
-                  substations={batch?.flood_exposed_substations ?? []}
+                <div style={{ fontSize: 11, fontWeight: 700, color: "var(--text-faint)", textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 8 }}>
+                  AC model — L{mapping?.proxy_line_ids.join(" + L") ?? "-"}
+                </div>
+                <ProxyNetworkMap
+                  proxyLineIds={mapping?.proxy_line_ids ?? []}
+                  lineStates={Object.fromEntries(mappingLinks.map((l) => [l.proxyId, l.state]))}
+                  height={320}
                 />
               </div>
             </div>
@@ -741,10 +722,7 @@ export default function EventDashboard({ eventId, event, summary, network }: Pro
               return (
                 <div style={{ marginTop: 20 }}>
                   <div style={{ fontSize: 13, fontWeight: 800, color: "var(--text)", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 2 }}>
-                    ⚠ Field Crew Priority List
-                  </div>
-                  <div style={{ fontSize: 11, color: "var(--text-faint)", marginBottom: 12 }}>
-                    Ordered by restoration impact — highest load recovery first. Follow in sequence.
+                    Field crew priority list
                   </div>
                   <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                     {plan.steps.map((step: RestoreStep, idx: number) => {
@@ -786,7 +764,6 @@ export default function EventDashboard({ eventId, event, summary, network }: Pro
                               {deltaLoad != null && <span style={{ fontSize: 11, color: deltaLoad <= 0 ? "#16A34A" : "#F59E0B", fontWeight: 600 }}>Loading {deltaLoad >= 0 ? "+" : ""}{deltaLoad.toFixed(1)}%</span>}
                               {vThis != null && <span style={{ fontSize: 11, color: "var(--text-faint)" }}>→ Vmin {vThis.toFixed(4)} pu</span>}
                             </div>
-                            {step.rationale && <div style={{ fontSize: 11, color: "var(--text-muted)", marginTop: 4, fontStyle: "italic" }}>{step.rationale}</div>}
                           </div>
                         </div>
                       );
@@ -808,7 +785,7 @@ export default function EventDashboard({ eventId, event, summary, network }: Pro
         )}
 
         <footer style={{ marginTop: 32, paddingTop: 12, borderTop: "1px solid var(--border)", color: "var(--text-faint)", fontSize: 11 }}>
-          Provenance: event {eventId} · KSEB PSE topology v3.2 (pse.kseb.in) · NRSC/NDEM flood data · AC power flow simulation · flood exposure ≠ confirmed failure
+          {eventId} · KSEB PSE v3.2 · NRSC/NDEM
         </footer>
       </div>
     </div>

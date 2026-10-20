@@ -266,14 +266,18 @@ export interface BusSnap {
 
 export interface LineSnap {
   id: number;
+  from_bus?: number;
+  to_bus?: number;
   in_service: boolean;
-  loading_percent: number | null;
+  loading_pct: number | null;
 }
 
 export interface TrafoSnap {
   id: number;
+  from_bus?: number;
+  to_bus?: number;
   in_service: boolean;
-  loading_percent: number | null;
+  loading_pct: number | null;
 }
 
 export interface GridState {

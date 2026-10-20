@@ -50,6 +50,10 @@ VOLL_PER_MWH = 5000.0
 REPAIR_CREWS = 3                   # ASSUMPTION
 SWITCHING_TIME_H = 0.25            # ASSUMPTION: time per switching operation
 SUBSTATION_RESTORE_H = 72.0        # ASSUMPTION: dewatering + inspection of a flooded substation
+# ASSUMPTION: same work scaled by voltage class for real KSEB substations, where
+# the switchyard size and bay count (hence bays to dry and insulation-test) fall
+# with voltage. Fractions of SUBSTATION_RESTORE_H; the highest class is the base.
+SUBSTATION_RESTORE_KV_FRACTION = {220: 1.0, 110: 0.5, 66: 0.333, 33: 0.167}
 # ASSUMPTION: generator fuel -> RTS-GMLC unit type used for MTTR/start times,
 # and black-start capability (gas turbines are the usual black-start units).
 FUEL_TO_RTS_UNIT = {"COW": "STEAM", "NG": "CT", "SYNC": "SYNC_COND"}

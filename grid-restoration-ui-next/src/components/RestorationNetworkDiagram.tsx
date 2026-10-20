@@ -35,7 +35,7 @@ function lineStatus(
   const l = snapshot.lines.find((x) => x.id === proxyLineId);
   if (!l) return "unknown";
   if (!l.in_service) return "out";
-  const loading = (l as { loading_percent?: number }).loading_percent ?? null;
+  const loading = l.loading_pct;
   if (loading != null && loading > 80) return "high";
   return "active";
 }
